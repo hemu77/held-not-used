@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.env
+# Large or sealed data lives on CyVerse and cluster scratch, never in git
+/data/
+/runs/raw/
+/attacks/raw/
+*.safetensors
+*.pt
+*.npz
+*.parquet
+slurm-*.out
+# LaTeX
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.pdf
+paper/*.fls
+paper/*.fdb_latexmk
+.DS_Store

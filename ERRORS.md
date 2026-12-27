@@ -1,0 +1,56 @@
+# Errors log
+
+Every mistake goes here one time, so that nobody repeats it. Newest first. Read it before each session. Adding an entry is a good thing, nobody will blame you.
+
+Copy this block:
+
+```text
+### E-000: one-line name
+- Date and who found it:
+- What happened:
+- Why it happened:
+- Fix (PR or commit):
+- Rule from now on:
+```
+
+## Open
+
+None.
+
+## Fixed, with the rule we learned
+
+### E-006: a new repo is not visible to a tool by default
+- Date: 26 Dec 2026, during repo setup.
+- What happened: the GitHub connector could not create or see the new repo.
+- Why: its access list covers only chosen repos.
+- Fix: pushed with the owner's own git login.
+- Rule: check access first (`git ls-remote`), then plan the work.
+
+### E-005: a success claim wider than the check
+- Date: 22 Dec 2026.
+- What happened: the team reading list said every link was checked, but four security papers were not. They were checked later and all were correct.
+- Why: one check covered two sections and the sentence covered three.
+- Rule: write exactly what was checked. "Checked P1 and P2 links", not "all links".
+
+### E-004: GPU hours copied from an older, bigger plan
+- Date: 9 Dec 2026.
+- What happened: the budget said 594 GPU-hours. A count from the bottom gave 246.
+- Why: the number came from a nine-model plan and was never recalculated.
+- Rule: any change in models or cases means recalculating `compute_gpu_hours`. A test checks that the rows add up.
+
+### E-003: a near paper described wrongly
+- Date: 9 Dec 2026.
+- What happened: Arghal et al. was called correlational only. Its Appendix F really swaps activations (0 of 456 single-layer, all-layer always).
+- Why: the appendix was not read.
+- Rule: open the paper and its appendix before writing one sentence about it.
+
+### E-002: a perfect swap that averages to zero
+- Date: caught at design time.
+- What happened: measuring towards a fixed node gives +0.8 one way and -0.8 the other way.
+- Fix: always orient towards the move which is legal in the partner walk. See `preference` in `src/hnu/swap.py`.
+- Rule: use the function, do not write the formula again.
+
+### E-001: percentages hide sensitivity
+- Date: caught at design time.
+- What happened: the same +1 push moves the share by 0.231 from an even start and by only 0.004 from a gap of 5.
+- Rule: always report the logit change next to the percentage. If only the percentage falls, say only that.

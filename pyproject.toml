@@ -1,0 +1,40 @@
+[project]
+name = "hnu"
+version = "0.1.0"
+description = "Held, Not Used: swap, warning and security tests on graph walks"
+requires-python = ">=3.12,<3.14"
+dependencies = ["numpy>=2.1", "scipy>=1.14", "pyyaml>=6.0", "pandas>=2.2", "matplotlib>=3.9"]
+
+# GPU packages are pinned by ticket H-02 on the cluster, together with the model revisions.
+# [project.optional-dependencies]
+# gpu = ["torch", "transformers", "nnsight", "accelerate"]
+
+[dependency-groups]
+dev = ["pytest>=8.3", "pytest-cov>=6.0", "ruff>=0.8", "mypy>=1.13", "pre-commit>=4.0", "types-PyYAML"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hnu"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "PT", "NPY", "RUF"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["scipy.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+addopts = "-q --strict-markers"
+testpaths = ["tests"]
+markers = ["gpu: needs a GPU, run only by Hemu on the cluster"]

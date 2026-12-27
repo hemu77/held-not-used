@@ -1,0 +1,52 @@
+"""Reference maths for the swap test, in plain numpy (plan sections 4.4 and 5).
+
+The real hooks work on torch tensors inside a model. Every torch version must agree with
+these functions on random inputs. That is what the hook tests check.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+from numpy.typing import NDArray
+
+Array = NDArray[np.float64]
+
+
+def orthonormal_rows(directions: Array, rcond: float = 1e-10) -> tuple[Array, int]:
+    """Orthonormal basis (as rows) of the span of `directions`, and its numerical rank."""
+    _, s, vt = np.linalg.svd(np.atleast_2d(directions), full_matrices=False)
+    rank = int((s > rcond * s.max()).sum()) if s.size and s.max() > 0 else 0
+    return vt[:rank], rank
+
+
+def swap_projection(receiver: Array, partner: Array, directions: Array) -> tuple[Array, int]:
+    """Replace the receiver's part along `directions` with the partner's. The rest is untouched."""
+    basis, rank = orthonormal_rows(directions)
+    return receiver + (partner - receiver) @ basis.T @ basis, rank
+
+
+def preference(p_d: float, p_r: float) -> float:
+    """q = P(d) / (P(d) + P(r)). d is legal in the partner walk, r in the receiving walk."""
+    return p_d / (p_d + p_r)
+
+
+def swap_effect(before: tuple[float, float], after: tuple[float, float]) -> float:
+    """q after the swap minus q before it. Each tuple is (P(d), P(r))."""
+    return preference(*after) - preference(*before)
+
+
+def sigmoid(x: float) -> float:
+    return float(1.0 / (1.0 + np.exp(-x)))
+
+
+def smallest_exchange(readout: Array, h: Array, rcond: float = 1e-10) -> tuple[Array, int]:
+    """delta = A+ (reverse(s) - s) with s = A h: the smallest change that swaps two readings."""
+    s = readout @ h
+    rank = int(np.linalg.matrix_rank(readout, tol=rcond))
+    return np.linalg.pinv(readout, rcond=rcond) @ (s[::-1] - s), rank
+
+
+def warning_score(readout: Array, h: Array, grad_illegal_minus_legal: Array) -> float:
+    """First-order reaction of the illegal-minus-legal logit gap to exchanging the readings."""
+    delta, _ = smallest_exchange(readout, h)
+    return float(delta @ grad_illegal_minus_legal)
