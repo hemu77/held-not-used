@@ -43,36 +43,9 @@ These four tickets come before everything and need nobody else. Teeyansh and Jef
 | Main runs on the 900 sealed maps, Olmo, Granite | From 3 January | Only after the rules are frozen. If we run them before, reviewers can say we made the rules after seeing the answer |
 | Security runs | From 3 January | Needs Jeffin's guards and cases |
 
-## Prompt to paste in Codex
+## Codex
 
-Open the repo folder in Codex and paste this.
-
-```text
-You are working in the repo hemu77/held-not-used. I am Hemu, the lead and the only person with GPU access.
-
-Goal: finish the first GPU track cleanly, tickets H-01, H-02, H-03 and H-04 (PR A only), in this order. Nothing else.
-
-Read first, fully: AGENTS.md, CONTEXT.md, ERRORS.md, then these four tickets in TICKETS.md, then sections 4.4, 9 and 10 of registration/PLAN.md. Then show me a short plan: files, tests, commands and the GPU hours you expect. Wait for my "go".
-
-How to work
-- One branch and one PR for each ticket. Use the branch name in the ticket.
-- Write the test first. Reuse hnu.graphs, hnu.swap and hnu.runlog. Take numbers from configs/registered.yaml.
-- First make everything run on my laptop CPU with a tiny random model. Only then write the Slurm command.
-- Start small on the GPU: Qwen3.5-2B with 2 pilot maps, then 30 maps, then the next model.
-- Before each cluster job, show me the exact command, card and expected hours. Submit only after I say yes.
-- After each job: check the log, add a line to runs/registry.csv, and compare expected and real hours.
-
-Never
-- Never create, open or print the 900 sealed maps or Granite's free-walk outcomes.
-- Never reuse the 30 pilot maps in the practice or sealed sets.
-- Never write a token, password or cluster account name in a file, a log or a commit.
-- Never change a threshold or skip a test to get a nicer number.
-- Never call a pilot number a result.
-
-Stop and ask me if: a hook test fails on a real model, cached and full replay do not agree, the whole-site swap does not move the choice in any layer or band, a job needs more than twice the expected hours, or a model does not load.
-
-At the end of each ticket give me: what you did, each acceptance box with the proof (test name, log line or table), GPU hours used, what is not working, and the next command.
-```
+Hemu does H-01 by hand. For H-02, H-03 and H-04, open the repo folder in Codex and paste the full text of [`docs/CODEX_RUN.md`](docs/CODEX_RUN.md). It carries the plan, the sub-agents, the 10/10 gate and the push rules.
 
 <a id="h-01"></a>
 

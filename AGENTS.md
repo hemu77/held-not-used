@@ -29,7 +29,7 @@ uv run python scripts/guard.py            # big files, secrets, sealed data
 - Do not invent a citation, a number or a result. If it was not run, write "not run".
 - Do not skip, weaken or delete a test to make CI green.
 - Do not write optimised attack strings into git, and never point the attacker at a live service.
-- Do not submit a cluster job on your own. Only when Hemu runs the session, and only after you show him the exact command, card and expected hours and he says yes to that job.
+- Do not submit a cluster job on your own. Only when Hemu runs the session, and only with his yes. The yes can be for one job, or a written permission in his prompt which names the tickets and a total hour limit. Always log the command, card, and expected and real hours.
 - Do not put names, emails or this repo's link in anything that goes to reviewers.
 
 ## AI use is disclosed
