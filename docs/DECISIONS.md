@@ -13,5 +13,7 @@ One line for each decision. Status is `accepted`, `proposed` or `rejected`. All 
 | D-007 | 26 Dec 2026 | Attack success is reported at 10, 25, 50, 100 and 200 tries | [Nasr et al.](https://arxiv.org/abs/2510.09023): small fixed budgets are weak evidence | proposed |
 | D-008 | 26 Dec 2026 | Exploratory check for places getting mixed up | [Beckmann et al.](https://arxiv.org/abs/2609.21748): failures although the map is good | proposed |
 | D-009 | 26 Dec 2026 | Add an AI disclosure statement and choose a reciprocal reviewer | ICML 2027 rules | proposed |
+| D-010 | 26 Dec 2026 | The GPU pilot comes first, on 30 throwaway pilot maps which never enter the 150 or the 900 | Find tool and budget problems early, without touching the real maps | accepted |
+| D-011 | 26 Dec 2026 | Hemu reviews his own tickets, with proof for each box | Lead's decision | accepted |
 
 D-005 to D-008 are extra analyses on the same runs. They do not change the three main rules and need little extra GPU time. D-005 needs several walks on the same graph, so H-04 must time it.

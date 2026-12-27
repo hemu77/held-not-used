@@ -4,8 +4,9 @@ The plan had its timing test on 16 December and its freeze on 21 December. Work 
 
 | Date | What must be true by the end of the day |
 | --- | --- |
-| Sun 27 Dec | Everybody has cloned the repo. Tickets T-01, J-01, H-01 and H-03 started |
-| Tue 29 Dec | Graph generator ready, models pinned |
+| Sun 27 Dec | **GPU track starts first.** H-01 done, H-02 and H-03 started by Hemu with Codex. T-01 and J-01 also started |
+| Tue 29 Dec | Models pinned, hooks tested, graph generator ready |
+| **Wed 30 Dec** | **First GPU run complete** on 30 pilot maps (H-04, PR A) |
 | **Thu 31 Dec** | Timing known. **All three OpenReview accounts active** (ICML's suggested last date) |
 | **Sat 2 Jan, Checkpoint 1** | Rules frozen and registered. Only after this, sealed maps open |
 | Tue 5 Jan | Main swap run complete |

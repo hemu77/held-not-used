@@ -18,7 +18,7 @@ Hemu leads, does the model surgery and runs every GPU job.
 
 1. Watch the 12-minute story: [`media/held-not-used-explained.mp4`](media/held-not-used-explained.mp4) (download it if the page does not play it). It shows the plan's older freeze date of 21 December. The live dates are in the calendar below.
 2. Read [`CONTEXT.md`](CONTEXT.md) (5 minutes), then [`docs/CALENDAR.md`](docs/CALENDAR.md).
-3. Open your tickets in [`tickets/`](tickets/README.md).
+3. Open [`TICKETS.md`](TICKETS.md). All 35 tickets are in this one file. The GPU pilot comes first.
 4. Before every work session, read [`ERRORS.md`](ERRORS.md).
 
 ## Set up (5 minutes, no GPU needed)

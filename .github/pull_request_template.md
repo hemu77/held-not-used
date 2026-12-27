@@ -21,7 +21,7 @@ Closes #
 - [ ] New mistakes are added to `ERRORS.md`
 - [ ] An AI assistant helped in a real way: yes / no. If yes, for what:
 
-## For the reviewer
+## For the reviewer (on Hemu's own tickets, Hemu fills this)
 
 - [ ] I ran the code on my own machine
 - [ ] I tried to break it with one odd input:
