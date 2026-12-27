@@ -19,6 +19,12 @@ None.
 
 ## Fixed, with the rule we learned
 
+### E-007: a big file sent in pieces came out changed
+- Date: 26 Dec 2026, during repo setup.
+- What happened: the video was moved in two pieces, one piece changed on the way, and the wrong file was pushed. The second commit fixed it.
+- Why: the checksum was compared after the push, not before.
+- Rule: compare SHA-256 before you push or use any big file. The same rule holds for activations from the cluster.
+
 ### E-006: a new repo is not visible to a tool by default
 - Date: 26 Dec 2026, during repo setup.
 - What happened: the GitHub connector could not create or see the new repo.
