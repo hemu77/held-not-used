@@ -12,7 +12,7 @@ Other papers report that a language model can hold the right information inside 
 
 - [**The work, in order**](TICKETS.md): 16 steps, who does what, and where the GPU comes in.
 - [**The rules**](registration/CORE_PLAN.md): the core plan.
-- **GPU:** at most 59.8 hours, from step 07. Steps 01 to 06 need only a laptop.
+- **GPU:** 31 hours planned, never more than 59.8, from step 07. Steps 01 to 06 need only a laptop.
 - The live state is in [`CONTEXT.md`](CONTEXT.md#state-of-the-work).
 
 ## Start here

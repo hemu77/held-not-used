@@ -4,7 +4,7 @@ One core paper, 16 steps. The rules are in [`registration/CORE_PLAN.md`](registr
 
 **In one sentence:** build and test everything on a laptop (01 to 06), try it on a GPU with practice maps (07 to 09), lock the rules (10), run the real maps one time (11 and 12), read the answer (13 and 14), write and submit (15 and 16).
 
-**GPU:** at most **59.8 hours**. 27 for steps 07 to 09, 17 for step 11, 2 for step 12, and 13.8 in reserve.
+**GPU:** at most **59.8 hours**. **31 are planned:** 12 for steps 07 to 09, 17 for step 11 and 2 for step 12. The other 28.8 are a reserve, only with a yes from Hemu.
 
 ```mermaid
 flowchart LR
@@ -45,9 +45,9 @@ Red boxes need a GPU.
 | **04** | [Swap score and tool checks](#step-04) | [#9](https://github.com/hemu77/held-not-used/issues/9) | Jeffin | 02 | no | Mon 4 Jan | 7 Jan |
 | **05** | [Probes: is legality held?](#step-05) | [#11](https://github.com/hemu77/held-not-used/issues/11) | Teeyansh | 02 | no | Tue 5 Jan | 8 Jan |
 | **06** | [The judge for H1, and its power](#step-06) | [#12](https://github.com/hemu77/held-not-used/issues/12) | Teeyansh and Jeffin | 04, 05 | no | Wed 6 Jan | 9 Jan |
-| **07** | [GPU access and the four models](#step-07) | [#1](https://github.com/hemu77/held-not-used/issues/1) | Hemu | 02, 03 | part of the 27 hours | when a GPU is there | 9 Jan |
-| **08** | [Pilot: the first GPU run](#step-08) | [#7](https://github.com/hemu77/held-not-used/issues/7) | Hemu | 02, 03, 04, 05, 07 | part of the 27 hours | 1 day after step 07 | 11 Jan |
-| **09** | [Fix the swap place and test the reading](#step-09) | [#13](https://github.com/hemu77/held-not-used/issues/13) | Hemu | 05, 08 | rest of the 27 hours | 1 to 2 days after step 08 | 13 Jan |
+| **07** | [GPU access and the four models](#step-07) | [#1](https://github.com/hemu77/held-not-used/issues/1) | Hemu | 02, 03 | part of the 12 hours | when a GPU is there | 9 Jan |
+| **08** | [Pilot: the first GPU run](#step-08) | [#7](https://github.com/hemu77/held-not-used/issues/7) | Hemu | 02, 03, 04, 05, 07 | part of the 12 hours | 1 day after step 07 | 11 Jan |
+| **09** | [Fix the swap place and test the reading](#step-09) | [#13](https://github.com/hemu77/held-not-used/issues/13) | Hemu | 05, 08 | rest of the 12 hours | 1 to 2 days after step 08 | 13 Jan |
 | **10** | [Freeze the rules](#step-10) | [#15](https://github.com/hemu77/held-not-used/issues/15) | Hemu | 01, 02, 03, 04, 05, 06, 09 | no | same day as step 09 | 14 Jan |
 | **11** | [Main run on the sealed maps](#step-11) | [#17](https://github.com/hemu77/held-not-used/issues/17) | Hemu | 10 | 17 hours | 1 to 2 days after step 10 | 16 Jan |
 | **12** | [Box replication](#step-12) | [#26](https://github.com/hemu77/held-not-used/issues/26) | Hemu | 10 | 2 hours | same days as step 11 | 16 Jan |
@@ -328,7 +328,7 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 2. A missing check is `None` and counts as p = 1. Use `holm_reject`.
 3. **Jeffin** writes the same judge a second time, only from the text of the rule, without looking at your code. Both must agree on ten made-up data sets.
 4. Stress-test with no real effect, with rare maps and with missing checks. Report the true error rate.
-5. **Jeffin** makes the power table for several noise levels, and checks if the limits of gates 2 and 3 can be reached. If 400 maps are not enough, say how many are. Every 100 extra maps cost about 4 GPU-hours from the reserve, so at most about 700.
+5. **Jeffin** makes the power table for several noise levels, and checks if the limits of gates 2 and 3 can be reached. If 400 maps are not enough, say how many are. Every 100 extra maps cost about 4 GPU-hours from the reserve, so all 900 are possible inside the limit.
 
 **Files:** `src/hnu/judge.py`, `tests/test_judge.py`, `docs/power.md`
 
@@ -363,7 +363,7 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 | Last safe day | 9 Jan |
 | Needs first | [Step 02](#step-02), [Step 03](#step-03) |
 | Opens the door for | [Step 08](#step-08) |
-| Runs on | any GPU machine. Access and downloads can start now, before steps 02 and 03, **part of the 27 hours** |
+| Runs on | any GPU machine. Access and downloads can start now, before steps 02 and 03, **part of the 12 hours** |
 
 **In simple words.** Get one GPU and download the four models. The exact versions are already written in `configs/models.yaml`.
 
@@ -403,7 +403,7 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 | Last safe day | 11 Jan |
 | Needs first | [Step 02](#step-02), [Step 03](#step-03), [Step 04](#step-04), [Step 05](#step-05), [Step 07](#step-07) |
 | Opens the door for | [Step 09](#step-09) |
-| Runs on | GPU, **part of the 27 hours** |
+| Runs on | GPU, **part of the 12 hours** |
 
 **In simple words.** The first real run, on 30 throwaway maps. We want to know three things: does the tool work, how long does it take, and can the models do the task at all?
 
@@ -420,7 +420,7 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 
 **Done when**
 
-- [ ] `docs/pilot.md` has the timing table and the new total. It is under 46 hours, or it says what we cut.
+- [ ] `docs/pilot.md` has the timing table and the new total. It is under 31 hours, or it says what we cut.
 - [ ] The whole-place swap moves the choice in at least one layer or band, for each model.
 - [ ] The models are clearly better than guessing at choice 3. If not, stop and tell the team.
 - [ ] Each run has a line in `runs/registry.csv` with its hours.
@@ -443,7 +443,7 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 | Last safe day | 13 Jan |
 | Needs first | [Step 05](#step-05), [Step 08](#step-08) |
 | Opens the door for | [Step 10](#step-10) |
-| Runs on | GPU, short. Probes on CPU, **rest of the 27 hours** |
+| Runs on | GPU, short. Probes on CPU, **rest of the 12 hours** |
 
 **In simple words.** On practice maps we choose the layer where we will cut, for each model. After this it never changes.
 
@@ -464,7 +464,7 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 - [ ] `configs/sites.yaml` has one place for each model, with the reason.
 - [ ] The page says for each model: may we use the word "held", yes or no, and why.
 - [ ] The three gates pass on the 50 test maps, or the page says for which model they fail.
-- [ ] GPU hours so far are at most 27.
+- [ ] GPU hours so far are at most 12, or the page says why.
 - [ ] `uv run hnu check` is green
 
 **Do not:** Choosing the layer where the probe reads best. Choose by the swap. Trying more and more layers until one looks nice.
@@ -545,7 +545,7 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 2. Run the smallest model first, all gates and checks included. Then the other three.
 3. Then the free walks on the same maps, for step 13.
 4. Save raw outputs with hashes. Look for crashes only, not for effects, until all four are finished.
-5. Before each model: hours used + hours needed must be under 46.
+5. Before each model: hours used + hours needed must be under 31.
 
 **Files:** `scripts/run_main.py`, `runs/registry.csv`
 

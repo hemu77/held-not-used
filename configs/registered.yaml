@@ -4,7 +4,7 @@ alpha: 0.05 # one main claim, H1. Holm runs across the four models
 graphs:
   development: 150
   sealed: 900
-  target_eligible: 400 # may be raised before the freeze, to about 700, with the reserve hours
+  target_eligible: 400 # may be raised before the freeze, up to all 900, with the reserve hours
   practice_split: {fit: 75, choose_layer: 25, test: 50}
   nodes: [8, 20] # a pair at choice 6 needs 8 places: six visited, one legal, and the goal
   seed: null # practice maps, set by step 01. The seed of the sealed maps stays with Hemu
@@ -38,8 +38,8 @@ power:
   target: 0.80
   decline_q: 0.10
 gpu_hours: # hard cap, set by Hemu on 30 December 2026
-  setup_pilot_and_site: 27
+  setup_pilot_and_site: 12
   main_run: 17
   box_replication: 2
-  reserve: 13.8 # only with a written yes from Hemu
+  reserve: 28.8 # only with a written yes from Hemu
   cap: 59.8

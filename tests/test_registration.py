@@ -51,7 +51,8 @@ def test_registered_numbers_fit_together():
     r = yaml.safe_load((ROOT / "configs/registered.yaml").read_text(encoding="utf-8"))
     hours = r["gpu_hours"]
     assert hours["cap"] == pytest.approx(sum(v for k, v in hours.items() if k != "cap"))
-    assert hours["reserve"] == pytest.approx(0.3 * 46)
+    planned = hours["setup_pilot_and_site"] + hours["main_run"] + hours["box_replication"]
+    assert planned == 31
     assert r["graphs"]["nodes"][0] == max(r["swap"]["late_choices"]) + 2
     assert r["swap"]["wordings"] * r["swap"]["directions"] * 4 * 400 * 4 == 38_400
 
@@ -76,7 +77,7 @@ def test_no_registered_number_changes_quietly():
     text = json.dumps(r, sort_keys=True).encode()
     assert (
         hashlib.sha256(text).hexdigest()
-        == "990f404258b29b08adefaee9ddb0adc28fbfccf2edbc0d7514fab1224151592a"
+        == "d38c74d9c0c435808fecf5df73568f79418d2bfe7fd9686a48ce10aee7dd7b5e"
     )
 
 

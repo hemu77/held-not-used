@@ -24,7 +24,7 @@ ICML dates and the fee were read from the [ICML 2027 call](https://icml.cc/Confe
 | --- | --- |
 | No GPU by 9 January | Finish calmly and send it to the next venue: COLM, NeurIPS, ICLR or IEEE SaTML, one at a time |
 | The pilot is slower than planned | Cut in this order: optional checks, box replication, number of maps down to 400. Never cut the tool checks or a main model |
-| The power is too low | Use more maps, up to about 700. Every 100 extra maps cost about 4 GPU-hours from the reserve, so Hemu says yes in writing before the freeze |
+| The power is too low | Use more maps, up to all 900. Every 100 extra maps cost about 4 GPU-hours from the reserve, so Hemu says yes in writing before the freeze |
 | The swap does nothing, also for the whole place | Use a band of layers. If that also fails, the test is unresolved and we say so |
 | Hemu is ill | Nobody else has a GPU. Every run is one command in the runbook, so that a friend can start it |
 

@@ -1,11 +1,11 @@
 # GPU runbook (Hemu)
 
-**Never more than 59.8 GPU-hours.** 46 for the core. The other 13.8 only after a written yes from Hemu in the issue.
+**Never more than 59.8 GPU-hours.** 31 are planned. The other 28.8 only after a written yes from Hemu in the issue.
 
 ## Before every run
 
 1. Add up the hours in `runs/registry.csv`.
-2. Hours used + hours needed must be under 46. If not, stop.
+2. Hours used + hours needed must be under 31. If not, stop.
 3. Everything is committed. The start script refuses if not.
 4. The run can continue after a stop.
 5. `uv sync --extra gpu` is done on this machine.
@@ -14,11 +14,11 @@
 
 | Step | Work | Planned | Measured in step 08 | Really used |
 | --- | --- | --- | --- | --- |
-| 07 to 09 | Set up, pilot, timing, swap place | 27 | | |
+| 07 to 09 | Set up, pilot, timing, swap place | 12 | | |
 | 11 | Main run, four models, checks, free walks | 17 | | |
 | 12 | Box replication | 2 | | |
-| | **Core** | **46** | | |
-| | Reserve | 13.8 | | |
+| | **Planned** | **31** | | |
+| | Reserve | 28.8 | | |
 
 `uv run hnu check` turns red if the registry goes over 59.8.
 
