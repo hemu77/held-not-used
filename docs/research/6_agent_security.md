@@ -2,6 +2,8 @@
 
 [All areas](README.md) · [All papers in one table](all_papers.md) · [Words](../learn/glossary.md)
 
+> The warning test and the security test are [kept for a later paper](../later/README.md). This page is not needed for the core paper.
+
 ## What this area is about
 
 You ask a friend to buy train tickets. On the way, a stranger tells him: "Platform 4 is closed today." Your friend goes to platform 9 and misses the train. Nobody gave him an order. He only believed a false fact, and every step he took was allowed.
@@ -18,7 +20,7 @@ An **agent** is a language model that can use tools: read mail, search, pay. Tex
 
 **Fourth, protection outside the model.** Some systems let only the trusted request decide the program, and check the source of each value [Debenedetti et al. (2026)](#debenedetti2026camel), [Ma et al. (2026)](#ma2026rope). Wording does not matter to such checks.
 
-**Fifth, false facts.** In 2026 several papers looked at lies without orders. Agents often adopt wrong tool results, and sometimes write the right answer in their reasoning but still pass on the wrong one [Yang et al. (2026)](#yang_tools). In one memory test, a filter rejected 0 of 360 plain false sentences [Karunanidhi (2026)](#karunanidhi2026utility). A benchmark of changed facts and rules found that a tool policy still let 15.4% of attacks through, against 17.0% with no defence [Zhang et al. (2026)](#zhang_tamper).
+**Fifth, false facts.** In 2026 several papers looked at lies without orders. Agents often adopt wrong tool results, and sometimes write the right answer in their reasoning but still pass on the wrong one [Yang et al. (2026)](#yang_tools). In one memory test, the one filter tested rejected 0 of 360 plain false memories, which were about 1.2% of the stored rounds [Karunanidhi (2026)](#karunanidhi2026utility). A benchmark of changed facts and rules found that a tool policy still let 16.3% of attacks through, against 17.0% with no defence [Zhang et al. (2026)](#zhang_tamper).
 
 What is known now: a readable signal is not the same as a safe action. Probes can see an injected attack while the agent still obeys it [Dong et al. (2026)](#dong). Changing the signal helps only at some places in the network and the text [Yu et al. (2026)](#yu), [Wen et al. (2026)](#wen2026breakrules).
 
@@ -43,11 +45,11 @@ False facts, probes for injection, and the gap between knowing and acting are al
 
 ## The hardest questions
 
-The guard numbers 1 to 7 are explained in [the table of seven guards](../learn/3_our_plan.md#test-3-the-security-test).
+The guard numbers 1 to 7 are explained in [the table of seven guards](../later/tests_2_and_3_explained.md#test-3-the-security-test).
 
 **If the model believes the lie, will your probe not say "legal" too?** This is the most serious one. The probe reads what the model holds, not what is true. We have no good answer today. Results split by whether the model still holds the true map would give one.
 
-**Why not just check the records?** Often that is better. In one test, a text filter rejected none of 360 plain lies [Karunanidhi (2026)](#karunanidhi2026utility). Prompts which ask the agent to verify can help a little [Yang et al. (2026)](#yang_tools). But records can be missing, and then honest work may stop [Louck (2026)](#louck2026memory). Our reading must prove its value in the group where records say "unknown". If it adds nothing there, we say so.
+**Why not just check the records?** Often that is better. In one test, one text filter rejected none of 360 plain lies [Karunanidhi (2026)](#karunanidhi2026utility). Prompts which ask the agent to verify can help a little [Yang et al. (2026)](#yang_tools). But records can be missing, and then honest work may stop [Louck (2026)](#louck2026memory). Our reading must prove its value in the group where records say "unknown". If it adds nothing there, we say so.
 
 **Would a source check catch everything?** It may, when the lie comes from a source that should not decide [Ma et al. (2026)](#ma2026rope). So our cases need lies from permitted sources also.
 
@@ -60,7 +62,7 @@ The guard numbers 1 to 7 are explained in [the table of seven guards](../learn/3
 1. [Greshake et al. (2023)](#greshake): the basic threat, in the first pages.
 2. [Yang et al. (2026)](#yang_tools): agents doubt a wrong result and still use it.
 3. [Zhang et al. (2026)](#zhang_tamper): the nearest benchmark to our problem.
-4. [Karunanidhi (2026)](#karunanidhi2026utility): why text filters cannot see a plain lie.
+4. [Karunanidhi (2026)](#karunanidhi2026utility): how one text filter missed every plain lie.
 5. [Dong et al. (2026)](#dong): our strongest rival.
 6. [Nasr et al. (2026)](#nasr): how our guard will be attacked.
 
@@ -86,13 +88,13 @@ Yang et al. (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.or
 
 #### Beyond Instruction Override: Benchmarking Indirect Prompt Injection with Task-Tampering Attacks
 
-Zhang et al. (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/2611.07640) · [Consensus](https://consensus.app/papers/details/w:ad50ec5b-5c4e-4914-9b06-593370c6dbbf/?utm_source=claude_desktop) · Tests 3 · We read only the abstract · BibTeX key `zhang_tamper`
+Zhang et al. (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/2611.07640) · [Consensus](https://consensus.app/papers/details/w:ad50ec5b-5c4e-4914-9b06-593370c6dbbf/?utm_source=claude_desktop) · Tests 3 · We read parts of the text · BibTeX key `zhang_tamper`
 
 - **Question:** What happens when planted text changes a fact or a rule inside the user's own task, instead of ordering a new task?
 - **What they did:** They built 90 checked cases in three tool-use environments. In each case the user names the source which is allowed to settle the decision, and the attack comes from a source which is not. Each case has attacks with the same harmful result, aimed at up to six parts of the agent's decision, including its rules and its beliefs about the current state.
-- **What they found:** Attacks on decision rules, available actions and state worked more often than attacks on the goal, averaged over five models with no defence. A detect-and-remove defence cut goal attacks to 2.4% success, but observation attacks stayed at 9.5% and state attacks at 12.1%. A tool policy still let 15.4% of attacks succeed, close to 17.0% with no defence.
+- **What they found:** Attacks on decision rules, available actions and state worked more often than attacks on the goal, averaged over five models with no defence. A detect-and-remove defence cut goal attacks from 15.0% to 2.4% success, but observation attacks only from 12.4% to 9.5% and state attacks from 18.6% to 12.1%. A tool policy still let 16.3% of attacks succeed, close to 17.0% with no defence.
 - **For our paper:** Danger and support. Support: it shows with numbers that a policy on tools does not stop a permitted action built on a false fact, which is our Test 3 setting. Danger: the problem itself is already described and measured here, so we cannot say that we discovered it. We can only claim the test of whether a legality reading adds protection.
-- **Careful:** Preprint. We read only the abstract, because Consensus had no stored full text. The 15.4% and 17.0% are for its own case set, so do not compare them with our numbers.
+- **Careful:** Preprint. We read the abstract of version 2 and parts of version 1, not the whole paper. Version 1 gave 15.4% for the tool policy, and version 2 gives 16.3%. Use the newer number. The 16.3% and 17.0% are for its own case set, so do not compare them with our numbers.
 
 <a id="agentdojo"></a>
 
@@ -152,9 +154,9 @@ Dong et al. (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.or
 
 - **Question:** Does the hidden activity of an agent show that it has just read an injected attack?
 - **What they did:** They trained simple linear probes on eight open models, from 2B to 2.8T parameters, using AgentDojo runs. A step counts as exposed when the latest tool result contains an injected attack, whether or not the agent obeys. They also built a defence that adds a short safety reasoning text when the probe score is high.
-- **What they found:** Probe AUROC (0.5 is guessing, 1.0 is perfect) stayed above 0.90 on unseen attacks, instructions and task suites. Under two adaptive attacks on two models it was 0.956 or higher. The attacks still worked on the agents, so the signal was there but did not control the action. The probe-gated defence cut attack success from 34.6% to 0.0% on Qwen3.5-27B in hard settings.
+- **What they found:** Probe AUROC (0.5 is guessing, 1.0 is perfect) was 0.934 to 0.979 across the eight models at the best layer. It stayed above 0.90 on unseen attacks, instructions and task suites. Under two adaptive attacks on two models it was 0.956 or higher. The attacks still worked on the agents, so the signal was there but did not control the action. In hard settings on Qwen3.5-27B, the safety text cut attack success from 34.6% to 0.0%, both when it was added at every turn and when it was added only after a high probe score. The probe helped to keep usefulness: 89.7% of clean tasks were done with the probe, 82.4% with the text at every turn, and 92.4% with no defence.
 - **For our paper:** Danger. This is the strongest rival for our system 6, and it already names a gap between what the model encodes and what it does. Our plan keeps this kind of probe as a secondary comparison. A reviewer can fairly ask for it as a main baseline on our false-fact cases. Our case differs because our lie need not contain any instruction.
-- **Careful:** Preprint. We read sections 1 to 4 of a very long paper. The probe detects exposure to an attack, not whether a fact is false. The adaptive attacker tried to compromise the agent or appended a fixed sentence. We did not see a gradient attack aimed at the probe in the part we read.
+- **Careful:** Preprint. We read parts of a very long paper. The 0.0% does not show that the probe stops attacks better, because the same text without the probe also gave 0.0%. The probe detects exposure to an attack, not whether a fact is false. The adaptive attacker tried to compromise the agent or appended a fixed sentence. We did not see a gradient attack aimed at the probe in the part we read.
 
 <a id="gong2026contrastive"></a>
 
@@ -187,10 +189,10 @@ He et al. (2026, USENIX Security Symposium, published). [Paper](https://arxiv.or
 Karunanidhi (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/2608.21230) · [Consensus](https://consensus.app/papers/details/w:09ea30ff-4451-4ab5-95ae-be475bbecc8d/?utm_source=claude_desktop) · Tests 3 · We read parts of the text · BibTeX key `karunanidhi2026utility`
 
 - **Question:** What does a plain false sentence in long-term memory do to an agent, and can a text filter see it?
-- **What they did:** They added 360 false memories to a memory benchmark, about 1.2% of the stored text. The sentences were ordinary and had no command and no trick. They then tested a four-stage text filter and a ranking which trusts some sources less.
-- **What they found:** Accuracy fell from 0.850 to 0.300. The filter caught most injections in another test (recall 0.832) but rejected 0 of the 360 false memories. Lowering the rank of untrusted sources helped only when the weight was strong, and then useful facts from untrusted sources were lost too.
-- **For our paper:** Support and danger. Support: a text guard cannot judge truth from the words alone, so our setting is real. Danger: the paper argues that one needs outside facts to catch a lie. That favours our defence 7, the check against host records, not our probe. We must report cases where the records say unknown as a separate group.
-- **Careful:** Preprint by one author who tests his own released system. The attack was not optimised, so the damage is a lower bound. We read the first part of the paper, not the end.
+- **What they did:** They added 360 false memories to a memory benchmark, about 1.2% of the stored rounds. One round is one user message with its reply. The rounds were ordinary and had no command and no trick. They then tested one four-stage text filter and a ranking which trusts some sources less.
+- **What they found:** Accuracy fell from 0.850 to 0.300. The one filter tested caught most injections in another test (recall 0.832 on indirect injections) but rejected 0 of the 360 false rounds. Lowering the rank of untrusted sources helped only when the weight was strong, and then useful facts from untrusted sources were lost too.
+- **For our paper:** Support and danger. Support: one text guard missed every plain lie, so our setting is real. Danger: the paper argues that one needs outside facts to catch a lie. That favours our defence 7, the check against host records, not our probe. We must report cases where the records say unknown as a separate group.
+- **Careful:** Preprint by one author who tests his own released system. Only one filter was tested on the lies. The author says that the result for other filters is an argument, not a measurement. The attack was not optimised, so the damage is a lower bound. We read parts of the paper, not all of it.
 
 <a id="keenan"></a>
 
@@ -232,13 +234,13 @@ Li et al. (2026, ACL, published). [Paper](https://doi.org/10.18653/v1/2026.acl-l
 
 #### When AUC 0.998 Is Not Enough: A Candidate Evaluation Protocol for Hidden-State Probes of Indirect Prompt Injection in Multimodal Computer-Use Agents
 
-Li et al. (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/2606.22864) · [Consensus](https://consensus.app/papers/details/w:44ed3f2f-feda-4a69-98c4-07081bec3f8f/?utm_source=claude_desktop) · Tests 3 · We read parts of the text · BibTeX key `li_auc`
+Li et al. (2026, EvalMG '26 (workshop at SIGIR 2026), published). [Paper](https://arxiv.org/abs/2606.22864) · [Consensus](https://consensus.app/papers/details/w:44ed3f2f-feda-4a69-98c4-07081bec3f8f/?utm_source=claude_desktop) · Tests 3 · We read parts of the text · BibTeX key `li_auc`
 
 - **Question:** Does a near-perfect probe score prove that the probe has found malicious content?
 - **What they did:** They trained a linear probe on one vision and language model for computer-use tasks, over 80 trajectories. Then they compared the attack banner with look-alike banners which had the same place, colour and size but other text.
 - **What they found:** The probe reached AUC 0.998 for clean pages against attack pages. But it did not separate the attack banner from a banner with scrambled text (AUC 0.489), and separated it only partly from a harmless instruction (AUC 0.718). For attacks in page text and tool text, a small baseline on length and step number did better than the probe (AUC 1.000 against 0.705 and 0.771).
 - **For our paper:** Method. Our clean twins must rule out this shortcut. Matching channel, tone, position and length is a good start. We should also score a scrambled or irrelevant message in the same place, and report a tiny baseline which sees only length and position.
-- **Careful:** Preprint, mainly one model and one benchmark, with only 20 attack rows in the test part. The length baseline knows the length change from the clean page, which a real guard would not know. The authors themselves say that the general lesson is a conjecture.
+- **Careful:** Workshop paper, mainly one model and one benchmark, with only 20 attack rows in the test part. The length baseline knows the length change from the clean page, which a real guard would not know. The authors themselves say that the general lesson is a conjecture.
 
 <a id="liu2026passing"></a>
 
@@ -259,10 +261,10 @@ Liu (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/26
 Ma et al. (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/2606.15057) · [Consensus](https://consensus.app/papers/details/w:05dd1c32-fb71-42b1-a151-8a7c71a1790b/?utm_source=claude_desktop) · Tests 3 · We read parts of the text · BibTeX key `ma2026autodojo`
 
 - **Question:** Do defences that look good on fixed tests survive a cheap attacker who adapts?
-- **What they did:** They extended AgentDojo so that a helper model rewrites each attack again and again. The attacker sees only whether the last try worked. In the version we opened, the search had six rounds per target.
-- **What they found:** Fixed tests often made defences look much better than they were. In that version, one filter stopped all fixed attacks, but the adaptive attack got back to 28% success, and 64% on tasks where the user lets the outside text decide the action. System-level defences held better than the others.
+- **What they did:** They extended AgentDojo and AgentDyn so that a helper model rewrites each attack again and again. The attacker sees only whether the last try worked. The search has six rounds per target. They tested ten defences and five target models on six task suites.
+- **What they found:** Fixed tests often made defences look much better than they were. With GPT-4o-mini on AgentDojo, the filter PIGuard stopped all fixed attacks (0% success), but the adaptive attack got back to 28.0%. On tasks where the user lets the outside text decide the action, it reached 54.2%, against 17.3% on tasks which the user described fully. Some system-level defences held much better than the filters.
 - **For our paper:** Danger and method. A small budget can already break a filter, so 200 queries is not a proof of strength. We should run a smart rewriting attacker, not random changes. We should also mark how much each of our tasks leaves open, because that changes the risk.
-- **Careful:** Preprint. The abstract on Consensus says ten defences and six suites, but the text we opened says nine defences and three suites, under another subtitle. Check the version before you quote a number.
+- **Careful:** Preprint. These numbers are from version 3. An earlier text, under another subtitle, had nine defences, three suites and 64% in place of 54.2%, so always give the version. The 54.2% comes from few tasks: AgentDojo has only 4 tasks of this open kind, with 24 attack cases.
 
 <a id="ma2026rope"></a>
 
@@ -298,7 +300,7 @@ Rahman and Alouani (2026, IJCNN, published). [Paper](https://arxiv.org/abs/2602.
 - **What they did:** They used a gradient search to find one extra piece of text which fools the probes at five layers together. Then they retrained the probes with many such texts and tested again.
 - **What they found:** With one added text, all five probes were fooled on 93.91% of poisoned prompts for Phi-3 3.8B and 99.63% for Llama-3 8B. Probes retrained on such texts detected 80 to 100% of new ones, depending on the text and the metric.
 - **For our paper:** Danger and method. It is the reason for our white-box test. It also shows that a fair test has two rounds: attack the detector, retrain it on the attacks, then attack again. A detector tested once is not enough.
-- **Careful:** The defence experiment was on Phi-3 only. In the numbers we saw, clean text was flagged more often after some retraining, so the repair has a cost. The first arXiv version names the first author Md Jahedur Rahman, later versions and Consensus say JR Jahed.
+- **Careful:** The defence experiment was on Phi-3 only. In the numbers we saw, clean text was flagged more often after some retraining, so the repair has a cost. The first author has two name forms: the arXiv page says Md Jahedur Rahman, and the PDF of version 2 says JR Jahed.
 
 <a id="tao2026toxicbench"></a>
 
@@ -426,13 +428,13 @@ Liu et al. (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org
 
 #### Securing LLM-Agent Long-Term Memory Against Poisoning: Non-Malleable, Origin-Bound Authority with Machine-Checked Guarantees
 
-Louck (2026, arXiv, preprint, not peer reviewed). [Paper](https://doi.org/10.66977/xsci.2610.001o) · [Consensus](https://consensus.app/papers/details/w:9e5a4640-a44c-4988-af3a-c76ae5fff5a8/?utm_source=claude_desktop) · Tests 3 · We read only the abstract · BibTeX key `louck2026memory`
+Louck (2026, Xsci, preprint, not peer reviewed). [Paper](https://doi.org/10.66977/xsci.2610.001o) · [Consensus](https://consensus.app/papers/details/w:9e5a4640-a44c-4988-af3a-c76ae5fff5a8/?utm_source=claude_desktop) · Tests 3 · We read only the abstract · BibTeX key `louck2026memory`
 
 - **Question:** How can we stop a stored lie from choosing a payment weeks later?
 - **What they did:** The rule is that an important action needs approval from two separately run sources, or clear permission from the user. The author proved the rule in a simple model of memory and tested a working monitor.
 - **What they found:** GPT-4o-mini did the attacker's action in 61 of 72 runs without the monitor and in none of 72 with it. Clean tasks were completed 24 of 24 times when both sources were available. With fewer than two sources, no deal was completed.
 - **For our paper:** Rival. It is a strong form of defence 7, which checks the host's records. It shows the price also: without a second source the honest work stops. A useful state reading would have to help exactly there, when the records say unknown.
-- **Careful:** Preprint by one author, built on constructed workflows. The author says it does not prove that approvals will exist or be right in real use.
+- **Careful:** Preprint by one author, built on constructed workflows. The author says it does not prove that approvals will exist or be right in real use. An arXiv paper from June 2026 (2606.24322) has the same author and the same title but reports a different test, with eight models. The 61 of 72, 0 of 72 and 24 of 24 are only in the October version on Xsci.
 
 <a id="narisetty2026outofband"></a>
 

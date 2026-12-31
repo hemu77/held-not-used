@@ -16,7 +16,7 @@ This area asks the same thing about language models. A **world model** is an inn
 
 **2024: a legal next move is weak proof.** A model of Manhattan taxi routes gave legal turns almost always. But two routes to the same place often did not lead it to accept the same next steps [Vafa et al. (2024)](#vafa). So its map looked broken.
 
-**2025 and 2026: people open the model.** A new study of the taxi model found a very good map inside. The signal for the current place was too weak at hard moments, and nearby places interfered [Beckmann et al. (2026)](#beckmann). In Othello, 90% of illegal moves were legal on the board which the model held [Dubray (2026)](#dubray). In Tower of Hanoi, the inner map was clear at the end of the prompt, became hard to read, and partly came back in another form during the answer [Pereira and Zuidema (2026)](1_held_or_used.md#pereira2026).
+**2025 and 2026: people open the model.** A new study of the taxi model found a very good map inside. The signal for the current place was too weak at hard moments, and nearby places interfered [Beckmann et al. (2026)](#beckmann). In Othello, 90% of 327 illegal moves were legal on the board read from layer 5 of the model, against 11% for other illegal squares [Dubray (2026)](#dubray). In Tower of Hanoi, the inner map was clear at the end of the prompt, became hard to read, and partly came back in another form during the answer [Pereira and Zuidema (2026)](1_held_or_used.md#pereira2026).
 
 So we now know that a bad walk does not prove a missing map. We do not have one agreed reason for the bad walk.
 
@@ -36,7 +36,7 @@ One older source is not in our list: Dayan 1993, the first paper on the successo
 
 ## Where people disagree
 
-- **Wrong map or weak use?** Dubray says the rule is applied correctly to a wrong board [Dubray (2026)](#dubray). In chess, under one attack, only 2% to 58% of illegal moves fitted the probed board, and that board had little causal role in most models [Balogh and Jelasity (2026)](1_held_or_used.md#balogh). The two studies use different tests, so the numbers cannot be compared directly.
+- **Wrong map or weak use?** Dubray says the rule is applied correctly to a wrong board. Correcting that board made 55% of the illegal moves legal, and a random edit removed 19% [Dubray (2026)](#dubray). In chess, the probed board had little causal role in most models [Balogh and Jelasity (2026)](1_held_or_used.md#balogh). The chess paper also counts how illegal moves fit the probed board, but its table and its text give opposite directions, so we do not use that number.
 - **Lost or not used?** Pereira and Zuidema say the map becomes hard to read [Pereira and Zuidema (2026)](1_held_or_used.md#pereira2026). Matsutani and colleagues find that the graph is equally readable with few or many solved examples, but is used more when there are more examples [Matsutani et al. (2026)](#matsutani2026fewshot). In games, both problems appear together [Sobotka et al. (2026)](1_held_or_used.md#sobotka2026).
 - **Real graph or copying?** One study of walks in the prompt says both happen side by side [Kowalyshyn et al. (2026)](#kowalyshyn).
 
@@ -48,7 +48,7 @@ These pieces are **not** ours: readable but weakly used knowledge, legality read
 
 ## The hardest questions a reviewer can ask
 
-**1. "Maybe legality just fades. Then it is not held."** This is the best attack. Our answer is to measure readability in both windows. If the late reading fails, we must say "not held" and cite [Pereira and Zuidema (2026)](1_held_or_used.md#pereira2026). We have no result yet.
+**1. "Maybe legality just fades. Then it is not held."** This is the best attack. Our answer is to measure readability in both windows. If the late reading fails, we must say "not held" and cite [Pereira and Zuidema (2026)](1_held_or_used.md#pereira2026). In their paper the loss also depended on the probe: in Qwen the overall shape stayed mostly readable, while reading each disc fell to near chance. So one failed probe is weak proof of "not held". We have no result yet.
 
 **2. "A probe says yes, but the signal may be tiny."** Correct. In the taxi model the place was usually readable, and errors still came from a weak signal [Beckmann et al. (2026)](#beckmann). We should report signal strength at each choice beside accuracy.
 
@@ -77,13 +77,13 @@ These pieces are **not** ours: readable but weakly used knowledge, legality read
 
 #### Right Rules on a Wrong Board: A STAR Reading of Othello-GPT and of General Language Models
 
-Dubray (2026, Preprints.org, preprint, not peer reviewed). [Paper](https://doi.org/10.20944/preprints202612.0305.v1) · [Consensus](https://consensus.app/papers/details/w:04608d7c-45d0-495e-852d-a25c11777c1b/?utm_source=claude_desktop) · Tests 1 · We read only the abstract · BibTeX key `dubray`
+Dubray (2026, Preprints.org, preprint, not peer reviewed). [Paper](https://doi.org/10.20944/preprints202612.0305.v1) · [Consensus](https://consensus.app/papers/details/w:04608d7c-45d0-495e-852d-a25c11777c1b/?utm_source=claude_desktop) · Tests 1 · We read parts of the text · BibTeX key `dubray`
 
 - **Question:** When Othello-GPT plays an illegal move, did it forget the rule or does it hold a wrong board?
-- **What they did:** The author compared the board which the model holds with the real board at every move, corrected the held board, and then tried the same positions on general language models.
-- **What they found:** In 90% of the illegal moves, the move was legal on the board which the model held. Correcting that board removed more than half of the illegal moves. In general language models too, the author reads the errors as errors of the board, not of the rule.
+- **What they did:** The author read the board which the model holds, layer by layer, and compared it with the real board. He then corrected the wrong squares inside the model. He also gave the same positions to general language models and judged only their answers and written reasoning.
+- **What they found:** At layer 5, 90% of 327 illegal moves were legal on the board read from the model. For the other illegal squares at the same positions, it was only 11%. Correcting the wrong squares at this layer made 55% of the illegal moves legal. A random edit of the same size removed 19%. A stronger correction reached 67%. So at least a third of the mistakes survive a repair at this layer. In general language models too, the author reads the errors as errors of the board, not of the rule.
 - **For our paper:** Danger. If this is true for our graphs, late mistakes mean 'wrong map, used correctly' and not 'right map, not used'. Our wrong-map tests exist because of this paper.
-- **Careful:** It is a preprint with one author, and we could read only the abstract. Balogh and Jelasity report a different picture in chess.
+- **Careful:** It is a preprint with one author. The 90% is for layer 5. It was 77% at layer 3, 82% at layer 4 and 88% at layer 6, and we did not see why layer 5 was chosen. A probe shows that a board can be read, not that it is used. The general language models were not opened. We read most of the page, but not its last part.
 
 <a id="li_othello"></a>
 
@@ -247,13 +247,13 @@ Li et al. (2025, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/
 
 #### Language Models Represent Space and Time
 
-Gurnee and Tegmark (2024, ICLR, published). [Paper](https://arxiv.org/abs/2310.02207) · [Consensus](https://consensus.app/papers/details/w:44d3ae37-5bbc-4b92-b8dd-1a233104f130/?utm_source=claude_desktop) · Tests 1 · We read only the abstract · BibTeX key `gurnee2024space`
+Gurnee and Tegmark (2024, ICLR, published). [Paper](https://arxiv.org/abs/2310.02207) · [Consensus](https://consensus.app/papers/details/w:44d3ae37-5bbc-4b92-b8dd-1a233104f130/?utm_source=claude_desktop) · Tests 1 · We read parts of the text · BibTeX key `gurnee2024space`
 
 - **Question:** Do language models hold a picture of real space and time?
-- **What they did:** They trained probes on Llama-2 models with places from the world, the US and New York City, and with dates of people, artworks and news.
-- **What they found:** Space and time could be read with linear probes at several scales, and the result was stable across different wordings.
+- **What they did:** They trained probes on Llama-2 models with places from the world, the US and New York City, and with dates of people, artworks and news. In an appendix they also fixed the value of one 'time neuron' in Llama-2-7b and watched the predicted decade.
+- **What they found:** Space and time could be read with linear probes at several scales, and the result was stable across different wordings. For a song, a movie and a book, changing the one time neuron could change the predicted decade of publication.
 - **For our paper:** Background. It shows that ordinary language models hold map-like facts from training. Our maps are different: they are new and written in the prompt.
-- **Careful:** Reading a map is not the same as using it. From the abstract we cannot say that a causal test was done.
+- **Careful:** Reading a map is not the same as using it, and the authors say so too. The neuron test is small: one neuron, one model and three examples. It is about time, not about a map of places.
 
 <a id="liu2024middle"></a>
 
@@ -357,13 +357,13 @@ Duvelle and Grieves (2026, European Journal of Neuroscience, published). [Paper]
 
 #### Lost in Aggregation: A Multi-Scale Diagnostic Benchmark for LLM Spatial Navigation
 
-Jiang et al. (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/2606.22219) · [Consensus](https://consensus.app/papers/details/w:0157267e-bf12-41ab-b2a5-d3c9857056a7/?utm_source=claude_desktop) · Tests 1, 2 · We read only the abstract · BibTeX key `jiang2026aggregation`
+Jiang et al. (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/2606.22219) · [Consensus](https://consensus.app/papers/details/w:0157267e-bf12-41ab-b2a5-d3c9857056a7/?utm_source=claude_desktop) · Tests 1, 2 · We read parts of the text · BibTeX key `jiang2026aggregation`
 
 - **Question:** At which level do language models get lost in a maze?
 - **What they did:** They made 1,050 mazes of seven sizes and tested three chat models on whole routes and on small questions about walls, junctions and direction to the goal.
-- **What they found:** Whole routes failed almost always from 10 by 10, while the small questions were still answered at 30 to 75% far beyond that size. The first error was at a junction in 59% of cases, and almost never in the general direction (1%).
+- **What they found:** Whole routes failed almost always from 10 by 10, while the small questions were still answered at 30 to 75% far beyond that size. They labelled the first wrong move in 1,484 failed routes which had at least one readable move. About 59% of the error mix was at the middle level (junctions and dead ends), 39% at the level of single steps, and 1% at the level of the general direction. Inside whole routes, junction accuracy fell from 74% in the smallest mazes to 12% at 30 by 30. Asked alone at that size, it was 40%.
 - **For our paper:** Support and method. Looking at the first error is what our Test 2 also does. Junctions matter, so the number of legal moves must be in our baseline.
-- **Careful:** It is behaviour only, with route answers in one go. It is a preprint.
+- **Careful:** It is behaviour only, with route answers in one go. One mistake can get more than one label. Failed answers without a readable move are left out of the 1,484. It is a preprint.
 
 <a id="ziomek2026wikirace"></a>
 
@@ -484,6 +484,18 @@ Tolman (1948, Psychological Review, published). [Paper](https://doi.org/10.1037/
 - **What they found:** It is the usual source for the idea of a cognitive map, an inner picture of a place which guides movement.
 - **For our paper:** The root of the word 'map' in the professor's paper and in ours. Cite it for the idea only.
 - **Careful:** Later work questions both the famous shortcut experiment and the usual reading of this paper. See Duvelle and Grieves (2026) in this list.
+
+<a id="bhimavarapu2026"></a>
+
+#### Prediction, Symmetry, and Causal Interventions in a Tic-Tac-Toe Transformer
+
+Bhimavarapu (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/2612.20090) · [Consensus](https://consensus.app/papers/details/w:258c68bf-c3a9-4e52-a2de-58fa61dfb6a7/?utm_source=claude_desktop) · Tests 1 · We read only the abstract · BibTeX key `bhimavarapu2026`
+
+- **Question:** If a small model predicts games well, does it also play well, and can an edit inside change that?
+- **What they did:** The author trained a one-layer model with 204,301 parameters on random complete games of tic-tac-toe, three times with different seeds. Then activity in its feed-forward layer was exchanged between matched legal positions, in both directions. The partner position has the same move number and the same player, but no immediate win.
+- **What they found:** The exchanges moved the choice in the predicted direction in all three models. Reversing eight chosen output vectors raised the choice of an immediate win by 74.98 points. But the edited models predicted the training games less well, and a perfect opponent could still beat every one of them.
+- **For our paper:** Method. It already uses exchange between matched legal positions, in both directions, with random controls of the same size. We should do the same. It does not do Test 1: the partner is another board, not the same place with another history, and the target is winning and not legality. Early against late, a probe curve and large language models are left for us.
+- **Careful:** A toy model with one layer, by one author. The edit was chosen to help winning, so it does not show what the model does naturally. We read the abstract and the author's public code notes, not the paper itself. Preprint.
 
 ### Also important here, with the card on another page
 

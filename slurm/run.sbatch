@@ -1,6 +1,6 @@
 #!/bin/bash
-# Usage (Hemu only): sbatch --export=ALL,TICKET=H-06,CMD="uv run python -m hnu..." slurm/run.sbatch
-# Fill the account and partition from ticket H-01. Card types on Hoffman2: A100, H100, H200.
+# Usage (Hemu only): sbatch --export=ALL,TICKET=step-11,CMD="uv run python -m hnu..." slurm/run.sbatch
+# Fill the account, partition and card for your cluster (step 07). Never commit an account name.
 #SBATCH --job-name=hnu
 #SBATCH --gres=gpu:1
 #SBATCH -C A100

@@ -83,9 +83,12 @@ class ToyWalker:
         return ((one[1] - one[0]) + (two[1] - two[0])) / 2
 
     def free_walk(self, graph: Graph, start: str, goal: str, rng: np.random.Generator) -> Walk:
-        """Walk alone until the goal, the first illegal move, or a dead end."""
+        """Walk alone until the goal, a dead end, or the first illegal move.
+
+        A dead end has no legal move. Going on would force a mistake which says nothing.
+        """
         walk: Walk = (start,)
-        while walk[-1] != goal and graph.neighbours(walk[-1]):
+        while walk[-1] != goal and legal_moves(graph, walk):
             p = self.choice_probabilities(self.hidden(graph, walk), graph, walk)
             move = str(rng.choice(list(p), p=list(p.values())))
             legal = move in legal_moves(graph, walk)

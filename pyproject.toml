@@ -1,13 +1,34 @@
 [project]
 name = "hnu"
 version = "0.1.0"
-description = "Held, Not Used: swap, warning and security tests on graph walks"
+description = "Held, Not Used: does a small model hold and use what is legal on a map?"
 requires-python = ">=3.12,<3.14"
 dependencies = ["numpy>=2.1", "scipy>=1.14", "pyyaml>=6.0", "pandas>=2.2", "matplotlib>=3.9"]
 
-# GPU packages are pinned by ticket H-02 on the cluster, together with the model revisions.
-# [project.optional-dependencies]
-# gpu = ["torch", "transformers", "nnsight", "accelerate"]
+# Only for step 03 and the GPU steps: uv sync --extra cpu, or uv sync --extra gpu.
+# Tested together on 30 December 2026 with tiny Qwen3.5 and Gemma 4 models. Others need nothing.
+[project.optional-dependencies]
+cpu = ["torch==2.16.0", "transformers==5.27.1", "accelerate==1.16.0"]
+gpu = ["torch==2.16.0", "transformers==5.27.1", "accelerate==1.16.0"]
+
+[tool.uv]
+conflicts = [[{ extra = "cpu" }, { extra = "gpu" }]]
+
+[tool.uv.sources]
+torch = [{ index = "torch-cpu", extra = "cpu" }, { index = "torch-cu132", extra = "gpu" }]
+
+[[tool.uv.index]]
+name = "torch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "torch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
+
+[tool.coverage.run]
+omit = ["*/hnu/hooks.py"] # needs torch, tested on its own in step 03
 
 [project.scripts]
 hnu = "hnu.cli:main"
@@ -34,11 +55,14 @@ strict = true
 files = ["src"]
 
 [[tool.mypy.overrides]]
-module = ["scipy.*"]
+module = ["scipy.*", "torch.*", "transformers.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 addopts = "-q --strict-markers"
 testpaths = ["tests"]
 pythonpath = ["scripts"]
-markers = ["gpu: needs a GPU, run only by Hemu on the cluster"]
+markers = [
+  "gpu: needs a GPU, only Hemu runs it",
+  "torch: needs uv sync --extra cpu, for the hook engine",
+]

@@ -1,6 +1,6 @@
 name: GPU request
-description: Ask Hemu to run something. GPU work is on hold now, so the request waits in the list
-labels: [needs-gpu, blocked-gpu]
+description: Ask Hemu to run something. the limit is 59.8 hours for the whole paper
+labels: [needs-gpu]
 assignees: [hemu77]
 body:
   - type: textarea

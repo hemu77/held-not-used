@@ -1,47 +1,52 @@
-# GPU runbook (Hemu only)
+# GPU runbook (Hemu)
 
-> **On hold since 30 December 2026.** GPU access is not clear now, so nothing here can run today. See the state in [`CONTEXT.md`](../CONTEXT.md#state-of-the-work).
+**Never more than 59.8 GPU-hours.** 46 for the core. The other 13.8 only after a written yes from Hemu in the issue.
 
-## If the GPU is on another cluster or rented
+## Before every run
 
-The code does not care where it runs. Only these things change:
+1. Add up the hours in `runs/registry.csv`.
+2. Hours used + hours needed must be under 46. If not, stop.
+3. Everything is committed. The start script refuses if not.
+4. The run can continue after a stop.
+5. `uv sync --extra gpu` is done on this machine.
 
-1. The account, partition and card flags in your own shell or in `slurm/run.sbatch`. On a rented machine without Slurm, run the same `uv run ...` command directly.
-2. The folder for models and activations.
-3. The card and its speed. Time one unit of each workload again before you trust any hour estimate.
+## Hours
 
-Two rules stay the same everywhere: the code must be committed before a run, and every run gets a line in `runs/registry.csv`.
+| Step | Work | Planned | Measured in step 08 | Really used |
+| --- | --- | --- | --- | --- |
+| 07 to 09 | Set up, pilot, timing, swap place | 27 | | |
+| 11 | Main run, four models, checks, free walks | 17 | | |
+| 12 | Box replication | 2 | | |
+| | **Core** | **46** | | |
+| | Reserve | 13.8 | | |
 
-H-01 and H-04 fill the blanks. Never write a real account name or a token here.
+`uv run hnu check` turns red if the registry goes over 59.8.
 
-## One job
+## Which card
+
+| Model | Weights | Fits on the 8 GB laptop card? |
+| --- | --- | --- |
+| Qwen3.5-2B | 4.6 GB | By size yes, one prompt at a time. Not tested |
+| Qwen3.5-4B | 9.3 GB | No |
+| Gemma 4 E2B | 10.3 GB | No |
+| Gemma 4 E4B | 16.0 GB | No |
+
+By size, one card with 24 GB should be enough for all four, one after another. Not tested. Laptop hours are written in the registry too.
+
+## Machines (step 07 fills this, no account names)
+
+| Place | Card and memory | Longest job | Tested on |
+| --- | --- | --- | --- |
+| ? | ? | ? | ? |
+
+## Start a job
+
+With Slurm:
 
 ```bash
-sbatch --export=ALL,TICKET=H-06,CMD="uv run python -m hnu.<module> ..." slurm/run.sbatch
+sbatch --export=ALL,TICKET=step-08,CMD="uv run python scripts/run_pilot.py" slurm/run.sbatch
 ```
 
-The script stops if the code is not committed. That is on purpose.
+Without Slurm, on a rented machine: run the same `uv run ...` command directly. The code does not care where it runs.
 
-## Cards
-
-| Site | Card | Partition | Longest job | Usual wait | Tested on |
-| --- | --- | --- | --- | --- | --- |
-| Hoffman2 | A100 | ? | ? | ? | ? |
-| Hoffman2 | H100 | ? | ? | ? | ? |
-| Hoffman2 | H200 (only for Qwen4) | ? | ? | ? | ? |
-| UA Puma | V100S | ? | ? | ? | probes and statistics only |
-
-## Hours, from the plan
-
-| Ticket | Work | Planned | Measured in pilot | Really used |
-| --- | --- | --- | --- | --- |
-| H-04, H-05 | Setup, timing, layer checks | 27 | | |
-| H-06 | Four main models | 17 | | |
-| H-07 | Olmo pair | 9 | | |
-| H-08 | Warning walks | 12 | | |
-| H-09 | Security cases, guards, black-box attacks | 77 | | |
-| H-10 | White-box and AgentDojo | 79 | | |
-| H-11 | Box puzzle, Qwen4, reasoning, timeline | 25 | | |
-| | **Total** | **246** | | |
-
-After each run add one line to `runs/registry.csv` and copy the output to CyVerse with its SHA-256.
+After each run: one line in `runs/registry.csv`, and copy the output with its SHA-256 to a safe place outside git.

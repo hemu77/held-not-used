@@ -2,32 +2,34 @@
 
 [All areas](README.md) · [All papers in one table](all_papers.md) · [Words](../learn/glossary.md)
 
+> The warning test and the security test are [kept for a later paper](../later/README.md). For the core paper, read here the parts about statistics.
+
 ## What this area is about
 
 A teacher says, "This boy will fail." Did she see him go wrong in today's exam, or does she only know that the paper is hard? Both guesses can be right. Only the first helps this boy today.
 
 Language models have the same problem. A **warning score** is a number computed before a mistake, which should be higher when a mistake is coming. It can come from text, from uncertainty (how unsure the model is), or from a **probe**, a small detector which reads the model's hidden activity.
 
-Most papers report **AUROC**. Take one bad case and one good case at random. AUROC is the chance that the bad one has the higher score. 0.5 is guessing and 1.0 is perfect.
+Most papers report **AUROC**. Take one bad case and one good case at random. AUROC is the chance that the bad one has the higher score. A tie counts as half. 0.5 is guessing and 1.0 is perfect.
 
 ## The story so far
 
 First, people asked if models know when they are right. Large models gave sensible probabilities when the question format was right, but struggled on new tasks [Kadavath et al. (2022)](#kadavath2022know). Later, probes predicted a correct answer before any word was written [Moreno Cencerrado et al. (2025)](#cencerrado2025noanswer).
 
-Then the work moved to agents, which act in many steps. Probes predicted final failure from the first rounds [Ruan et al. (2026)](#ruan) and within the first three steps [Sherawat et al. (2026)](#sherawat).
+Then the work moved to agents, which act in many steps. Probes predicted final failure from the first rounds [Ruan et al. (2026)](#ruan) and within the first three steps [Sherawat et al. (2026)](#sherawat). But in one model of the second paper, the live alarm was no better than always saying "fail": precision was 0.656 when 0.650 of the runs failed.
 
-In September and October 2026 came the doubt. A score which only knows task difficulty reached AUROC up to 0.945, but was at chance between runs of the same task [EsfandyariDoulabi et al. (2026)](#esfandyari). A second paper found the same pattern in math reasoning [Bulut (2026)](#bulut2026path). A third showed that hidden states add little when the opponent is strong [Li et al. (2026)](#li2026incremental).
+In September and October 2026 came the doubt. A score which only knows how often the other runs of a task failed reached AUROC 0.945 over all tasks, and even more in two other data sets. Between runs of the same task it was at chance [EsfandyariDoulabi et al. (2026)](#esfandyari). Such a score needs earlier runs. A score from only the task text and the code repository reached 0.598. A second paper found the same pattern in math reasoning [Bulut (2026)](#bulut2026path). A third showed that hidden states often add little when the opponent is strong [Li et al. (2026)](#li2026incremental).
 
 So today we know that failure can be predicted across tasks. Whether early signals see *this run* going wrong is much less sure.
 
 ## How a warning score can fool you
 
-1. **It reads the map, not the walk.** Hard maps give more mistakes [EsfandyariDoulabi et al. (2026)](#esfandyari), [Bulut (2026)](#bulut2026path). *Test 2:* the baseline sees the graph, which helps, but the main result pools all maps. A within-graph AUROC and a map-only baseline are proposed (decision D-005), not yet accepted.
-2. **The opponent is weak.** With a strong baseline, hidden states added only 0.004 and 0.039 AUROC [Li et al. (2026)](#li2026incremental). *Test 2:* we freeze a combined baseline first, and need a gain of at least 0.05.
-3. **It works only at the end.** Uncertainty reached 0.85 at the finish, but no signal passed 0.60 at half way [Li et al. (2026)](#li_last). *Test 2:* the prediction is frozen before choice t, and the target is the first illegal move at t+1.
+1. **It reads the map, not the walk.** Hard maps give more mistakes [EsfandyariDoulabi et al. (2026)](#esfandyari), [Bulut (2026)](#bulut2026path). *Test 2:* the baseline sees the graph, which helps, but the main result pools all maps. A within-graph AUROC and a map-only baseline are proposed (decision D-005), not yet accepted. The within-graph AUROC matters more, because a map-only baseline can miss much of the real difficulty.
+2. **The opponent is weak.** With a strong baseline, hidden states added 0.0016 and 0.0040 AUROC on open answers, and 0.0289 and 0.0596 on multiple choice, for two models. When the baseline also saw the full answer text, 0.0596 fell to 0.0387 [Li et al. (2026)](#li2026incremental). *Test 2:* we freeze a combined baseline first, and need a gain of at least 0.05.
+3. **It works only at the end.** On deep research tasks, uncertainty reached a mean AUROC of 0.85 at the finish, but no signal had a mean above 0.60 at half way. On a command-line benchmark it was better, 0.655 to 0.781 at half way [Li et al. (2026)](#li_last). *Test 2:* the prediction is frozen before choice t, and the target is the first illegal move at t+1.
 4. **It repeats the model's own opinion.** Correctness probes can follow what the model believes, not what is true [Lu (2026)](#lu2026selfjudge). *Test 2:* labels come from the graph, and uncertainty is in the baseline. This reduces the problem but does not remove it.
 5. **It breaks on a new model.** One monitor fell to 0.527 without recalibration, against 0.885 with it [Dubey (2026)](#dubey). *Test 2:* Granite's outcomes stay sealed and are opened once. Granite's probe still gets graph labels, and we say so.
-6. **It is called a cause.** Probes read errors well, but patching did not repair them [Yuan et al. (2026)](#yuan2026hidden), [Sherawat et al. (2026)](#sherawat). *Test 2:* the score is checked against real swaps. If it fails there, we call it only a predictor.
+6. **It is called a cause.** Probes read errors well, but patching did not repair them [Yuan et al. (2026)](#yuan2026hidden), [Sherawat et al. (2026)](#sherawat). In the second paper it improved 0 of 9 and 0 of 12 pairs, in one model. *Test 2:* the score is checked against real swaps. If it fails there, we call it only a predictor.
 7. **It counts one map many times.** Error bars which ignore groups were up to about 3 times too small in one real test [Miller (2024)](#miller). *Test 2:* we resample whole graphs, with both methods on the same walks.
 8. **There are too few failures.** Small studies miss real effects and exaggerate others [Card et al. (2020)](#card2020power), and usual error bars are poor on small sets [Bowyer et al. (2025)](#bowyer2025clt). *Test 2:* at least 150 first-error walks in each test set, and a power simulation before registration.
 9. **We try until something works.** Many comparisons without correction mislead [Dror et al. (2017)](#dror2017replicability). *Test 2:* rules are filed first [van Miltenburg et al. (2021)](#miltenburg2021prereg), and each main claim gets one third of the 5% error level.
@@ -35,9 +37,9 @@ So today we know that failure can be predicted across tasks. Whether early signa
 
 ## Where people disagree
 
-**Does the signal survive when difficulty is removed?** One paper says yes, after splitting tasks into easy, medium and hard [Sherawat et al. (2026)](#sherawat). Two say that early signals are near chance within a task [EsfandyariDoulabi et al. (2026)](#esfandyari), [Bulut (2026)](#bulut2026path). Another found a within-problem difference, but with only 13 to 24 usable problems per model [Yuan et al. (2026)](#yuan2026hidden). The checks are different, so these results are not a clean contradiction.
+**Does the signal survive when difficulty is removed?** One paper says yes, after splitting tasks into easy, medium and hard. In the one model shown, AUROC was 0.72, 0.60 and 0.59 [Sherawat et al. (2026)](#sherawat). Two say that early signals are near chance within a task [EsfandyariDoulabi et al. (2026)](#esfandyari), [Bulut (2026)](#bulut2026path). Another found a within-problem difference, but with only 13 to 24 usable problems per model [Yuan et al. (2026)](#yuan2026hidden). The checks are different, so these results are not a clean contradiction.
 
-**Do hidden states add anything?** One paper found more signal inside than in behaviour [Ruan et al. (2026)](#ruan). Against a stronger output baseline the gain was small [Li et al. (2026)](#li2026incremental). When a probe disagreed with the model's answer, the gain over model confidence was 0.079 [Ravulapalli et al. (2026)](#ravulapalli2026legible).
+**Do hidden states add anything?** One paper found more signal inside than in behaviour [Ruan et al. (2026)](#ruan). Against a stronger output baseline the gain was very small on open answers and larger on multiple choice, 0.0289 and 0.0596 [Li et al. (2026)](#li2026incremental). When a probe disagreed with the model's answer, the gain over model confidence was 0.079 [Ravulapalli et al. (2026)](#ravulapalli2026legible).
 
 **Does a monitor transfer?** One fell close to chance level without recalibration [Dubey (2026)](#dubey). A text-only monitor kept most of its strength on a new family, after its threshold was set on validation data [Wang et al. (2026)](#wang2026failfast).
 
@@ -51,7 +53,7 @@ We take only this narrow part, as one piece of the combination in CONTEXT.md. We
 
 **"Is your gain only map difficulty?"** The baseline sees the graph, so part of this is covered. The registered rule does not fully answer it. The within-graph score would, and D-005 should be accepted before the freeze.
 
-**"Why should you get 0.05 when others got 0.004 and 0.039?"** We have no result yet. Our score uses an exact rule state, which question-answering work does not have. This is a hope, not evidence. If the gain is smaller, H2 fails and we report it.
+**"Why should you get 0.05 when others mostly got less?"** In [Li et al. (2026)](#li2026incremental) only one of four main gains passed 0.05. It was 0.0596, and it fell to 0.0387 when the baseline saw the full answer text. We have no result yet. Our score uses an exact rule state, which question-answering work does not have. This is a hope, not evidence. If the gain is smaller, H2 fails and we report it.
 
 **"If the gain is not significant, does the score add nothing?"** No. That needs an equivalence test, which checks that an effect is smaller than a limit fixed earlier [Lakens et al. (2018)](#lakens2018tost). H2 has no such test, so we would report the interval only.
 
@@ -80,37 +82,37 @@ We take only this narrow part, as one piece of the combination in CONTEXT.md. We
 
 #### Disentangling Task Difficulty from Run-Level Failure in Agent Failure Prediction
 
-EsfandyariDoulabi et al. (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/2610.05572) · [Consensus](https://consensus.app/papers/details/w:34d1a809-2a77-4577-a10f-36f8634af901/?utm_source=claude_desktop) · Tests 2 · We read only the abstract · BibTeX key `esfandyari`
+EsfandyariDoulabi et al. (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/2610.05572) · [Consensus](https://consensus.app/papers/details/w:34d1a809-2a77-4577-a10f-36f8634af901/?utm_source=claude_desktop) · Tests 2 · We read parts of the text · BibTeX key `esfandyari`
 
 - **Question:** Do failure predictors see that this run is going wrong, or only that the task is hard?
 - **What they did:** They used benchmarks where the same agent tries the same task many times. They separated comparisons between different tasks from comparisons between good and bad runs of one task.
-- **What they found:** More than 99.93% of the pairs behind the usual pooled AUROC compare different units (one unit is one model on one task). A predictor that only knows task difficulty reached AUROC up to 0.945 but was at chance within a task. Early monitors were at 0.50 to 0.55 within a task, and early hidden-state probes were weak too.
-- **For our paper:** This is the biggest danger to Test 2. Our registered H2 is a pooled gain, so alone it cannot rule out map difficulty. We need several walks on each graph, a within-graph AUROC and a map-only baseline. Decision D-005 proposes this, but it is not accepted yet.
-- **Careful:** The weak result is for early steps. The paper says that within-task prediction improves later in a run and is stronger for weaker agents.
+- **What they found:** In two of the data sets, more than 99.93% of the pairs behind the usual pooled AUROC compare different units (one unit is one model on one task). A score made from the results of the other runs of the same unit reached a pooled AUROC of 0.945 in one data set, 0.974 in a second and a median of 0.985 in a third. Inside a unit it is 0.500 by design. A score made before the run from only the task text and the code repository reached 0.598 in the first data set. Early monitors stayed near chance within a task (about 0.45 to 0.54 in the first five steps). Early hidden-state probes were weak too, with means of 0.509 and 0.513.
+- **For our paper:** This is the biggest danger to Test 2. Our registered H2 is a pooled gain, so alone it cannot rule out map difficulty. We need several walks on each graph, a within-graph AUROC and a map-only baseline. A map-only baseline may be much weaker than the true difficulty, as 0.598 against 0.945 shows here, so beating it is not enough. Decision D-005 proposes this, but it is not accepted yet.
+- **Careful:** The 0.945 score uses the results of other runs, so nobody can have it before a new task is tried. The weak result is mostly for early steps. In some data sets within-task prediction improves later in a run and is stronger for weaker agents, but in one large data set it stayed at chance up to twenty turns.
 
 <a id="li2026incremental"></a>
 
 #### Detecting Errors in Large Language Model Responses: The Incremental Predictive Value of Hidden States
 
-Li et al. (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/2610.27455) · [Consensus](https://consensus.app/papers/details/w:18ad33de-ab7e-4566-a626-541c7d156c05/?utm_source=claude_desktop) · Tests 2 · We read only the abstract · BibTeX key `li2026incremental`
+Li et al. (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/2610.27455) · [Consensus](https://consensus.app/papers/details/w:18ad33de-ab7e-4566-a626-541c7d156c05/?utm_source=claude_desktop) · Tests 2 · We read parts of the text · BibTeX key `li2026incremental`
 
 - **Question:** How much do hidden states add when the output-side baseline is already strong?
 - **What they did:** They built one combined baseline from everything visible at the output. Then they measured detection before and after adding hidden states, with the same splits and rules.
-- **What they found:** Adding hidden states raised AUROC by about 0.004 on open-ended generation and 0.039 on multiple choice.
-- **For our paper:** This is a direct danger to H2. Our rule needs a gain of at least 0.05, and both gains here are smaller. The design is also the right model for our own comparison.
+- **What they found:** In the main test, adding hidden states raised AUROC by 0.0016 (Qwen) and 0.0040 (Llama) on open-ended generation, and by 0.0289 (Qwen) and 0.0596 (Llama) on multiple choice. When the Llama baseline also saw the full answer text, not only the chosen option, its gain fell from 0.0596 to 0.0387 (95% interval 0.0264 to 0.0515).
+- **For our paper:** This is a direct danger to H2. Our rule needs a gain of at least 0.05. Only one of the four main gains passed it, and it fell below 0.05 when the baseline got more text. So our baseline must see everything that is visible in the output. The design is also the right model for our own comparison.
 - **Careful:** It is about wrong answers to questions, not walks with state. Small gains there do not decide our result, but they tell us to expect a hard test.
 
 <a id="sherawat"></a>
 
 #### Do LLM Agents Know When They Will Fail? Probing Trajectory-Level Outcome Signals in Interactive Decision-Making
 
-Sherawat et al. (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/2612.09388) · [Consensus](https://consensus.app/papers/details/w:dff6f2b1-7675-4bf3-b9aa-52382e7ad37b/?utm_source=claude_desktop) · Tests 1, 2 · We read only the abstract · BibTeX key `sherawat`
+Sherawat et al. (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/2612.09388) · [Consensus](https://consensus.app/papers/details/w:dff6f2b1-7675-4bf3-b9aa-52382e7ad37b/?utm_source=claude_desktop) · Tests 1, 2 · We read parts of the text · BibTeX key `sherawat`
 
 - **Question:** Does an agent's hidden activity show how the whole run will end?
-- **What they did:** They probed five models from two families on WebShop and ALFWorld runs. They checked other explanations such as prompt length and task difficulty, and then patched hidden states from good runs into failing runs.
-- **What they found:** A simple probe reached AUROC from 0.577 to 0.851 over ten model and environment pairs, and the signal appeared within the first three steps. It stayed when tasks were split into easy, medium and hard groups. Patching never improved the final reward.
+- **What they did:** They probed five models from two families on WebShop and ALFWorld runs. They checked other explanations such as prompt length and task difficulty. Then, in one model (Qwen2.5-72B) on WebShop, they patched hidden states from good runs into failing runs.
+- **What they found:** A simple probe that scores the whole run reached AUROC from 0.577 to 0.851 over ten model and environment pairs. In one model the signal stayed when tasks were split into easy, medium and hard groups (0.72, 0.60 and 0.59). As a live alarm it nearly always fired within the first three steps, but in Qwen2.5-72B its precision was 0.656 when 0.650 of all runs failed, so it was no better than always saying "fail". Patching improved the final reward in 0 of 9 pairs with a broad patch and 0 of 12 pairs with a single-layer patch.
 - **For our paper:** This is the nearest work to Test 2. We cannot claim to be first to read failure early. Our difference is the target (the first illegal move, one full choice ahead), the gain over a strong baseline, and one sealed test on a new family.
-- **Careful:** The abstract describes a check with easy, medium and hard groups. That is weaker than comparing good and bad runs of the very same task.
+- **Careful:** The check with easy, medium and hard groups is weaker than comparing good and bad runs of the very same task, which the paper does not report. The patching test is small and covers one model in one environment.
 
 <a id="miller"></a>
 
@@ -130,13 +132,13 @@ Miller (2024, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs
 
 #### It's the Problem, Not the Path: Budget and Difficulty Confounds in LLM Reasoning Trajectories
 
-Bulut (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/2609.03436) · [Consensus](https://consensus.app/papers/details/w:7c5ccf25-b556-4af9-be27-6d837d95bc97/?utm_source=claude_desktop) · Tests 2 · We read only the abstract · BibTeX key `bulut2026path`
+Bulut (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/2609.03436) · [Consensus](https://consensus.app/papers/details/w:7c5ccf25-b556-4af9-be27-6d837d95bc97/?utm_source=claude_desktop) · Tests 2 · We read parts of the text · BibTeX key `bulut2026path`
 
 - **Question:** Do early hidden signals tell about this attempt, or only about the problem?
 - **What they did:** The author ran a pre-registered test with a difficulty baseline, and also rebuilt a published early-prediction result on public data.
-- **What they found:** A score which never sees the reasoning reached AUROC 0.873 on 192,000 generations. The rebuilt early probe had a pooled score of 0.849, but within one problem it was no better than chance at all ten points checked (for example 0.496 at the point t=4). The registered test found no detectable outcome signal beyond problem difficulty.
+- **What they found:** A score which never sees the reasoning reached AUROC 0.873 on 192,000 generations. The rebuilt early probe had a pooled score of 0.849, measured with eight samples per problem. Within one problem, measured with all 256 samples for each of 22 problems, it was no better than chance at all ten points checked (for example 0.496 at the point t=4). The registered test found no detectable outcome signal beyond problem difficulty.
 - **For our paper:** A second and separate warning about the same trap as EsfandyariDoulabi et al. It says that a question-only baseline or a within-problem test is required. For us this means a map-only baseline or a within-graph score.
-- **Careful:** It does not prove that no within-attempt signal exists anywhere. A later check in the same paper found a small leftover signal, mostly in three problems.
+- **Careful:** The 0.849 and the 0.496 come from two different sample sets, so they are not one direct before-and-after comparison. The paper does not prove that no within-attempt signal exists anywhere. A later check in the same paper found a small leftover signal, mostly in three problems.
 
 <a id="dubey"></a>
 
@@ -157,10 +159,10 @@ Dubey (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/
 Li et al. (2026, EMNLP, published). [Paper](https://arxiv.org/abs/2608.29685) · [Consensus](https://consensus.app/papers/details/w:8b0e3680-32e6-40fc-8bc3-52b5f67204b3/?utm_source=claude_desktop) · Tests 2 · We read parts of the text · BibTeX key `li_last`
 
 - **Question:** Can a model's own uncertainty in the middle of a long task predict failure?
-- **What they did:** They tested stated confidence, perplexity and other uncertainty signals at each stage of long research tasks, over 15 model and benchmark pairs.
-- **What they found:** Stated confidence at the end gave a mean AUROC of 0.85. At half of the run, no signal passed 0.60, and mixing five signals did not help. Agents often leave one search path for another, so early signals lose their link with the end.
+- **What they did:** They tested stated confidence, perplexity and other uncertainty signals at each stage of long research tasks. They averaged the scores over 15 model and benchmark pairs.
+- **What they found:** Stated confidence at the end gave a mean AUROC of 0.85. At half of the run, no signal had a mean AUROC above 0.60, and mixing five signals did not beat stated confidence alone. Agents often leave one search path for another, so early signals lose their link with the end.
 - **For our paper:** It supports two choices in Test 2: predict only one choice ahead, not the final result, and keep plain uncertainty inside the baseline.
-- **Careful:** The result depends on the task. On a command-line coding benchmark, confidence at half of the run gave AUROC from 0.655 to 0.781. A walk also builds on earlier moves, so our uncertainty baseline may be strong.
+- **Careful:** The 0.60 is a mean over 15 pairs on deep research tasks, not a limit for each pair. When the authors kept the lowest confidence seen so far, the mean at half way was 0.62. The result also depends on the task. On TerminalBench, a command-line benchmark, confidence at half of the run gave AUROC from 0.655 to 0.781. A walk also builds on earlier moves, so our uncertainty baseline may be strong.
 
 <a id="lu2026selfjudge"></a>
 
@@ -250,13 +252,13 @@ Wang et al. (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.or
 
 #### Hidden Error Awareness in Chain-of-Thought Reasoning: The Signal Is Diagnostic, Not Causal
 
-Yuan et al. (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/2605.09502) · [Consensus](https://consensus.app/papers/details/w:4417d725-100c-47af-992a-1ffbd17407ba/?utm_source=claude_desktop) · Tests 1, 2 · We read parts of the text · BibTeX key `yuan2026hidden`
+Yuan et al. (2026, ICML Workshop on Mechanistic Interpretability, published). [Paper](https://arxiv.org/abs/2605.09502) · [Consensus](https://consensus.app/papers/details/w:4417d725-100c-47af-992a-1ffbd17407ba/?utm_source=claude_desktop) · Tests 1, 2 · We read parts of the text · BibTeX key `yuan2026hidden`
 
 - **Question:** Do models notice their own reasoning errors inside, and can that signal repair them?
 - **What they did:** They probed hidden states during step-by-step math reasoning and compared with stated confidence and text. Then they tried four ways to use the signal for repair.
 - **What they found:** One model's probe reached 0.95 AUROC on full solutions and 0.79 from the first step. On problems with both good and bad attempts, wrong attempts got higher error scores. All four repair methods failed, so the authors call the signal a reading and not a cause.
 - **For our paper:** It supports an early inner signal, and it gives a within-problem check which we can copy. It also warns us not to call our warning score a measure of use without a real edit.
-- **Careful:** Results differ between models: cross-validated AUROC was only 0.669 for the 7B Qwen model. The within-problem check had just 13 to 24 mixed problems per model, and the gap was small for the 14B model.
+- **Careful:** This is a workshop paper, not a main conference paper. Results differ between models: cross-validated AUROC was only 0.669 for the 7B Qwen model. The within-problem check had just 13 to 24 mixed problems per model, and the gap was small for the 14B model.
 
 <a id="cencerrado2025noanswer"></a>
 

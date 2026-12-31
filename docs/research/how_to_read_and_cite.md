@@ -49,6 +49,6 @@ Question in one sentence:
 What they changed or measured:
 Main number, with its meaning:
 What would make it wrong:
-What it changes for our Test 1, 2 or 3:
+What it changes for our core paper:
 One thing I did not understand:
 ```

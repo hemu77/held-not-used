@@ -48,7 +48,7 @@ def demo() -> int:
         print(f"    a probe reads inside it: legal move is {says}")
         print(f"    share for B against D:   {before:.2f} before, {after:.2f} after the swap\n")
     print("Both toys hold the answer. Only toy 1 acts on it. Toy 2 is 'held, not used'.")
-    print("The paper asks if real language models become more like toy 2 as a walk gets longer.")
+    print("The paper asks if real language models become more like toy 2 at later choices.")
     print("\nThis is a toy. We planted this behaviour, so it proves nothing about real models.")
     return 0
 
@@ -103,7 +103,7 @@ CHECKS = {
     "format": ("-m", "ruff", "format", "--check", "-q"),
     "lint": ("-m", "ruff", "check", "-q"),
     "types": ("-m", "mypy"),
-    "tests": ("-m", "pytest", "-m", "not gpu", "--cov=hnu", "--cov-fail-under=85"),
+    "tests": ("-m", "pytest", "-m", "not gpu and not torch", "--cov=hnu", "--cov-fail-under=85"),
     "project rules": ("scripts/check_repo.py",),
     "big files and secrets": ("scripts/guard.py",),
 }

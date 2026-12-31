@@ -18,18 +18,19 @@ The model may hold a fact and act against it. Papers call this a belief-action g
 
 **Third step, 2026: the gap appears in agents.** An agent is a model that acts step by step. [Sobotka et al. (2026)](#sobotka2026) found it in games, [Okcu et al. (2026)](#okcu) in grid worlds, and [Luo et al. (2026)](#luo) for the value of actions. [Chen et al. (2026)](#chen_block) found it for safety: moving the judgement moves the action much less. So the gap itself is known. We did not discover it.
 
-**Fourth step: where in the network?** Reading and using can happen at different depths. One paper reads a fact best in early layers, but patching there does almost nothing [Okamoto and Sarti (2026)](#okamoto2026). In a coding agent, the decision to stop can be changed only in late layers [Vicentino (2026)](#vicentino2026).
+**Fourth step: where in the network?** Reading and using can happen at different depths. One paper reads a fact best in early layers, but patching there does almost nothing [Okamoto and Sarti (2026)](#okamoto2026). In a coding agent, patching changed the decision to stop only in late layers, and only at 5 of 12 tested points [Vicentino (2026)](#vicentino2026).
 
 **Fifth step: what happens over time?** This is the step nearest to us.
 
-- [Mehta and Datta (2026)](#mehta2026plans) keeps the actions fixed and removes the plan from the history. The effect of the plan on hidden activity falls 4.1 times from the first later action to the second, in one large Llama model.
-- [Dongre et al. (2026)](#dongre2026) follows 50-turn chats. Some models fail while goal information is still readable, and patching the hidden state gives no detectable effect.
-- [Pereira and Zuidema (2026)](#pereira2026) follows the puzzle state while the model writes. The state becomes hard to read when the model commits to its answer, and partly comes back in another form while the moves are written. So a probe fitted at one point can miss it. Pushing the early state back helps one of the two models.
+- [Mehta and Datta (2026)](#mehta2026plans) keeps the actions fixed and removes the plan from the history. The difference in hidden activity falls 4.1 times from the first later action to the second, in one large Llama model. The two histories also differ in length and position, so this is not only the effect of the plan's content.
+- [Dongre et al. (2026)](#dongre2026) follows 50-turn chats. Probes on the hidden state predict if recall will succeed or fail. In 30 pairs, patching the hidden state gave no detectable effect which belongs to the right facts.
+- [Pereira and Zuidema (2026)](#pereira2026) follows the puzzle state while the model writes. The state becomes hard to read when the model commits to its answer, and partly comes back in another form while the moves are written. So a probe fitted at one point can miss it. Pushing the early state back fixed 26 of 48 failed problems in one model and only 6 of 72 in the other, each at its best strength.
 - [Zhang et al. (2026)](#zhang2026cma) takes robot policies, gives them two pasts with the same present, and swaps the memory at early and late events.
+- [Mouseli and Moayedi (2026)](#mouseli2026) follows file locks which change during a task. Two histories differ in one lock value, and hidden activity is copied between them. The action and the model's own answer about the lock depend on different parts of the prompt. Early and late steps are not compared in this copying test.
 
 ## Where people disagree
 
-**Is the fact lost, or only ignored?** [Pereira and Zuidema (2026)](#pereira2026) says that the state becomes hard to read, or changes its form. [Okcu et al. (2026)](#okcu) and [Luo et al. (2026)](#luo) say that it is often present but weakly tied to action. Both can be true in different tasks. [Haraguchi et al. (2026)](#haraguchi2026) adds a middle answer: the right item stays readable, but its lead over the next item becomes thin, and behaviour follows that lead.
+**Is the fact lost, or only ignored?** [Pereira and Zuidema (2026)](#pereira2026) says that the state becomes hard to read, or changes its form. [Okcu et al. (2026)](#okcu) and [Luo et al. (2026)](#luo) say that it is often present but weakly tied to action. Both can be true in different tasks. [Haraguchi et al. (2026)](#haraguchi2026) adds a middle answer: the right item stays readable, but its lead over the next item becomes thin, and behaviour falls together with that lead. We did not see a test that the thin lead is the cause.
 
 **Is a failed edit proof of no use?** No. In [Luo et al. (2026)](#luo), pushing along the probe direction did little, but a better learned edit worked. In [Brodjian et al. (2026)](#brodjian), how well a state can be read did not predict which edit works. In [Sharma et al. (2026)](#sharma2026), blocking attention mattered much more than removing the readable part of hidden activity.
 
@@ -100,9 +101,9 @@ Pereira and Zuidema (2026, arXiv, preprint, not peer reviewed). [Paper](https://
 
 - **Question:** Why do reasoning models fail at the Tower of Hanoi puzzle, when they understand the starting position?
 - **What they did:** They probed the puzzle state in small models trained from scratch and in Qwen3.6-27B and DeepSeek-R1-Distill-Qwen-32B, at several stages of writing the answer. Then, at every generated token, they pushed the activity back towards the clean representation of the current board.
-- **What they found:** Both large models hold the state almost perfectly at the end of the prompt. It becomes hard to read at the point where the model commits to an answer, and partly returns in another form while moves are written. Pushing it back fixed 26 of 48 failed problems for Qwen, but only 6 of 72 for DeepSeek.
+- **What they found:** Both large models hold the state almost perfectly at the end of the prompt. At the point where the model commits to an answer, it becomes harder to read, but how much depends on the probe. In Qwen the overall shape of the state stayed mostly readable, while reading each disc fell to near chance. While moves are written, a disc-by-disc form partly returns. Pushing the activity back, at the best of five strengths for each model, fixed 26 of 48 failed problems for Qwen, but only 6 of 72 for DeepSeek.
 - **For our paper:** The most direct rival story. They say the model loses the state. We say it keeps the state and uses it less. If our readability falls between early and late moves, their story fits better and H1 fails. The strongest danger to our story. It says the map fades, so the failure is 'not held any more' and not 'held but not used'. It also already follows a state representation along a plan. If our late legality reading drops, we must report their explanation and not ours.
-- **Careful:** One puzzle with four discs, and several figures use a single random seed. The state came back in a different form, so a probe fitted at one position can miss a state which is still there.
+- **Careful:** One puzzle with four discs, and several figures use a single random seed. The rescue numbers are the best of five strengths, tried on the same failed problems. The state came back in a different form, so a probe fitted at one position, or one kind of probe, can miss a state which is still there.
 
 <a id="ravichander2021"></a>
 
@@ -149,10 +150,10 @@ Basu et al. (2026, SSRN Electronic Journal, preprint, not peer reviewed). [Paper
 Brodjian et al. (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/2610.12847) · [Consensus](https://consensus.app/papers/details/w:e4daf3a7-c0b1-45f7-921d-956d2d9f8b87/?utm_source=claude_desktop) · Tests 1 · We read parts of the text · BibTeX key `brodjian`
 
 - **Question:** If we change the state inside a generative model, does its next output change as if we had changed the real world?
-- **What they did:** They tried two ways of editing: steer along probes, or learn a direct map from the simulator state to the model's hidden state. They tested both in Othello and in a world of moving discs.
-- **What they found:** Which way works depends strongly on the environment, and how well the state can be read does not predict it. The direct map can succeed even when steering along probes fails.
-- **For our paper:** Method warning. If our probe-direction swap fails, a reviewer can say that we used the wrong edit. The whole-site swap and the late-fitted directions are our answer.
-- **Careful:** The Consensus text for this paper was not available. This record rests on search snippets of the arXiv page and PDF, so open the paper before quoting it.
+- **What they did:** They trained transformers with eight blocks on Othello, on three simpler Othello games, and on a world of two moving discs. They tried two ways of editing: move the hidden state along probes, or learn a direct map from the simulator state to the hidden state and write it in. Then they checked if the next output matched the output of an edited simulator.
+- **What they found:** In normal Othello all editors worked. In one simpler Othello only the direct map worked. In the game without flipping, all editors failed, although the probe read the board perfectly. In the basic disc world, editing along probes failed, but the direct map worked (edit score +0.59, where +1 is best and -1 is worst). So a well-read state does not tell us if an edit will work. In Othello, editing worked only around the middle of the network.
+- **For our paper:** Method warning. If our probe-direction swap fails, a reviewer can say that we used the wrong edit or the wrong layer. A failed edit can happen even with perfect reading. The whole-site swap and the late-fitted directions are our answer.
+- **Careful:** These are small models trained on one game or one simple world, not general language models. The edits are tested for one step only, and most results use one training seed. We read the main text and most of the appendix, not the last part.
 
 <a id="chen_block"></a>
 
@@ -186,8 +187,8 @@ Dongre et al. (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.
 
 - **Question:** Why do models forget the rules of a conversation after many turns?
 - **What they did:** They measured how much attention goes back to the goal words, turn by turn, and trained probes on the hidden state to predict whether recall will succeed. In Mistral they also cut the attention path by force, and tried patching the hidden state in failed cases.
-- **What they found:** Some models fail although goal information can still be read. Cutting attention in Mistral dropped recall from near perfect to 11% on a 20-fact task. Patching at the best probe layer, or over 11 layers, gave no detectable fact-specific effect in 30 pairs.
-- **For our paper:** Danger. It already joins turns, readable information and a failed patch. It also gives a rival cause: later moves may respond less because attention to the early text is weaker. We should log attention to earlier mentions at every choice.
+- **What they found:** In a task with five facts, probes on the hidden state could predict if recall would succeed, with an AUC of up to 0.99 (0.5 is guessing, 1 is perfect). In a different task with 20 facts, forced closing of attention in Mistral dropped recall from near perfect to 11.2% at turn 50. Patching was tested with five facts, in 30 pairs. At the best probe layer, or over 11 layers, it gave no detectable effect which belongs to the right facts. A patch with wrong facts did almost the same.
+- **For our paper:** Danger. It already joins turns, a hidden signal which predicts recall, and a failed patch. It also gives a rival cause: later moves may respond less because attention to the early text is weaker. We should log attention to earlier mentions at every choice.
 - **Careful:** Their probe predicts success or failure, not the content of the state. The authors say their probe claims are about encoding, not causal use. A null from 30 pairs is weak evidence.
 
 <a id="haraguchi2026"></a>
@@ -199,8 +200,8 @@ Haraguchi et al. (2026, arXiv, preprint, not peer reviewed). [Paper](https://arx
 - **Question:** Can an agent learn from history which source is reliable, and then follow it?
 - **What they did:** Sources make claims and later facts show who was right. They changed the number of sources, the number of revealed results and the delay. They read the best source from inside and used patching to study failures.
 - **What they found:** More sources made the model follow the best source less, although the best source could still be identified inside. What fell together with behaviour was the margin, meaning how far the best source stood above the next one. A delay barely mattered.
-- **For our paper:** Danger, very recent. A probe can keep the right answer while the margin gets thinner, and the thin margin explains the behaviour. Balanced accuracy alone will miss this. We should report the legal-minus-illegal probe margin at every choice.
-- **Careful:** The conditions change load and delay, not the position inside one walk. The oracle-targeted fix worked partly in Qwen2.5-7B and not in gemma-4 31B.
+- **For our paper:** Danger, very recent. A probe can keep the right answer while the margin gets thinner, and behaviour falls together with the margin. Balanced accuracy alone will miss this. We should report the legal-minus-illegal probe margin at every choice.
+- **Careful:** Falling together is not proof of a cause. We saw no test that the thin margin itself makes the model choose wrongly. The conditions change load and delay, not the position inside one walk. The oracle-targeted fix worked partly in Qwen2.5-7B and not in gemma-4 31B.
 
 <a id="karim2026"></a>
 
@@ -234,9 +235,9 @@ Mehta and Datta (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxi
 
 - **Question:** After an agent writes a plan, for how many steps does that plan still change its inner activity?
 - **What they did:** They kept the same actions and observations, and ran the model with and without the plan in its history. At every later action they measured how different the hidden states were.
-- **What they found:** On Llama-3.1-70B in ALFWorld, a text household game, the difference fell 4.1 times from the first action after the plan to the second. An 8B model fell 5.6 times. Qwen3 did not show the same timing.
-- **For our paper:** Danger to the words 'tracked along a trajectory'. They already have a step-by-step curve of how much an earlier part of history matters inside. It measures a change in activity. We measure a change in the next choice, for a named state, with equal lag.
-- **Careful:** The authors list confounds: the two histories differ in length and position, and their probe can partly read the step number. Our matched walks remove the length problem, but we must still test for step-number leakage.
+- **What they found:** On Llama-3.1-70B in ALFWorld, a text household game, the difference fell 4.1 times, from 0.453 at the first action after the plan to 0.110 at the second (cosine distance, 0 means the same direction). For Llama-3.1-8B it fell 5.6 times. In Qwen3 it did not fall, and grew to about 0.13 at the latest measured calls.
+- **For our paper:** Danger to the words 'tracked along a trajectory'. They already have a step-by-step curve of how much an earlier part of history changes the activity inside. It measures a change in activity, and not only from the plan's content. We measure a change in the next choice, for a named state, with equal lag.
+- **Careful:** The two histories differ in plan content, length, token positions and text structure, all together. So the fall is not a clean measure of the plan's content, and the authors say it does not mean that the model erased the plan. The step number can also be read from the hidden states. Our matched walks remove the length problem, but we must still test for step-number leakage.
 
 <a id="okamoto2026"></a>
 
@@ -278,13 +279,13 @@ Sobotka et al. (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv
 
 #### The Lever Is Late: Causal Control of Long-Horizon Agent Termination Lives in a Task-Matched, Late Action-Commitment Block
 
-Vicentino (2026, Zenodo, preprint, not peer reviewed). [Paper](https://doi.org/10.5281/zenodo.20534218) · [Consensus](https://consensus.app/papers/details/w:57de62c6-5d2e-4b5f-95f8-c24539c97c70/?utm_source=claude_desktop) · Tests 1 · We read only the abstract · BibTeX key `vicentino2026`
+Vicentino (2026, Zenodo, preprint, not peer reviewed). [Paper](https://doi.org/10.5281/zenodo.20534218) · [Consensus](https://consensus.app/papers/details/w:57de62c6-5d2e-4b5f-95f8-c24539c97c70/?utm_source=claude_desktop) · Tests 1 · We read parts of the text · BibTeX key `vicentino2026`
 
 - **Question:** A coding agent knows that the task is done, so why does it not stop?
 - **What they did:** On 99 runs of Qwen3.6-27B on coding tasks, they patched activity from successful runs into runs that never stop, layer by layer.
-- **What they found:** The 'task done' signal can be read in the middle layers, but changing it does nothing. The decision to stop appears only in the last 12 or so of 64 layers. Patching late layers made the agent stop in 5 of 12 decision points, and the effect was reliable only when the donor run came from a matching task.
+- **What they found:** The 'task done' signal can be read in the middle layers, but changing it does nothing. The decision to stop appears only in the last 12 or so of 64 layers. When late layers were patched from a successful run of the matching task, the agent stopped at 5 of 12 tested points. Without a patch, and with a patch from a stuck run, it was 0 of 12. With an average of successful runs in place of the matching run, it was 25%, which was not a reliable difference (p = 0.125).
 - **For our paper:** Danger to our single-layer choice. A swap in a middle layer can fail only because the choice is made later. It supports our plan to test layers on practice maps and to use a multi-layer band if one layer fails.
-- **Careful:** A one-author deposit, not peer reviewed as far as the record shows. The key result rests on 12 decision points.
+- **Careful:** A one-author deposit, not peer reviewed as far as the record shows. One model, one kind of task, and only 12 tested points. The author does not separate two reasons why the matching run worked better: the same task, or one run in place of an average. We read the paper's web page, not the PDF.
 
 <a id="zhang2026cma"></a>
 
@@ -294,9 +295,9 @@ Zhang et al. (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.o
 
 - **Question:** If a robot reacts to its memory, does the memory really guide it to the right choice?
 - **What they did:** They built pairs of pasts which end in exactly the same present but need different actions. They gave a frozen robot policy one memory or the other and checked which action it chose. They also replaced memory during normal runs, at an early and at a late event.
-- **What they found:** At one decision all 24 pairs changed the action, but none changed to the right branch. In normal runs, putting in the opposite history made all 48 runs of each policy follow the donor's target. For one policy, opposite memory moved the first direction towards the donor more than an emptied memory did: by +0.583 at the early event and +0.667 at the late event.
-- **For our paper:** The most dangerous design match. Matched pasts, same present, swapped memory, early and late: all of this exists for robots, and their late effect is not smaller. We must cite it and say what is ours: language models, a named legality state which is also read, and equal visit lag.
-- **Careful:** They swap the policy's whole history store, not a small part of the inner activity, and do not report a readable-state curve in the passages we saw. The early and late events were not described as matched for lag.
+- **What they found:** At one decision all 24 pairs changed the action, but the chosen branch never changed. In normal runs, putting in the opposite history made all 48 runs of each policy follow the donor's target. In a separate test of one policy, opposite memory moved the first direction towards the donor more often than an emptied memory did: by +0.583 (95% interval 0.500 to 0.708) at the early event and +0.667 (0.542 to 0.792) at the late event.
+- **For our paper:** The most dangerous design match. Matched pasts, same present, swapped memory, early and late: all of this exists for robots. Their late number is a little higher, but the two intervals overlap, so the paper does not tell us if the effect falls, stays or grows. We must cite it and say what is ours: language models, a named legality state which is also read, and equal visit lag.
+- **Careful:** They swap the policy's whole history store, not a small part of the inner activity, and do not report a readable-state curve in the passages we saw. The early and late numbers are two separate estimates. We saw no test of the difference between them, and the events were not described as matched for lag.
 
 <a id="liu2023dissonance"></a>
 
@@ -310,6 +311,42 @@ Liu et al. (2023, EMNLP, published). [Paper](https://doi.org/10.18653/v1/2023.em
 - **For our paper:** A sober rival explanation. Held but not used can partly be a scoring effect: a trained probe is tuned to the task and the model's output is not. Compare both at the same confidence, and avoid words like 'the model knows but refuses'.
 - **Careful:** It studies truth of statements. The point about calibration must be tested in our own data before we use it.
 
+<a id="mouseli2026"></a>
+
+#### Computation, Not Memory: Chain-of-Thought and State Tracking in LLM Agents
+
+Mouseli and Moayedi (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/2610.25760) · [Consensus](https://consensus.app/papers/details/w:af7161fb-8e01-4480-886e-a740ce576a3a/?utm_source=claude_desktop) · Tests 1, 2 · We read parts of the text · BibTeX key `mouseli2026`
+
+- **Question:** When the right action depends on a changing state, does an agent act on the state it can report?
+- **What they did:** An agent moves files, but it must not touch locked ones. Messages say that a lock was switched, but not its new value, so the agent must work it out from the history. The authors used Qwen3-8B and Qwen3.5-9B. They turned written reasoning on and off, and exchanged reasoning text between two histories which differ in one lock value. They also copied hidden activity from one such history into the other, and compared the effect on the action with the effect on the model's answer about the lock.
+- **What they found:** Without reasoning, Qwen3-8B broke the lock rule in 22.8% of its attempts. With reasoning at each step it was 1.4 to 2.3%. Agents without reasoning broke the rule more often as the episode went on. Copying activity at the older part of the history recovered up to 0.57 (Qwen3-8B) and 0.39 (Qwen3.5-9B) of the action difference. The answer about the lock depended mostly on the tokens of the question. So the two outputs lean on different places.
+- **For our paper:** Danger, and one of the nearest papers. It already does these parts of Test 1: two histories which differ in one legality fact, activity copied between them, and reading compared with action. It also sees errors grow along an episode. What is left for us: early against late choices, equal lag, a small named legality part swapped and not only a whole layer at some tokens, a probe score beside the swap at each choice, a map where place and length are the same, and the wrong-map tests. We must cite it.
+- **Careful:** The activity copying was not reported by turn or by lag. The reasoning exchange is an exchange of text, not of activity. The follow-up on switched locks used only selected cases, where the action and the answer both followed the old value (53 of 122 and 47 of 303). One small file task, two models from one company. We read parts of the text. Preprint.
+
+<a id="sanz2026"></a>
+
+#### Knowing is not using: how training shapes the memory of a learned policy
+
+Sanz (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/2611.41293) · [Consensus](https://consensus.app/papers/details/w:e4f919c8-83b5-408a-aee2-1b4bec92b2bc/?utm_source=claude_desktop) · Tests 1 · We read only the abstract · BibTeX key `sanz2026`
+
+- **Question:** If two models know the same change equally well, will both act on it?
+- **What they did:** The author trained a small language model to play a repeated trust game. Some players trained with stable partners and some with changing partners. A linear probe read the partner's change from the activity. Then two payments inside the same game history were exchanged, to see how much the order matters.
+- **What they found:** The probe followed the partner's change almost equally well in both groups. But players trained with stable partners kept investing long after payments fell, and the others withdrew quickly. After the exchange of payments, the first group barely reacted. The second group invested much more readily when the larger payment came later.
+- **For our paper:** Danger for wording. The title is close to ours, and it already shows "equally readable, differently used" with a change of history. It compares two ways of training. What is left for us: one ordinary model, early against late choices of the same walk at equal lag, legality on a map, and a swap of inner activity.
+- **Careful:** The exchange described in the abstract is of payments in the game history, and the abstract reports no swap of inner activity. The model was trained only for this game. One author. We could read only the abstract. Preprint.
+
+<a id="ravulapalli2026training"></a>
+
+#### Decodable In-Context State and Model Output Across Training
+
+Ravulapalli and Chadha (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/2609.31401) · [Consensus](https://consensus.app/papers/details/w:50037fe0-3280-4c2b-9cf7-18e42ae83385/?utm_source=claude_desktop) · Tests 1, 2 · We read parts of the text · BibTeX key `ravulapalli2026training`
+
+- **Question:** If a probe is right where the model is wrong, did the model really hide the answer?
+- **What they did:** They followed public training checkpoints of Pythia and OLMo-2 on a task where names are linked to duties in the prompt. At each checkpoint they measured the probe, the model's answer, and how many errors could be repaired by pushing the activity. They also compared a probe on the final hidden state with a simple reader of the model's own scores for the candidates.
+- **What they found:** In Pythia 1.4B, probe accuracy rose during training. Pushing along the probe's answer repaired 56 of 298 errors early in training and 174 of 271 at the end. But at the last checkpoint, on the model's errors, the hidden-state probe was not detectably better than the reader of the model's own scores (difference -0.007 in log loss, interval -0.179 to 0.162). A small mathematical example shows that a wrong answer can still leave the right one visible in the scores.
+- **For our paper:** Danger for the word "held", and support for D-020. A probe which is right on errors does not prove hidden knowledge, because the output scores may show the same thing. We need this baseline for legality. It already compares reading with use over time, but the time is training, not a walk. Left for us: early against late choices, matched histories and a swap.
+- **Careful:** The comparison with the scores used one model, one seed and one held-out wording. "No detected advantage" is not proof of equality. We read parts of the text. Preprint.
+
 ### Go deeper
 
 <a id="balogh"></a>
@@ -320,9 +357,9 @@ Balogh and Jelasity (2026, ICLR, published). [Paper](https://arxiv.org/abs/2602.
 
 - **Question:** Can we prove that a model trained on chess games really follows the rules of chess?
 - **What they did:** They built attackers that play only valid moves but push the model towards an invalid next move. They tested many chess models, and also used board probes in training and in attack.
-- **What they found:** None of the models was fully sound (sound means it never gives an illegal move). Under one attack, only 2% to 58% of the illegal moves were legal on the board read by the probe, depending on the model. The authors see a limited causal link between that board and the next move.
-- **For our paper:** Support for the held-against-used split in a rule-following game. It also gives a warning for our free walks: ordinary walks may show fewer errors than walks chosen to be hard. Useful against the wrong-map account: in most of these chess models, most illegal moves do not fit the probed board. It is also a danger, because a readable board had little causal role in most models. That is why we need swaps and not only probes.
-- **Careful:** These are chess models trained from move sequences, not general language models. The abstract says most models, not all.
+- **What they found:** None of the models was fully sound (sound means it never gives an illegal move). The authors see only a limited causal link between the board read by the probe and the next move. Training with the board probe hardly helped. For one attack they also count how the illegal moves fit the probed board, from 2.3% to 57.5% depending on the model. But the paper says two opposite things about this number: the caption of Table 3 says these moves are legal on the probed board, and the text of section 6 says illegal.
+- **For our paper:** Support for the held-against-used split in a rule-following game. It also gives a warning for our free walks: ordinary walks may show fewer errors than walks chosen to be hard. It is also a danger, because a readable board had little causal role in most models. That is why we need swaps and not only probes. Do not use the numbers of Table 3 for or against the wrong-map account until the authors make the direction clear.
+- **Careful:** These are chess models trained from move sequences, not general language models. The abstract says most models, not all. Table 3 and section 6 disagree about legal and illegal, so we give no direction.
 
 <a id="laban2026"></a>
 

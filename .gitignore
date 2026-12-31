@@ -6,7 +6,7 @@ __pycache__/
 .mypy_cache/
 .coverage
 .env
-# Large or sealed data lives on CyVerse and cluster scratch, never in git
+# Large or sealed data lives outside git
 /data/
 /runs/raw/
 /attacks/raw/

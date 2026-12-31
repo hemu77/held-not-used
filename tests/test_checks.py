@@ -4,6 +4,7 @@ import shutil
 from pathlib import Path
 
 import pytest
+import yaml
 
 import check_pr
 import check_repo
@@ -55,6 +56,15 @@ def test_run_list(repo):
     assert check_repo.runs(repo) == []
     table.write_text(table.read_text() + "r1,H-04,main,m,A100,?,fine,p,\n")
     assert len(check_repo.runs(repo)) == 4
+
+
+def test_the_hour_cap(repo):
+    table = repo / "runs/registry.csv"
+    row = f"step-08,{'a' * 40},m,A100,30,done,p,\n"
+    table.write_text(table.read_text() + "r1," + row)
+    assert check_repo.runs(repo) == []
+    table.write_text(table.read_text() + "r2," + row)
+    assert "the cap is 59.8" in check_repo.runs(repo)[0]
 
 
 def test_sealed_data_needs_the_lock(repo):
@@ -116,3 +126,35 @@ def test_a_removed_box_or_empty_ai_line_is_caught():
     assert "This box was removed" in check_pr.problems(cut, draft=False, template=TEMPLATE)[0]
     silent = FILLED.replace("**AI help:** nothing", "**AI help:**")
     assert "AI help" in check_pr.problems(silent, draft=False, template=TEMPLATE)[0]
+
+
+def test_ci_still_runs_every_check():
+    """Someone could make CI green by taking a step out. Then this test is red."""
+    text = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+    flow = yaml.safe_load(text)
+    assert set(flow[True]) == {"pull_request", "push"}  # YAML reads the word "on" as True
+    assert set(flow["jobs"]["all-green"]["needs"]) == {"quality", "tests", "paper"}
+    steps = [s.get("run", "") for job in flow["jobs"].values() for s in job["steps"]]
+    for command in (
+        "ruff format --check",
+        "ruff check",
+        "mypy",
+        "scripts/check_repo.py",
+        "scripts/guard.py",
+        "--cov-fail-under=85",
+        "latexmk",
+    ):
+        assert any(command in s for s in steps), command
+
+
+def test_protected_tests_cannot_disappear(repo):
+    shutil.rmtree(repo / "tests")
+    shutil.copytree(ROOT / "tests", repo / "tests", ignore=shutil.ignore_patterns("__pycache__"))
+    assert check_repo.protected_tests(repo) == []
+    file = repo / "tests/test_swap.py"
+    text = file.read_text(encoding="utf-8")
+    name = "def test_a_swap_effect_keeps_its_sign"
+    file.write_text(text.replace(name, "def old_one"), encoding="utf-8")
+    assert len(check_repo.protected_tests(repo)) == 1
+    file.write_text(text.replace(name, "@pytest.mark.gpu\n" + name), encoding="utf-8")
+    assert len(check_repo.protected_tests(repo)) == 1

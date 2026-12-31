@@ -77,7 +77,7 @@ When the same models only had to **choose** among ready paths made by a normal g
 
 ### 7. A warning before the mistake
 
-In 78% of cases the attention drifted before the first mistake was visible. With a random reference state this was about 51%, so chance. After simple controls (length, token count, format mistakes, entropy) the drift added about 0.14 to the AUC of an error predictor. This is a correlation. It is the direct forerunner of our Test 2, so we must cite it, and her attention drift belongs in our strong baseline (D-023).
+In 78% of cases the attention drifted before the first mistake was visible. With a random reference state this was about 51%, so chance. After simple controls (length, token count, format mistakes, entropy) the drift added about 0.14 to the AUC of an error predictor. This is a correlation. It is the forerunner of a warning test which we keep for a later paper. We still cite it.
 
 ## What the paper itself says it does not claim
 
@@ -96,9 +96,9 @@ We should be equally careful.
 | Is the *content* used, or only the attention pattern? | Attention patching moves where the model looks, not what it knows | We change the content (which move is legal) and see if the choice follows |
 | Does use fall with walk length, or is it only older memory? | Later steps are also later in the text, and visited places are further back | We compare early and late choices with the **same** number of steps since the blocked place was visited |
 | Is the map itself wrong in the failed cases? | A wrong map with correct driving looks the same from outside | We test this on the same graphs |
-| Is it because of attention? | Both models are attention-only | We add models which also carry a running memory, and compare Olmo 3 with Olmo Hybrid. This can show which one, not why |
-| Can we warn early? | Her signal comes before the visible mistake, but is not tested one full move ahead against a strong baseline, or on a new model family | Test 2 |
-| Can it help security? | Outside the paper's aim | Test 3 |
+| Is it because of attention? | Both models are attention-only | Not in this paper. Two of our four models also carry a running memory, but we do not test the reason |
+| Can we warn early? | Her signal comes before the visible mistake, but is not tested one full move ahead against a strong baseline, or on a new model family | Not in this paper, kept for later |
+| Can it help security? | Outside the paper's aim | Not in this paper, kept for later |
 
 ## How to speak about her paper
 

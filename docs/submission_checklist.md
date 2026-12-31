@@ -1,13 +1,18 @@
 # Submission checklist
 
-Read from the ICML 2027 call on 26 December 2026. H-12 checks the page again in January. Each tick needs a name and a date.
+Read from the ICML 2027 call on 26 December 2026. Step 16 checks the page again in January. Each tick needs a name and a date.
 
 ## Before 14 January
 
 - [ ] All three, and the professor if she is an author, have active OpenReview accounts
 - [ ] Title and abstract approved
 - [ ] Author list is final. It cannot change after the abstract deadline
-- [ ] One author is chosen as reciprocal reviewer
+- [ ] One author is chosen as reciprocal reviewer, and is allowed to review. If nobody is allowed: each author may be on only one such paper
+- [ ] The contribution type is chosen
+
+## After 22 January
+
+- [ ] The fee of $20 is paid on OpenReview, or a waiver is asked, before 28 January. Without it the paper is rejected
 
 ## The PDF
 

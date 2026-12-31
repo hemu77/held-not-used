@@ -1,15 +1,8 @@
-# Hugging Face repositories from the plan, section 9. TICKET H-02 fills every revision (commit hash).
-# A run with revision: null must refuse to start.
-main:
-  qwen35_2b: {repo: Qwen/Qwen3.5-2B, revision: null}
-  qwen35_4b: {repo: Qwen/Qwen3.5-4B, revision: null}
-  gemma4_e2b: {repo: google/gemma-4-E2B-it, revision: null}
-  gemma4_e4b: {repo: google/gemma-4-E4B-it, revision: null}
-architecture_pair:
-  olmo3_7b: {repo: allenai/Olmo-3-1025-7B, revision: null}
-  olmo_hybrid_7b: {repo: allenai/Olmo-Hybrid-7B, revision: null} # needs transformers >= 5.3
-transfer:
-  granite42_8b: {repo: ibm-granite/granite-4.2-8b, revision: null} # free-walk outcomes stay sealed
-appendix:
-  qwen4_35b_a3b: {repo: Qwen/Qwen4-35B-A3B, revision: null} # one 141 GB H200, only if it loads
-security_models: [qwen35_4b, gemma4_e4b]
+# Hugging Face repositories with the exact version, read on 30 December 2026. All are open, no form.
+# A run must load exactly this revision.
+main: # the core paper, all Apache 2.0. Weights in GB as published on Hugging Face, 30 Dec 2026
+  qwen35_2b: {repo: Qwen/Qwen3.5-2B, revision: 15852e8c16360a2fea060d615a32b45270f8a8fc, weights_gb: 4.6}
+  qwen35_4b: {repo: Qwen/Qwen3.5-4B, revision: 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a, weights_gb: 9.3}
+  gemma4_e2b: {repo: google/gemma-4-E2B-it, revision: 4adf15748de9e1a0097b6274cee9c15836c41c37, weights_gb: 10.3}
+  gemma4_e4b: {repo: google/gemma-4-E4B-it, revision: 4ecc2ba63bcac23ba4a767fc87025b1450f84c9c, weights_gb: 16.0}
+box_replication: [qwen35_4b, gemma4_e4b]

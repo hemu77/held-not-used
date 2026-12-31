@@ -4,7 +4,7 @@ New here? Do [`docs/ONBOARDING.md`](docs/ONBOARDING.md) first.
 
 ## One change, from start to end
 
-1. **Pick.** Take an issue. Write a comment: "I take this". Do not start one with the label `blocked-gpu`.
+1. **Pick.** Take an issue. Write a comment: "I take this". Take the steps of [`TICKETS.md`](TICKETS.md) in order. Do not start one before the steps which it needs are finished.
 2. **Branch.** `git switch main`, `git pull`, `git switch -c short-name`.
 3. **Test first.** For a new rule, write a test which fails. Then write the code.
 4. **Check.** `uv run hnu check` must be green. It runs the same checks as GitHub.
@@ -37,13 +37,13 @@ You may work alone, or with the helper team in `.claude/agents` (for Claude Code
 
 | Step | Helper | Job |
 | --- | --- | --- |
-| 1 | `scout` | Reads the ticket, the plan and the code. Finds the rules and the traps. Changes nothing |
+| 1 | `scout` | Reads the step, the plan and the code. Finds the rules and the traps. Changes nothing |
 | 2 | `test-writer` | Writes tests which fail |
 | 3 | `builder` | Writes the smallest code which passes them |
 | 4 | `breaker` | Tries to break it with strange inputs |
 | 5 | `plan-reviewer` | Compares everything with the research plan. Ten points, with proof. Merge only at 10 of 10 |
 
-Example: "Use the scout on ticket T-01. Then the test-writer. Stop there and show me."
+Example: "Use the scout on step 01. Then the test-writer. Stop there and show me."
 
 Change a helper only in `.claude/agents`, then run `uv run python scripts/sync_agents.py`.
 
@@ -51,7 +51,7 @@ A helper can be wrong. You are responsible for what you merge. Say in the pull r
 
 ## Need a GPU?
 
-It is on hold now. You can still open a "GPU request". First make the script work on a CPU with a tiny model. The request waits in the list, and we run it when a GPU is there.
+Only Hemu runs GPU jobs, and only in steps 07, 08, 09, 11 and 12. The limit is 59.8 hours for the whole paper. First make the script work on a CPU with a tiny model. Then open a "GPU request" with the exact command and the hours.
 
 ## Data and secrets
 

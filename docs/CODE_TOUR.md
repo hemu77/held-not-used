@@ -34,12 +34,12 @@ from hnu.graphs import legal_moves, matched_pairs
 
 graph = example_map()
 print(legal_moves(graph, ("A", "B", "C")))  # prints frozenset({'D'}), so D
-print(len(matched_pairs(graph, "A", 3)))  # 2 pairs at choice 3 from A
+print(len(matched_pairs(graph, "A", 3, goal="G")))  # 1 pair at choice 3: only C has another choice
 ```
 
 ## What is not there yet
 
-There is **no code which runs a real language model**. That starts with ticket H-02. When it comes, it must give the same answers as the maths in `swap.py` on the toy. That is why the toy exists: we know the truth inside it, so a wrong tool is caught before it touches a real model.
+There is **no code which runs a real language model**. That starts with step 03. When it comes, it must give the same answers as the maths in `swap.py` on the toy. That is why the toy exists: we know the truth inside it, so a wrong tool is caught before it touches a real model.
 
 ## Four rules in this code
 
