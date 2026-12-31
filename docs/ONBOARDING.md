@@ -109,6 +109,7 @@ Work, run `uv run hnu check`, commit, push, open a pull request. One branch for 
 | `rejected ... fetch first` on push | Somebody pushed before you | `git pull --rebase`, then push again |
 | `CONFLICT` | Two people changed the same line | Open the file, keep the right lines, remove the `<<<<` marks, `git add` it, then `git rebase --continue`. Not sure? `git rebase --abort` and ask |
 | I committed on `main` by mistake | It happens | `git switch -c new-branch` keeps your work there. Then `git branch -f main origin/main` repairs your `main`. Push the branch, not `main` |
+| On GitHub every check is red after a few seconds, and the page says "The job was not started" | GitHub billing of the repo owner, not your code | Run `uv run hnu check` on your computer, write "green on my computer" in the pull request, and tell Hemu |
 | Certificate error in the university network | A proxy | Try another network once. If it still fails, open an issue |
 
 **Stuck for more than 30 minutes?** Open an issue with the "Question or idea" form. Write what you typed and what you saw. A question which is asked once and answered in [Questions people ask](learn/4_questions.md) helps everybody.
