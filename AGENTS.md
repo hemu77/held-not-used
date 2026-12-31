@@ -4,7 +4,7 @@ Read `CONTEXT.md` and `ERRORS.md` first, then `registration/CORE_PLAN.md`, then 
 
 `docs/later/` and `registration/PLAN.md` are older and bigger plans. Do not work from them.
 
-GPU: never more than 59.8 hours in total. Before a job: hours in `runs/registry.csv` + hours needed must be under 46. Do not start a step before the steps which it needs are finished.
+GPU: never more than 59.8 hours in total. Before a job: hours in `runs/registry.csv` + hours needed must be under 31. Do not start a step before the steps which it needs are finished.
 
 ## Commands
 

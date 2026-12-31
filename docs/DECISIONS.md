@@ -34,11 +34,12 @@ D-012 to D-033 come from two reviews on 30 December 2026: our own and the one by
 | D-026 | 30 Dec 2026 | A walk stops at the goal. Maps have 8 to 20 places. Every map gives one pair at choice 5 and one at choice 6 | Before, pairs could stand on the goal, and both late pairs could come from choice 5 | accepted |
 | D-027 | 30 Dec 2026 | Null pairs at choices 4 to 6, with places fixed before the run. A sham swap at choice 3. Limits ±0.02 in each window and ±0.025 for early minus late | At choice 3 null pairs cannot exist. With the old limit of ±0.05 an error of the tool could look like a decline of 0.10 | accepted |
 | D-028 | 30 Dec 2026 | **Core paper only:** Test 1 on four models, tool checks, wrong-map check, box replication. Everything else is kept for later | Two reviews said the same: one clear question, one clear answer | accepted |
-| D-029 | 30 Dec 2026 | **At most 59.8 GPU-hours.** 46 for the core and 13.8 in reserve, only with a written yes from Hemu | Hemu's decision | accepted |
+| D-029 | 30 Dec 2026 | **At most 59.8 GPU-hours** | Hemu's decision | accepted |
 | D-030 | 30 Dec 2026 | Error level 0.05 for H1, with Holm over the four models | 0.05/3 was for three main claims. Now there is one. Nothing was run before this change | accepted |
 | D-031 | 30 Dec 2026 | Maps get about 5 roads per place, and other start and goal places are tried in a seeded order | With 4 roads only 8% to 20% of random maps can give the pairs, and we need 44% | accepted |
 | D-032 | 30 Dec 2026 | The code which decides the answer (judge, effects, checks, probes, wrong map, swap, stats) is locked together with the rules | Else the rule is fixed but the judge can still change | accepted |
 | D-033 | 30 Dec 2026 | Hemu makes the sealed maps with a secret seed. Only the hash of the file is public | The repo and the generator are public. With the seed anybody could make the sealed maps again | accepted |
+| D-034 | 31 Dec 2026 | Setup, pilot and choice of the swap place get 12 hours, not 27. So 31 hours are planned and 28.8 are in reserve | 27 came from the old plan with eight models and a repetition of the professor's experiment. 12 is an estimate, step 08 measures it | accepted |
 
 
 More reasons are in [what the reading changes](research/what_it_changes.md).

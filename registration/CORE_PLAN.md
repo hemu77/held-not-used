@@ -18,7 +18,7 @@ Qwen3.5-2B, Qwen3.5-4B, Gemma 4 E2B, Gemma 4 E4B. All four stay in the count, al
 
 ## 3. Maps and pairs
 
-- 150 practice maps. 900 sealed maps. The first 400 eligible sealed maps in a seeded order are used. If step 06 shows that the power is too low, we take more maps, decided **before** the freeze. The hours allow about 700, with the reserve.
+- 150 practice maps. 900 sealed maps. The first 400 eligible sealed maps in a seeded order are used. If step 06 shows that the power is too low, we take more maps, decided **before** the freeze. The limit allows all 900, with the reserve.
 - 8 to 20 places. A pair at choice 6 needs 8: six visited places, one more legal place, and the goal.
 - **Matched pair:** same map, same place, same number of steps, same number of legal moves, one place exchanged each way, equal lag in both directions. The goal is never inside the walk.
 - **From each map:** choice 3 with lag 1, choice 4 with lag 2, and two late pairs. A seeded coin decides: about half of the maps give choice 5 with lag 1 and choice 6 with lag 2. The other half give choice 5 with lag 2 and choice 6 with lag 1. So both late choices are always there.
@@ -85,14 +85,14 @@ On the same maps, the models also walk alone. When a model chooses an illegal mo
 
 | Work | Hours |
 | --- | --- |
-| Set up, pilot, timing, choice of the swap place (steps 07 to 09) | 27 |
+| Set up, pilot, timing, choice of the swap place (steps 07 to 09) | 12 |
 | Main run: four models, checks and free walks (step 11) | 17 |
 | Box replication (step 12) | 2 |
-| **Core** | **46** |
-| Reserve, only with a written yes from Hemu | 13.8 |
+| **Planned** | **31** |
+| Reserve, only with a written yes from Hemu | 28.8 |
 | **Maximum** | **59.8** |
 
-These are estimates. Nothing is timed yet. Before each run: hours used + hours needed must stay under 46. If not, stop and ask Hemu. We never add runs to chase a better p-value.
+These are estimates. Nothing is timed yet. Before each run: hours used + hours needed must stay under 31. If not, stop and ask Hemu. We never add runs to chase a better p-value.
 
 ## 9. What we say for each result
 

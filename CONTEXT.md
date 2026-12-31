@@ -58,6 +58,6 @@ Update this block when a step is finished.
 
 - Maps: 150 for practice, 900 sealed, 400 or more used. 8 to 20 places, about 5 roads per place.
 - Four models: Qwen3.5 2B and 4B, Gemma 4 E2B and E4B.
-- GPU: never more than 59.8 hours. 46 for the core, 13.8 in reserve.
+- GPU: never more than 59.8 hours. 31 are planned, 28.8 are in reserve.
 - H1 passes if at least 3 of the 4 models pass, at an error level of 5%.
 - ICML: abstract 14 January, paper 22 January, fee of $20 by 28 January.

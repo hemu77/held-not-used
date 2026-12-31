@@ -94,7 +94,7 @@ Maybe the model holds a wrong map and follows it perfectly. Then the driver is f
 | Sealed maps | 900, of which 400 or more are used |
 | Places in a map | 8 to 20, with about 5 roads each |
 | Models | Qwen3.5 2B and 4B, Gemma 4 E2B and E4B |
-| GPU time | 46 hours, and never more than 59.8 |
+| GPU time | 31 hours planned, and never more than 59.8 |
 | Planned error level | 5%. Step 06 measures the real rate |
 
 **Why small models?** We must open every layer and run tens of thousands of short jobs. The paper says this limit openly.
