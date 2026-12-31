@@ -2,7 +2,7 @@
 
 > **On hold since 30 December 2026.** GPU access is not clear now, so the dates below are old and the tickets will be redesigned. Please do not start a ticket marked `blocked-gpu`. The science inside the tickets is still right. See the state in [`CONTEXT.md`](CONTEXT.md#state-of-the-work).
 
-One file, 35 tickets, 27 December 2026 to 21 January 2027. Repo: https://github.com/hemu77/held-not-used (private). Each ticket is also a GitHub issue.
+One file, 35 tickets, 27 December 2026 to 21 January 2027. Repo: https://github.com/hemu77/held-not-used. Each ticket is also a GitHub issue.
 
 Important dates: first GPU run **30 December**, rules freeze **2 January**, progress check **6 January**, results freeze **11 January**, abstract **14 January**, we submit **21 January**. ICML's last date is 22 January, Anywhere on Earth.
 
@@ -77,7 +77,7 @@ This is the very first ticket of the project. Every other GPU ticket waits for t
 
 1. On Hoffman2, run one tiny Slurm test job on each card type we need: A100, H100 and H200. Note partition, account, time limit and waiting time.
 2. Check your University of Arizona allocation on Puma, and the CyVerse data store with enough space.
-3. Invite Jeffin and Teeyansh to this private repo (Settings, Collaborators) and give them write access. Put their usernames in `docs/TEAM.md` and `.github/CODEOWNERS`.
+3. Invite Jeffin and Teeyansh to this repo (Settings, Collaborators) and give them write access. Put their usernames in `docs/TEAM.md` and `.github/CODEOWNERS`.
 4. Keep one rule for `main`: every change comes by PR with green CI. Teammates' PRs need a review. Yours do not, you check and merge them yourself.
 5. Ask all three to create OpenReview accounts today with the **university email**. The ICML page says that such accounts activate at once, while others can take up to two weeks.
 6. Confirm the author list and order with the professor. ICML does not allow adding or removing authors after 14 January.

@@ -10,7 +10,7 @@ Finish my tickets H-02, H-03 and H-04 (PR A) in one go, in that order, and push 
 
 - I am Hemu, GitHub user `hemu77`. I am the project lead and the only person with GPU access.
 - Project name: **Held, Not Used**. Python package name: `hnu`.
-- GitHub repo (private): https://github.com/hemu77/held-not-used, default branch `main`.
+- GitHub repo: https://github.com/hemu77/held-not-used, default branch `main`.
 - Local folder on this Windows computer: `C:\Users\shema\Documents\held-not-used`. It is already cloned, and `git` and `gh` are already logged in as `hemu77`.
 - If the folder is missing: `git clone https://github.com/hemu77/held-not-used`.
 - Work only in this repo. Do not open or change my other repos.
@@ -167,7 +167,7 @@ Never get a point by weakening a test, widening a tolerance after seeing the num
 
 - You may submit Slurm jobs for H-02, H-03 and H-04 without asking each time, up to `GPU_HOUR_CAP` in total. No single job above 3 hours.
 - Before each job, write the command, card and expected hours in your log. After it, write the real hours.
-- Runs start only from committed code (`hnu.runlog.write_manifest` checks this). If the cluster cannot clone the private repo, send the code with `git bundle` over ssh.
+- Runs start only from committed code (`hnu.runlog.write_manifest` checks this). If the cluster cannot clone the repo, send the code with `git bundle` over ssh.
 - You may push branches, open PRs and merge your own PRs for these three tickets, because I review my own tickets.
 
 # 10. HOW TO PUSH
