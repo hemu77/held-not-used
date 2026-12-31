@@ -9,6 +9,9 @@ dependencies = ["numpy>=2.1", "scipy>=1.14", "pyyaml>=6.0", "pandas>=2.2", "matp
 # [project.optional-dependencies]
 # gpu = ["torch", "transformers", "nnsight", "accelerate"]
 
+[project.scripts]
+hnu = "hnu.cli:main"
+
 [dependency-groups]
 dev = ["pytest>=8.3", "pytest-cov>=6.0", "ruff>=0.8", "mypy>=1.13", "pre-commit>=4.0", "types-PyYAML"]
 
@@ -21,7 +24,7 @@ packages = ["src/hnu"]
 
 [tool.ruff]
 line-length = 100
-src = ["src", "tests"]
+src = ["src", "tests", "scripts"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM", "PT", "NPY", "RUF"]
@@ -37,4 +40,5 @@ ignore_missing_imports = true
 [tool.pytest.ini_options]
 addopts = "-q --strict-markers"
 testpaths = ["tests"]
+pythonpath = ["scripts"]
 markers = ["gpu: needs a GPU, run only by Hemu on the cluster"]

@@ -19,6 +19,13 @@ None.
 
 ## Fixed, with the rule we learned
 
+### E-008: a result of the professor's paper given the wrong name
+- Date: 30 Dec 2026, found while writing `docs/learn/2_professors_paper.md`.
+- What happened: our plan, and the video made from it, say "probe correlations of 0.50 to 0.70". That number is the map similarity (RSA), about 0.60. The probes in the paper were 71% to 89% correct. The plan also does not mention her three interventions.
+- Why: the plan was written from a short summary of the manuscript.
+- Fix: D-012. The plan in `registration/` stays as it was agreed. The paper must use the right words.
+- Rule: write about another paper only with that paper open.
+
 ### E-007: a big file sent in pieces came out changed
 - Date: 26 Dec 2026, during repo setup.
 - What happened: the video was moved in two pieces, one piece changed on the way, and the wrong file was pushed. The second commit fixed it.

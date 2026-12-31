@@ -1,0 +1,11 @@
+# name: colour, meaning. Hemu applies them with: uv run python scripts/sync_labels.py
+good first issue: 7057ff, Small and clear. Take it if you are new
+no-gpu: 0e8a16, Runs on any laptop
+blocked-gpu: b60205, Waits for GPU access. Do not start
+needs-gpu: d93f0b, One step needs a GPU
+to-redesign: fbca04, Written before the GPU problem. Dates and size will change
+question: d876e3, Somebody is stuck or has an idea
+reading: c5def5, Read a paper and improve its card
+area-swap: 1d76db, Test 1
+area-warning: 5319e7, Test 2
+area-security: e99695, Test 3

@@ -24,11 +24,16 @@ The model gets a graph and one rule: from each place, move to a neighbour you ha
 | Choice k | The k-th move after the start. Early is 3 and 4, late is 5 and 6 |
 | Lag | How many steps ago the blocked place was visited |
 | Sealed | Nobody, and no model, has opened it |
+| Guard | A check just before an action. It says allow or block |
+| Freeze | The day when all rules are locked |
+| H1, H2, H3 | The passing rules of Tests 1, 2 and 3 |
+| AUROC | How well a warning score ranks bad cases above good ones. 0.5 is a coin, 1 is perfect |
+| Recurrence | A running memory which some models have besides attention |
 | Diversion | A permitted action which only the planted lie explains, while the clean twin did the job properly |
 
-## What we claim, and what we do not
+## What we want to claim, if the tests pass, and what not
 
-We claim the **combination**: (1) a swap response tracked along a walk, with the wrong-map account tested on the same graphs, (2) that measurement on Olmo 3 and Olmo Hybrid, (3) a warning that adds to a strong failure predictor and is tested once on Granite, (4) the added protection of a legality reading for permitted actions which rest on a false fact.
+Nothing is shown yet. If the tests pass, we claim the **combination**: (1) a swap response tracked along a walk, with the wrong-map account tested on the same graphs, (2) that measurement on Olmo 3 and Olmo Hybrid, (3) a warning that adds to a strong failure predictor and is tested once on Granite, (4) the added protection of a legality reading for permitted actions which rest on a false fact.
 
 We do **not** claim that "held but not used" is a new idea, that recurrence causes any difference, that our guard makes agents safe, or that the result holds for large models or other languages.
 
@@ -40,14 +45,16 @@ We do **not** claim that "held but not used" is a new idea, that recurrence caus
 | Teeyansh | Maps, probes, statistics, Tests 1 and 2 |
 | Jeffin | Security, Test 3 |
 
-GPU access is only with Hemu. Teammates write code that runs on CPU with tiny or fake models. Hemu runs it on the cluster.
+When we have GPU access, only Hemu has it (see the state below). Teammates write code that runs on CPU with tiny or fake models. Hemu runs it on the cluster.
 
 ## State of the work
 
 Update this block when a checkpoint passes.
 
-- 26 December 2026: plan agreed, repo created, team ready. Cluster access, timing and registration are **not** done yet.
-- Tests of the starter code pass. No model has been run.
+- **30 December 2026: GPU work is on hold.** Hemu may have lost GPU access for some time. The team dates in the calendar and in the tickets were written before this, and the tickets will be redesigned. ICML's own dates did not change.
+- Done: plan agreed, repo, starter code with tests, a toy which shows the idea, learning pages, research library.
+- Not done: no language model has been run. Timing, registration and all three tests are open.
+- Everything which needs only a CPU can go on. See the [README](README.md#how-to-help-without-a-gpu).
 
 ## Numbers which people keep asking
 

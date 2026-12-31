@@ -1,5 +1,17 @@
 # GPU runbook (Hemu only)
 
+> **On hold since 30 December 2026.** GPU access is not clear now, so nothing here can run today. See the state in [`CONTEXT.md`](../CONTEXT.md#state-of-the-work).
+
+## If the GPU is on another cluster or rented
+
+The code does not care where it runs. Only these things change:
+
+1. The account, partition and card flags in your own shell or in `slurm/run.sbatch`. On a rented machine without Slurm, run the same `uv run ...` command directly.
+2. The folder for models and activations.
+3. The card and its speed. Time one unit of each workload again before you trust any hour estimate.
+
+Two rules stay the same everywhere: the code must be committed before a run, and every run gets a line in `runs/registry.csv`.
+
 H-01 and H-04 fill the blanks. Never write a real account name or a token here.
 
 ## One job

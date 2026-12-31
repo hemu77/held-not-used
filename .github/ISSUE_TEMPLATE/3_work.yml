@@ -1,0 +1,27 @@
+name: Piece of work
+description: One clear job which one person can finish in one or two days
+body:
+  - type: textarea
+    id: simple
+    attributes:
+      label: In simple words
+      description: What is missing, and why does the paper need it?
+    validations: {required: true}
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: Boxes which another person can check. For example "- [ ] The test test_x passes".
+      placeholder: "- [ ] The test test_x passes"
+    validations: {required: true}
+  - type: input
+    id: plan
+    attributes:
+      label: Plan section or decision
+      placeholder: "PLAN section 4.2, D-014"
+  - type: dropdown
+    id: gpu
+    attributes:
+      label: Does it need a GPU?
+      options: ["No", "Yes", "Only for the last step"]
+    validations: {required: true}

@@ -33,6 +33,16 @@ def test_trees_have_no_pairs():
     assert all(not matched_pairs(chain, "A", k) for k in range(1, 6))
 
 
+def test_lags_are_in_the_order_a_then_b():
+    full = Graph.from_edges(combinations("ABCDE", 2))
+    pair = next(
+        p
+        for p in matched_pairs(full, "A", 4)
+        if {p.walk_a, p.walk_b} == {("A", "B", "C", "D"), ("A", "C", "E", "D")}
+    )
+    assert pair.lags == ((1, 2) if pair.walk_a[1] == "B" else (2, 1))
+
+
 def test_lag():
     assert lag(("A", "B", "E", "C"), "E") == 1
     assert lag(("A", "B", "E", "C"), "B") == 2

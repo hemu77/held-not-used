@@ -46,6 +46,7 @@ def check(root: Path) -> list[str]:
     if not lock.exists():
         raise SealedError("Not registered yet. Sealed graphs stay closed.")
     files: dict[str, str] = json.loads(lock.read_text(encoding="utf-8"))["files"]
+    files = {**dict.fromkeys(REGISTERED, "not in the lock"), **files}
     return [n for n, h in files.items() if not (root / n).exists() or _sha(root / n) != h]
 
 

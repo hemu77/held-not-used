@@ -1,0 +1,15 @@
+name: Question or idea
+description: You are stuck, something is not clear, or you want to propose something
+labels: [question]
+body:
+  - type: textarea
+    id: ask
+    attributes:
+      label: What do you want to know, or propose?
+      description: Simple words are perfect. No question is too small.
+    validations: {required: true}
+  - type: textarea
+    id: tried
+    attributes:
+      label: What did you try or read already?
+      description: A command and its output, a page, a paper. "Nothing yet" is also fine.

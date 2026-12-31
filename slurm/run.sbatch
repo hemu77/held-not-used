@@ -10,7 +10,7 @@
 #SBATCH --output=slurm-%j.out
 set -euo pipefail
 : "${TICKET:?set TICKET}" "${CMD:?set CMD}"
-test -z "$(git status --porcelain --untracked-files=no)" || { echo "Commit first"; exit 1; }
+test -z "$(git status --porcelain --untracked-files=no; git status --porcelain -- src scripts configs)" || { echo "Commit first"; exit 1; }
 echo "ticket=$TICKET commit=$(git rev-parse HEAD) host=$(hostname)"
 nvidia-smi --query-gpu=name,memory.total --format=csv
 time bash -c "$CMD"
