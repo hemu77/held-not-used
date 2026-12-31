@@ -68,4 +68,4 @@ If the row has a ticket, write a comment on its issue. If not, open a "Piece of 
 1. No model sees the 900 sealed maps before the rules are frozen.
 2. No number enters the paper without a run record.
 3. A "no" or a "cannot tell" is reported at the same size as a "yes".
-4. This repo stays private until the ICML decision. Reviews are anonymous, and the professor's paper is not published.
+4. This repo is public, and ICML reviews are anonymous. So the paper never links to it, and nobody advertises the work as an ICML submission.

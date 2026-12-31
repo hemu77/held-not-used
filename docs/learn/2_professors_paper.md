@@ -4,7 +4,7 @@
 
 **Please read this first**
 
-- The paper is **not published**. Do not share it, and do not put its text or tables anywhere outside this private repo. In our paper we cite it as an unpublished manuscript.
+- The paper is **not published**. Do not share the manuscript, and do not copy its text or tables. In our paper we cite it as an unpublished manuscript.
 - These are our own notes, made in September 2026 from the full 10-page manuscript. We do not have the paper's code or prompts yet. The manuscript is not in this repo. You do not need it to read this page. Before any number below goes into our paper, check it against the manuscript, which Hemu shares on request.
 
 ## The question, in one picture
