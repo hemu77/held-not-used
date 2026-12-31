@@ -22,20 +22,20 @@ In our task the state is the list of visited places. The question of this area i
 
 **Then people looked inside.** In attention-only models, one study found no running update of the world. The model gathers what it needs at the last token, when the question is clear [Tang et al. (2026)](#tang_et). In hybrids, exact facts come from the attention cache, while the recurrent state carries language and style [Afendulev et al. (2026)](#afendulev).
 
-**In late 2026 the picture became finer.** Recurrent layers help to build the query, which is the search question that attention uses [Zeng et al. (2026)](#zeng_query). They also write into the attention cache while the model reads. In one study, swapping the final recurrent state changed no answers, but replacing the earlier recurrent work changed all of them [Liang and Jha (2026)](#liang_commit).
+**In late 2026 the picture became finer.** Recurrent layers help to build the query, which is the search question that attention uses [Zeng et al. (2026)](#zeng_query). They also write into the attention cache while the model reads. In one study of exact lookup, swapping the final recurrent state changed no answers in the four main models, but replacing the earlier recurrent work changed all of them [Liang and Jha (2026)](#liang_commit).
 
 ## Where people disagree
 
 - **Do hybrids track better?** The token-level study favours the hybrid on entity tracking [Li and Merrill (2026)](#li_merrill). Another study of the same two families finds no general advantage once the model writes its reasoning [Rawat et al. (2026)](#rawat).
 - **Is the recurrent state weak?** Several papers find a small effect on exact facts [Afendulev et al. (2026)](#afendulev), [Dubovikov et al. (2026)](#dubovikov). One reports that recurrent swaps changed every answer in Qwen3.5, in a paper which also trains that path to matter [Mao and Feng (2026)](#mao_spoils). Another finds that later recurrent layers can be read as a memory in some hybrids [Kale et al. (2026)](#kale).
-- **Does length itself hurt?** One paper says yes, even with perfect retrieval [Du et al. (2025)](#du_length). A one-author study, registered in advance, saw no fall in four closed models [Jagtap (2026)](#jagtap_rot). For recurrent states, storing more facts hurt much more than waiting longer [Lee et al. (2026)](#lee_linear).
+- **Does length itself hurt?** One paper says yes, even when retrieval is strong, though not perfect [Du et al. (2025)](#du_length). A one-author study, registered in advance, saw no fall in four closed models [Jagtap (2026)](#jagtap_rot). For recurrent states, storing more facts hurt much more than waiting longer [Lee et al. (2026)](#lee_linear).
 - **Are the two Olmo models matched?** Two papers describe their training data as matched or the same [Li and Merrill (2026)](#li_merrill), [Rawat et al. (2026)](#rawat). The model's own paper says it used a different data mix and learning-rate schedule [Merrill et al. (2026)](#merrill_olmo). We follow that.
 
 ## What this means for swapping inside a hybrid model
 
 Our main swap edits the **residual stream**, the running activity passed from layer to layer, at the last token before the move. The rules below are mostly for our second kind of edit, on the stored history.
 
-1. **Count the carriers.** Qwen3.5 has three: the attention cache, the recurrent state and a small convolution cache with the last few tokens. If one is forgotten, the old history can leak through it [Shin MinSeok (2026)](#minseok_carriers).
+1. **Count the carriers.** Qwen3.5 has three: the attention cache, the recurrent state and a small convolution cache with the last few tokens. If one is forgotten, the old history can leak through it [Shin (2026)](#minseok_carriers).
 2. **Say when the edit happens.** Swapping the final recurrent state is not the same as changing the recurrent work during reading [Liang and Jha (2026)](#liang_commit). If only the first is done and nothing happens, write "no effect of the final state", never "not used".
 3. **Choose the layer with care.** A swap after the last useful attention layer can show nothing [Kale et al. (2026)](#kale). Scan layers on practice maps, then freeze.
 4. **Edit shared memory once.** Gemma 4 E2B and E4B share the attention cache between layers [Gemma Team (2026)](#gemma4). Change the stored keys and values at their source and let every sharing layer read the same edit. Find the sharing pattern in the model code.
@@ -46,7 +46,7 @@ Our main swap edits the **residual stream**, the running activity passed from la
 
 We did not find a paper that follows one walk and asks, at each choice, how strongly the next move responds when only legality is swapped. That is the part we take, on Olmo 3 and Olmo Hybrid among others. Our search does not prove that none exists.
 
-We do not claim that "readable but weakly used" is new. It is already shown for entities [Bogdan and Lindsey (2026)](#bogdan_slots) and in hybrids [Dubovikov et al. (2026)](#dubovikov). Nor do we claim that recurrence causes any difference.
+We do not claim that "readable but weakly used" is new. It is already shown for entities [Bogdan and Lindsey (2026)](#bogdan_slots) and in two small hybrid series [Dubovikov et al. (2026)](#dubovikov). Nor do we claim that recurrence causes any difference.
 
 ## The hardest questions a reviewer can ask
 
@@ -141,13 +141,13 @@ Bogdan and Lindsey (2026, arXiv, preprint, not peer reviewed). [Paper](https://a
 
 #### How Hybrid Language Models Use Attention and Recurrent State for In-Context Memory
 
-Dubovikov et al. (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/2612.28608) · [Consensus](https://consensus.app/papers/details/w:dff1a4de-1c4f-4746-9b9b-671210746226/?utm_source=claude_desktop) · Tests 1 · We read only the abstract · BibTeX key `dubovikov`
+Dubovikov et al. (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/2612.28608) · [Consensus](https://consensus.app/papers/details/w:dff1a4de-1c4f-4746-9b9b-671210746226/?utm_source=claude_desktop) · Tests 1 · We read parts of the text · BibTeX key `dubovikov`
 
 - **Question:** When a hybrid has more attention layers, does the recurrent state still affect the answer?
 - **What they did:** They changed the attention cache, the recurrent state and the short convolution buffer (a small store of the last few tokens) separately. They used five controlled series of 1.3B models and open 3:1 hybrids from the Qwen and Olmo Hybrid families, 4B to 35B.
-- **What they found:** In the small series, the effect of a recurrent-state patch fell below 0.5 of the pure recurrent model after two attention layers, and to 0.05 to 0.15 with eight. In two series the answer could still be read by a linear probe, but its effect shrank about ten times. In the open models, attention carried exact copying and the recurrent parts steered language and style.
-- **For our paper:** Danger. It shows "still readable, much weaker effect" in hybrids, and it includes the Olmo Hybrid family. We cannot present that pattern in hybrids as new. What remains ours is the change along one walk, for legality, with matched pairs. It also says noise of matched size is not a neutral baseline, so our random-direction control needs the "history changed, legality same" swap beside it.
-- **Careful:** The weakening is across models with more attention layers, not across steps of one task. We could read only the abstract. Preprint of 17 December 2026.
+- **What they found:** In all five small series, they blocked direct attention to the needed fact and then patched the recurrent state. The effect fell below 0.5 of the pure recurrent model after two attention layers, and to 0.05 to 0.15 with eight. They tested reading with a linear probe in only two of the five series (Gated DeltaNet and DeltaNet). There the answer stayed readable while its effect shrank about ten times. In the open models, attention carried exact copying and the recurrent parts steered language and style. But three 27B models kept the instructed language almost fully in the same test. The authors call attention a likely route in two of them.
+- **For our paper:** Danger. It shows "still readable, much weaker effect" in two small hybrid series, and its patching tests include the Olmo Hybrid family. We cannot present that pattern in hybrids as new. What remains ours is the change along one walk, for legality, with matched pairs. It also says noise of matched size is not a neutral baseline, so our random-direction control needs the "history changed, legality same" swap beside it.
+- **Careful:** The weakening is across models with more attention layers, not across steps of one task. "Readable but weak" was tested in two series, not in all five and not in the large open models. The check on attention in the 27B models is exploratory. We read parts of the text. Preprint of 17 December 2026.
 
 <a id="gemma4"></a>
 
@@ -201,13 +201,13 @@ Lee et al. (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org
 
 #### Compute, Commit, Retrieve: How Recurrent Computation Reaches Attention Memory in Hybrid Language Models
 
-Liang and Jha (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/2612.23920) · [Consensus](https://consensus.app/papers/details/w:a3cb493c-e1ff-4a1b-8ef7-3a007542d71e/?utm_source=claude_desktop) · Tests 1 · We read only the abstract · BibTeX key `liang_commit`
+Liang and Jha (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/2612.23920) · [Consensus](https://consensus.app/papers/details/w:a3cb493c-e1ff-4a1b-8ef7-3a007542d71e/?utm_source=claude_desktop) · Tests 1 · We read parts of the text · BibTeX key `liang_commit`
 
 - **Question:** If swapping the final recurrent state changes nothing, does that mean the recurrent layers did nothing?
 - **What they did:** In four hybrid models they swapped the final recurrent state. Then they replaced what the recurrent layers added while the model was still reading the text, and checked which memory carried the change.
-- **What they found:** Swapping the final state changed none of the answers, but replacing the earlier recurrent contributions changed all of them. Keeping only the changed attention cache kept 70 to 93% of the shift in answer margin. Keeping only the changed recurrent state flipped no answer.
+- **What they found:** On exact lookup, swapping the final recurrent state changed 0% of the answers in the four main models. Replacing the earlier recurrent contributions during reading changed 100%, and replacing the attention contributions changed at most 10%. Keeping only the changed attention cache kept 70 to 93% of the shift in answer margin. Keeping only the changed recurrent state flipped no answer.
 - **For our paper:** Danger for a careless null result. A zero effect from a late recurrent swap can mean that the information was already written into the attention cache. Our hybrid edits must say if they act at the last token or during the whole reading, and we need both before we call something unused.
-- **Careful:** The tasks are exact lookup, question answering and similar, not legality on a map. We could read only the abstract. Preprint of 15 December 2026.
+- **Careful:** The main numbers are for exact lookup, not legality on a map. State tracking was also tested, on Qwen3.5-9B, with the same pattern. The zero is not universal: in a fifth model (Nemotron 30B) the final-state swap flipped 11% of answers, and in some two-step lookups the final state carried about a third of the effect. We read parts of the text. Preprint of 15 December 2026.
 
 <a id="merrill_olmo"></a>
 
@@ -281,6 +281,18 @@ Merrill et al. (2024, ICML, published). [Paper](https://arxiv.org/abs/2404.08819
 - **For our paper:** It stops us from writing "recurrent, therefore tracks state better". The type of recurrent update matters, not the word recurrent.
 - **Careful:** Later work changes the update rule and removes part of this limit. The result is not about every recurrent layer.
 
+<a id="zhang2026content"></a>
+
+#### Content or Position? How Task Sharing Changes State Tracking Inside Language Models
+
+Zhang et al. (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/2612.31118) · [Consensus](https://consensus.app/papers/details/w:276436b3-7343-40a1-993e-2f6c46a85533/?utm_source=claude_desktop) · Tests 1 · We read parts of the text · BibTeX key `zhang2026content`
+
+- **Question:** Does a model look for the fact itself, or for the place in the text where the fact usually stands?
+- **What they did:** They fine-tuned language models from four families on two tasks about who holds what, and analysed seven. They changed how many training questions were about the same object. Then they copied activity from a partner prompt with the opposite answer, layer by layer and token group by token group. A second partner, where only the other object changed, was the control.
+- **What they found:** All trained models answered the normal question correctly. But the layers and positions where they read the fact moved, in different directions for different models. On stories with the two sentences exchanged, five models scored 0.90 to 1.00 when no extra training questions were about the same object, but only 0.20 to 0.75 when all of them were.
+- **For our paper:** Method, and a danger for our swap. It already does matched partner prompts of equal length, with a control where only an unimportant fact changes. We need the same kind of control. It also shows that correct answers can come from position. In our walks, the place of a visited node in the text changes with the choice number, so we should balance position. Left for us: one model without extra training, early against late choices, legality on a map, and a probe beside the swap.
+- **Careful:** The changes come from fine-tuning, not from steps along one walk. "Early" and "late" in this paper mean layers. One model had only one training run. We read parts of the text. Preprint.
+
 ### Go deeper
 
 <a id="cheng_labor"></a>
@@ -335,13 +347,13 @@ Mao and Feng (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.o
 
 #### Locating Visual Information in Hybrid Linear-Attention Vision-Language Models: Training-Free Interventions on the KV Cache, Recurrent State and Convolution Cache
 
-Shin MinSeok (2026, arXiv, preprint, not peer reviewed). [Paper](https://doi.org/10.13140/rg.2.2.33355.35360) · [Consensus](https://consensus.app/papers/details/w:06af89b2-8605-4441-a298-907e81b16f37/?utm_source=claude_desktop) · Tests 1 · We read only the abstract · BibTeX key `minseok_carriers`
+Shin (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/2612.08134) · [Consensus](https://consensus.app/papers/details/w:06af89b2-8605-4441-a298-907e81b16f37/?utm_source=claude_desktop) · Tests 1 · We read only the abstract · BibTeX key `minseok_carriers`
 
 - **Question:** After a hybrid model reads an image, which memory holds the image?
 - **What they did:** On Qwen3.5-0.8B the author changed one memory at a time, right after the last image token: attention cache, recurrent state or convolution cache. A small check was done on Qwen3.5-4B.
 - **What they found:** Without the image rows in the attention cache, at most 7% of the gain from the image was left on three reading tasks. Without the recurrent state, 66 to 97% was left while the convolution cache still passed on the last tokens, and 33 to 69% when that cache was cleared too.
 - **For our paper:** It is a practical warning for our Qwen3.5 code. There are three carriers, not two. If we swap the recurrent state and forget the convolution cache, the old history can leak through the last few tokens.
-- **Careful:** It is about images, by one author, and the check on the 4B model used 100 samples. The record says arXiv but its DOI is from another site, so find the arXiv number before citing. Preprint.
+- **Careful:** It is about images, by one author, and the check on the 4B model used 100 samples. We read only the abstract. Preprint, sent to arXiv on 2 December 2026.
 
 <a id="oh_rebinding"></a>
 
@@ -387,9 +399,9 @@ Du et al. (2025, Findings of EMNLP, published). [Paper](https://doi.org/10.18653
 
 - **Question:** Does a longer input hurt even when the model can find every needed fact?
 - **What they did:** They tested five open and closed models on mathematics, question answering and code, and made the input longer in controlled ways, for example with blank space.
-- **What they found:** Performance fell by 13.9% to 85% as the input grew, although the needed facts could be retrieved perfectly. It fell even when the extra tokens were hidden from the model.
+- **What they found:** Performance fell by 13.9% to 85% as the input grew. Retrieval of the needed facts stayed strong but was not perfect: for inputs below 15,000 tokens it failed in at most 8.2% of cases, and in some longer cases it fell more. Performance also fell when the extra tokens were blank space or were hidden from the model.
 - **For our paper:** It is a plain other explanation for a late drop: more tokens, not more visited places. We report by prefix length, but we do not separate length from step number completely. The paper must say this.
-- **Careful:** The paper is about long inputs. Our walks are short, so the effect may be smaller for us. We have to measure it.
+- **Careful:** The title says "perfect retrieval", but the paper's own table shows retrieval below 100% in many cells, and it was not measured for the closed models. The paper is about inputs up to 30,000 tokens in these tests. Our walks are short, so the effect may be smaller for us. We have to measure it.
 
 <a id="grazzi"></a>
 
@@ -450,6 +462,18 @@ Gu and Dao (2024, COLM, published). [Paper](https://doi.org/10.52202/087200-0020
 - **What they found:** Cost grows in proportion to the length of the text. Their 3B model did better than attention-only models of the same size and matched ones of twice the size in their tests.
 - **For our paper:** It is background. Granite 4.0 and some other hybrids in this list use Mamba-type layers, so a reader needs the basic idea.
 - **Careful:** None of our main models is a pure Mamba model.
+
+<a id="puigdemont2026"></a>
+
+#### Probing Hybrid Language Models for In-Context Recall
+
+Puigdemont and Cevher (2026, Workshop on Mechanistic Interpretability at ICML, published). [Paper](https://openreview.net/pdf?id=Kifvz6d6Rt) · Tests 1 · We read only the abstract · BibTeX key `puigdemont2026`
+
+- **Question:** Where inside a hybrid model does recall from the prompt happen?
+- **What they did:** They trained hybrid models with 340M parameters and put the attention layers in different places. Then they made a map of probe accuracy over all layers and all token positions. They also looked at single attention heads, in these models and in Olmo Hybrid 7B.
+- **What they found:** The place of the attention layers decided if a hybrid could recall, while normal language scores stayed flat. At the answer position, the signal appeared suddenly at one layer, and only in models which could recall. Attention-only models dropped the signal along the text and looked it up again at the answer position. Hybrids did this too, depending on where their attention layer sits.
+- **For our paper:** Method for the layer choice in Olmo Hybrid, one of our models. It already gives a map of readability over layers and positions. It warns us that a fact can be unreadable in the middle of the text and readable at the decision token, so we read only there. Left for us: legality, a swap, and early against late choices.
+- **Careful:** The abstract speaks of probes and attention heads, and does not say that activity was swapped. A workshop paper. We could read only the abstract, on the ICML page.
 
 ### Also important here, with the card on another page
 

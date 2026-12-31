@@ -26,7 +26,7 @@ If you want to try one, open an issue with the "Question or idea" form. Our own 
 
 - **Why open:** [Afendulev et al. (2026)](4_state_and_hybrids.md#afendulev) finds exact facts in the attention memory. [Liang and Jha (2026)](4_state_and_hybrids.md#liang_commit) finds that recurrent work reaches it earlier, during reading. Their tasks are recall, not a list which grows with each move.
 - **First step:** a small hybrid model, 20 walks, and exchange one memory type at a time. A small rented GPU is enough.
-- **Trap:** forgetting one of the memories, so that the old history leaks through ([Shin MinSeok (2026)](4_state_and_hybrids.md#minseok_carriers)).
+- **Trap:** forgetting one of the memories, so that the old history leaks through ([Shin (2026)](4_state_and_hybrids.md#minseok_carriers)).
 
 ## Q5. Is there any warning left after difficulty is removed?
 

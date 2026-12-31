@@ -2,7 +2,8 @@ from itertools import combinations
 
 import pytest
 
-from hnu.graphs import Graph, lag, legal_moves, matched_pairs
+from hnu.graphs import Graph, lag, legal_moves, matched_pairs, null_pairs, walks
+from hnu.stats import ranking_accuracy
 
 EXAMPLE = Graph.from_edges(["AB", "AD", "BC", "DC", "BG", "DG"])
 
@@ -46,3 +47,47 @@ def test_lags_are_in_the_order_a_then_b():
 def test_lag():
     assert lag(("A", "B", "E", "C"), "E") == 1
     assert lag(("A", "B", "E", "C"), "B") == 2
+
+
+def test_a_walk_stops_at_the_goal():
+    pairs = matched_pairs(EXAMPLE, "A", 3, goal="G")
+    assert [{p.walk_a, p.walk_b} for p in pairs] == [{("A", "B", "C"), ("A", "D", "C")}]
+    assert not any("G" in w for k in range(4) for w in walks(EXAMPLE, "A", k, goal="G"))
+
+
+def test_choice_six_needs_eight_places():
+    """Six visited places, one more which is legal, and the goal."""
+    for size, found in ((7, False), (8, True)):
+        names = "ABCDEFGH"[:size]
+        full = Graph.from_edges(combinations(names, 2))
+        assert bool(matched_pairs(full, "A", 6, goal=names[-1])) is found
+
+
+def test_the_neighbour_shortcut_fools_accuracy_but_not_ranking():
+    """The trap behind D-024. This probe knows only the map, nothing about the walk."""
+    edges = ["AB", "AD", "BC", "DC", "CX", "BE", "DE", "EF", "BF", "DF", "AH", "HI", "IB", "ID"]
+    graph = Graph.from_edges([(e[0], e[1]) for e in edges] + [("X", f"leaf{i}") for i in range(11)])
+    hits, legal_scores, blocked_scores = {True: [], False: []}, [], []
+    for a, b in (("ABC", "D"), ("ADC", "B"), ("ABEF", "D"), ("ADEF", "B")):
+        walk = tuple(a)
+        legal, near = legal_moves(graph, walk), graph.neighbours(walk[-1])
+        for node in set(graph.nodes) - {walk[-1]}:
+            hits[node in legal].append((node in near) == (node in legal))
+        legal_scores.append(float(b in near))
+        blocked_scores.append(float(a[1] in near))
+    accuracy = sum(sum(h) / len(h) for h in hits.values()) / 2
+    assert round(accuracy, 3) == 0.957
+    assert ranking_accuracy(legal_scores, blocked_scores) == 0.5
+
+
+def test_null_pairs_do_not_exist_at_choice_three():
+    full = Graph.from_edges(combinations("ABCDEF", 2))
+    assert null_pairs(full, "A", 3) == []
+    pairs = null_pairs(full, "A", 4)
+    assert pairs
+    assert all(legal_moves(full, a) == legal_moves(full, b) and a[-1] == b[-1] for a, b in pairs)
+
+
+def test_a_place_has_no_road_to_itself():
+    with pytest.raises(ValueError, match="self-loops"):
+        Graph.from_edges([("A", "A")])

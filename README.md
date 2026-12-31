@@ -2,33 +2,28 @@
 
 [![ci](https://github.com/hemu77/held-not-used/actions/workflows/ci.yml/badge.svg)](https://github.com/hemu77/held-not-used/actions/workflows/ci.yml)
 
-Other papers report that a language model can hold the right information inside and still act wrongly ([library](docs/research/1_held_or_used.md)). We ask: as a walk gets longer, does a small model **still hold which moves are legal, but use that less**?
+Other papers report that a language model can hold the right information inside and still act wrongly ([library](docs/research/1_held_or_used.md)). We ask: at later choices on the same map, does a small model **still hold which moves are legal, but use that less**?
 
-One paper, three tests:
-
-| Test | Question | Owner |
-| --- | --- | --- |
-| 1. Swap | If we change "what is legal" inside the model, does its choice follow, early and late in a walk? | Teeyansh |
-| 2. Warning | Can we see the first mistake coming, one full move before? | Teeyansh |
-| 3. Security | Can a look inside help to catch a permitted action which rests on a planted lie? | Jeffin |
-
-Hemu leads, does the model surgery and runs the GPU jobs.
+**The core paper, in one picture:** two walks end at the same place on the same map, but another move is legal. We take only the "what is legal" part from one walk and put it into the other. Does the model change its choice? Early in the walk, and late?
 
 ## Where we are
 
-**Plan ready. No language model has been run yet.** Nothing in this repo is a result.
+**Ready to start. No language model has been run yet.** Nothing in this repo is a result.
 
-**GPU work is on hold since 30 December 2026**, because GPU access is not clear. The dates in the tickets are old and will be set again. Reading, code, tests and writing can go on without a GPU. The live state is always in [`CONTEXT.md`](CONTEXT.md#state-of-the-work).
+- [**The work, in order**](TICKETS.md): 16 steps, who does what, and where the GPU comes in.
+- [**The rules**](registration/CORE_PLAN.md): the core plan.
+- **GPU:** at most 59.8 hours, from step 07. Steps 01 to 06 need only a laptop.
+- The live state is in [`CONTEXT.md`](CONTEXT.md#state-of-the-work).
 
 ## Start here
 
 | You have | Do this |
 | --- | --- |
 | 5 minutes | Read [`CONTEXT.md`](CONTEXT.md) |
-| 12 minutes | Watch [the story video](media/held-not-used-explained.mp4). Download it if it does not play. It has older dates, and it says "probe correlation" where it should say "map similarity" |
+| 12 minutes | Watch [the story video](media/held-not-used-explained.mp4). Download it if it does not play. It tells the older, bigger plan with three tests. The idea in it is still right |
 | 30 minutes | Follow [`docs/ONBOARDING.md`](docs/ONBOARDING.md): set up and make your first change |
 | 1 hour | Read [the learning pages](docs/learn/README.md): basics, the professor's paper, our plan, questions |
-| An evening | Open [the research library](docs/research/README.md): about 190 papers with simple notes |
+| An evening | Open [the research library](docs/research/README.md): about 200 papers with simple notes |
 
 Already set up? See the idea in one minute:
 
@@ -38,16 +33,14 @@ uv run hnu demo
 
 ## How to help without a GPU
 
-| You like | Good first work |
+| You are | Take |
 | --- | --- |
-| Reading | Take one paper from [the library](docs/research/README.md), read it fully, and improve its card. For most cards we have read only a part |
-| Statistics | Simulate walks where only map difficulty matters, and check how much a pooled AUROC fools us ([Q5](docs/research/open_questions.md#q5-is-there-any-warning-left-after-difficulty-is-removed)) |
-| Coding | Write the map generator and its tests (ticket [T-01](TICKETS.md#t-01)). It is pure Python. Teeyansh owns it, so ask him first |
-| Security | Write the threat model: who attacks, what he can touch, what counts as success, with three examples (ticket [J-01](TICKETS.md#j-01), Jeffin). It needs no GPU |
-| Writing | Find one sentence in our docs which you did not understand, and make it simple |
-| Breaking things | Find an input which breaks `src/hnu`. Add it as a test |
+| Teeyansh | [Step 01](TICKETS.md#step-01), then 02 |
+| Jeffin | Review step 01, then [step 04](TICKETS.md#step-04). Until then read areas 1 and 3 of [the library](docs/research/README.md) |
+| Hemu | [Step 03](TICKETS.md#step-03) |
+| Somebody new | [Read one paper fully](https://github.com/hemu77/held-not-used/issues/39) and improve its card, or find one sentence in our docs which you did not understand and make it simple |
 
-If the row has a ticket, write a comment on its issue. If not, open a "Piece of work" issue with one sentence. Then two people do not do the same work.
+Write a comment on the issue before you start.
 
 ## What is where
 
@@ -57,8 +50,9 @@ If the row has a ticket, write a comment on its issue. If not, open a "Piece of 
 | [`docs/CODE_TOUR.md`](docs/CODE_TOUR.md) | The code, file by file |
 | `src/hnu/`, `tests/` | Maps, the swap maths, statistics, the lock for sealed maps, and a toy |
 | `configs/registered.yaml` | Every registered number, in one place |
-| [`registration/PLAN.md`](registration/PLAN.md) | The full agreed plan |
-| [`TICKETS.md`](TICKETS.md) | All 35 tickets. They will be redesigned |
+| [`registration/CORE_PLAN.md`](registration/CORE_PLAN.md) | The rules of the core paper. `PLAN.md` next to it is the older, bigger plan |
+| [`TICKETS.md`](TICKETS.md) | The 16 steps in order |
+| [`docs/later/`](docs/later/README.md) | The warning test, the security test and other ideas for a later paper |
 | [`ERRORS.md`](ERRORS.md) | Our mistakes, so that nobody repeats them |
 | `paper/` | LaTeX and `refs.bib` |
 | `.claude/agents/`, `.codex/agents/` | The AI helpers, with [`AGENTS.md`](AGENTS.md) as their rule book |

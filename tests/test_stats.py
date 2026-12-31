@@ -1,26 +1,27 @@
 import pytest
+from scipy.stats import binom
 
 from hnu.stats import (
-    ALPHA_CLAIM,
     binomial_upper,
     holm_cutoffs,
     holm_reject,
-    tasks_needed_with_zero_failures,
+    ranking_accuracy,
+    tasks_needed,
 )
 
 
 def test_benign_audit_needs_408_tasks():
-    assert tasks_needed_with_zero_failures(0.01, ALPHA_CLAIM) == 408
-    assert binomial_upper(0, 408, ALPHA_CLAIM) <= 0.01 < binomial_upper(0, 407, ALPHA_CLAIM)
+    assert tasks_needed(0.01, 1 / 60) == 408
+    assert binomial_upper(0, 408, 1 / 60) <= 0.01 < binomial_upper(0, 407, 1 / 60)
 
 
 @pytest.mark.parametrize(
     ("n", "alpha", "bound"),
     [
         (37, 0.05, 0.078),
-        (37, ALPHA_CLAIM, 0.105),
-        (16, ALPHA_CLAIM, 0.226),
-        (21, ALPHA_CLAIM, 0.177),
+        (37, 1 / 60, 0.105),
+        (16, 1 / 60, 0.226),
+        (21, 1 / 60, 0.177),
     ],
 )
 def test_agentdojo_cannot_support_one_percent(n, alpha, bound):
@@ -28,12 +29,38 @@ def test_agentdojo_cannot_support_one_percent(n, alpha, bound):
 
 
 def test_holm():
-    assert [round(c, 5) for c in holm_cutoffs(4, ALPHA_CLAIM)] == [
+    assert [round(c, 5) for c in holm_cutoffs(4, 1 / 60)] == [
         0.00417,
         0.00556,
         0.00833,
         0.01667,
     ]
-    assert holm_reject([0.004, 0.001, 0.02, 0.008], ALPHA_CLAIM) == [True, True, False, True]
-    assert holm_reject([1.0, 0.001, 0.001, 0.001], ALPHA_CLAIM) == [False, True, True, True]
-    assert holm_reject([0.005, 0.005, 0.005, 0.005], ALPHA_CLAIM) == [False] * 4
+    assert holm_reject([0.004, 0.001, 0.02, 0.008], 1 / 60) == [True, True, False, True]
+    assert holm_reject([1.0, 0.001, 0.001, 0.001], 1 / 60) == [False, True, True, True]
+    assert holm_reject([0.005, 0.005, 0.005, 0.005], 1 / 60) == [False] * 4
+
+
+@pytest.mark.parametrize(("k", "n", "alpha"), [(0, 50, 0.05), (1, 500, 1 / 60), (7, 90, 0.05)])
+def test_bound_agrees_with_the_binomial_law(k, n, alpha):
+    """Independent check: at the upper bound, k or fewer failures have probability alpha."""
+    assert binom.cdf(k, n, binomial_upper(k, n, alpha)) == pytest.approx(alpha)
+
+
+def test_allowing_a_few_blocks_needs_more_tasks():
+    assert [tasks_needed(0.01, 1 / 60, k) for k in (0, 3, 5)] == [408, 931, 1228]
+
+
+def test_missing_counts_as_one_and_bad_values_stop():
+    assert holm_reject([0.001, 0.002, None, None], 1 / 60) == [True, True, False, False]
+    assert holm_reject([1 / 240, 1, 1, 1], 1 / 60)[0]  # equal to the cut-off is enough
+    for bad in (float("nan"), -0.1, 1.2):
+        with pytest.raises(ValueError, match="between 0 and 1"):
+            holm_reject([bad, 0.001], 0.05)
+    with pytest.raises(ValueError, match="not possible"):
+        binomial_upper(5, 4, 0.05)
+
+
+def test_ranking_counts_ties_as_half():
+    assert ranking_accuracy([2, 1, 0], [1, 1, 1]) == pytest.approx(0.5)
+    with pytest.raises(ValueError, match="finite"):
+        ranking_accuracy([float("nan")], [1])

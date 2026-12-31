@@ -32,7 +32,7 @@ for name in os.fsdecode(files).split("\0"):
     if not path.is_file():
         continue
     if name.startswith(FORBIDDEN):
-        bad.append(f"{name}: must stay on CyVerse, not in git")
+        bad.append(f"{name}: must stay outside git")
     if path.suffix != ".py" and "sealed" in name.lower():
         bad.append(f"{name}: sealed data stays outside git")
     if path.stat().st_size > LIMIT and (

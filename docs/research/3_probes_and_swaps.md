@@ -83,7 +83,7 @@ Fadnavis et al. (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxi
 
 - **Question:** Is the direction a probe reads the same direction the model computes with?
 - **What they did:** Models counted days between two dates. The authors trained a probe for the date and, at the same layer, searched for the directions whose removal breaks the answer. Then they measured the angle between the two.
-- **What they found:** In Gemma 2 2B, removing the probe directions cost 0.6 points of accuracy. Removing the searched directions took accuracy from 42% to 0%. The angle was about 88 degrees, the same as for two random subspaces. The pattern was similar in four models from 1.5B to 9B.
+- **What they found:** In Gemma 2 2B (42% correct before any edit), removing the probe directions cost about 1 point: 0.6 points in the main result, and 42% to 41% in the supplement when two directions were removed. Removing the same number of searched directions took accuracy to 4%, and removing four took it to 0%. The angle between the two sets was about 88 degrees, the same as for two random subspaces. The pattern was similar in four models from 1.5B to 9B.
 - **For our paper:** Danger. Our swap uses directions taken from the probe. If they are not the directions the model computes with, the swap will do nothing even when the model does use legality. A null swap then means "this readout is not used", not "legality is not used". It also warns us for Test 2, because the gradient was at the random angle to the probe (88.9 degrees).
 - **Careful:** In a very large space, any two small subspaces are nearly at right angles, so the angle alone proves little; the removal test matters. Their probe read the input date, not the final answer. Preprint.
 
@@ -249,7 +249,7 @@ Wang and Veitch (2025, arXiv, preprint, not peer reviewed). [Paper](https://arxi
 
 #### Finding Alignments Between Interpretable Causal Variables and Distributed Neural Representations
 
-Geiger et al. (2024, Proceedings of Machine Learning Research, published). [Paper](https://arxiv.org/abs/2303.02536) · [Consensus](https://consensus.app/papers/details/w:dac520aa-348f-4068-bf67-aca4e4d4021e/?utm_source=claude_desktop) · Tests 1 · We read parts of the text · BibTeX key `geiger`
+Geiger et al. (2024, Conference on Causal Learning and Reasoning (CLeaR), PMLR 236:160-187, published). [Paper](https://arxiv.org/abs/2303.02536) · [Consensus](https://consensus.app/papers/details/w:dac520aa-348f-4068-bf67-aca4e4d4021e/?utm_source=claude_desktop) · Tests 1 · We read parts of the text · BibTeX key `geiger`
 
 - **Question:** How can we find where a network keeps a variable, when it is spread over many neurons?
 - **What they did:** They introduced distributed alignment search (DAS). It learns a rotation of the activity by gradient descent, so that swapping a few rotated directions acts like changing one named variable.
@@ -292,6 +292,18 @@ Hewitt and Liang (2019, EMNLP, published). [Paper](https://arxiv.org/abs/1909.03
 - **What they found:** Popular probes on ELMo were not selective. Dropout did not fix this for small neural probes, but other kinds of regularisation did.
 - **For our paper:** Method. Our plan has a probe trained on shuffled labels. That is close, but not the same. A true control task would give each place name one fixed random label, to see if the probe memorises names.
 - **Careful:** Selectivity tells us about the probe. It does not tell us whether the model uses the information.
+
+<a id="sion2026"></a>
+
+#### Before the Choice: An Evidential Framework for Studying Prospective Representations in Language Models
+
+Sion (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/2611.25170) · [Consensus](https://consensus.app/papers/details/w:256b0907-801c-4708-9a0e-4ff08c49be6a/?utm_source=claude_desktop) · Tests 1 · We read parts of the text · BibTeX key `sion2026`
+
+- **Question:** When a probe reads a future or unchosen path, what does that really prove?
+- **What they did:** The author lists four kinds of evidence: is it about this alternative, can it be rebuilt from other information, was it computed ahead, and does it cause the choice. Then Gemma 4 31B chose between two actions on small made-up graphs, and a low-rank bilinear probe tried to read the path which was not chosen.
+- **What they found:** On the sealed test, fixed in advance, the probe failed: 0.020 against 0.195 for a baseline which used the text and the observed choice (293 pairs). A later check showed why such tests can fool us: if you know the chosen option, you can find the other one by elimination. In matched worlds built to stop this, the reading was 0.521, about chance, although the positive controls passed.
+- **For our paper:** Method, and very near to our probe. We also use a bilinear probe on graphs, before the choice. It gives us a strong reason for a baseline made from the text and the model's own choice, because legality can be guessed from the coming answer (see D-020). Left for us: every causal part. This paper did no swap and no early against late test.
+- **Careful:** One model, one task family, one author. The matched-world test was exploratory and had no new sealed test. The author says that the result does not prove that such representations are absent. We read parts of the text. Preprint.
 
 ### Go deeper
 

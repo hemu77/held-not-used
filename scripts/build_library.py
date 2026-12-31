@@ -73,7 +73,7 @@ def short(p: Paper) -> str:
 def url(p: Paper) -> str:
     if p["arxiv"]:
         return f"https://arxiv.org/abs/{p['arxiv']}"
-    return f"https://doi.org/{p['doi']}" if p["doi"] else str(p["consensus"])
+    return f"https://doi.org/{p['doi']}" if p["doi"] else str(p.get("url") or p["consensus"])
 
 
 def anchor(p: Paper) -> str:
@@ -115,13 +115,14 @@ def unknown_keys(root: Path, papers: list[Paper]) -> list[str]:
 
 def card(p: Paper) -> str:
     status = "preprint, not peer reviewed" if p["preprint"] else "published"
+    consensus = f"[Consensus]({p['consensus']}) · " if p["consensus"] else ""
     lines = [
         f'<a id="{p["key"]}"></a>',
         "",
         f"#### {p['title']}",
         "",
         f"{short(p)[:-1]}, {p['venue']}, {status}). [Paper]({url(p)}) · "
-        f"[Consensus]({p['consensus']}) · Tests {', '.join(p['tests'])} · "
+        f"{consensus}Tests {', '.join(p['tests'])} · "
         f"We read {READ[p['read']]} · BibTeX key `{p['key']}`",
         "",
     ]
@@ -212,8 +213,12 @@ def problems(papers: list[Paper]) -> list[str]:
         for field in ("title", "authors", "year", "venue", "question", "did", "found", "for_us"):
             if not p[field]:
                 bad.append(f"{name}: {field} is empty")
-        if not str(p["consensus"]).startswith("https://consensus.app/papers/"):
+        if not str(p["consensus"] or "https://consensus.app/papers/").startswith(
+            "https://consensus.app/papers/"
+        ):
             bad.append(f"{name}: the Consensus link is wrong")
+        if not (p["consensus"] or p["arxiv"] or p["doi"] or p.get("url")):
+            bad.append(f"{name}: no link to the paper")
         if p["arxiv"] and not re.fullmatch(r"\d{4}\.\d{4,5}", p["arxiv"]):
             bad.append(f"{name}: the arXiv number is wrong")
         if not p["areas"] or not set(p["tests"]) <= {"1", "2", "3"}:

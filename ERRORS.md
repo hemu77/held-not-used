@@ -19,6 +19,24 @@ None.
 
 ## Fixed, with the rule we learned
 
+### E-011: the maps we planned could not give the pairs we need
+- Date: 30 Dec 2026, found by trying it.
+- What happened: with ordinary random maps only 8% to 20% can give all walk pairs. We need 44%. Nobody had tried it.
+- Fix: about 5 roads per place, and other start and goal places (D-031).
+- Rule: test a "we need at least X" on the first day, with ten lines of code.
+
+### E-010: a good score which a stupid probe can also get
+- Date: 30 Dec 2026, found by the Codex review.
+- What happened: our "held" rule used balanced accuracy. A probe which knows only the roads can get 95.7%.
+- Fix: pair ranking (D-024).
+- Rule: for every score, first write the most stupid method you can think of, and see what it gets.
+
+### E-009: a sign the wrong way round in a ticket
+- Date: 30 Dec 2026, found by the Codex review.
+- What happened: old ticket T-04 said "late minus early". The plan says early minus late. A success would have become a failure.
+- Fix: step 04, with a test: from 0.30 to 0.10 is +0.20.
+- Rule: write one worked number next to every formula.
+
 ### E-008: a result of the professor's paper given the wrong name
 - Date: 30 Dec 2026, found while writing `docs/learn/2_professors_paper.md`.
 - What happened: our plan, and the video made from it, say "probe correlations of 0.50 to 0.70". That number is the map similarity (RSA), about 0.60. The probes in the paper were 71% to 89% correct. The plan also does not mention her three interventions.

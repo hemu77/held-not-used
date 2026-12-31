@@ -19,6 +19,7 @@ LINK = re.compile(
     r"""|(?:href|src)=["']([^"']+)""",
     re.MULTILINE,
 )
+GPU_HOUR_CAP = 59.8  # D-029
 SKIP = {".venv", ".git", "node_modules"}
 # Anything that tells a reviewer who we are. Checked in the paper and the registration.
 IDENTITY = re.compile(
@@ -132,6 +133,8 @@ def runs(root: Path) -> list[str]:
             bad.append(f"runs/registry.csv line {n}: status must be done, failed or stopped")
         if not re.fullmatch(r"\d+(\.\d+)?", row["gpu_hours"] or ""):
             bad.append(f"runs/registry.csv line {n}: gpu_hours must be a number")
+    if not bad and (used := sum(float(r["gpu_hours"]) for r in rows)) > GPU_HOUR_CAP:
+        bad.append(f"runs/registry.csv: {used:.1f} GPU-hours used, the cap is {GPU_HOUR_CAP}")
     ids = [r["run_id"] for r in rows]
     return bad + [
         f"runs/registry.csv: {i} is there twice"
@@ -143,7 +146,13 @@ def sealed_data(root: Path) -> list[str]:
     """Code which names a sealed file must also ask the lock."""
     bad = []
     for path in _files(root / "src", "*.py") + _files(root / "scripts", "*.py"):
-        if path.name in {"check_repo.py", "guard.py", "registration.py"}:
+        if path.name in {
+            "check_repo.py",
+            "guard.py",
+            "registration.py",
+            "generate.py",
+            "freeze.py",
+        }:
             continue
         tree = ast.parse(path.read_text(encoding="utf-8"))
         docs = {
@@ -161,7 +170,8 @@ def sealed_data(root: Path) -> list[str]:
             if id(n) not in docs
         )
         asks = any(
-            isinstance(n, ast.Call) and ast.unparse(n.func).endswith("require_unsealed")
+            isinstance(n, ast.Call)
+            and ast.unparse(n.func).endswith(("require_unsealed", "open_sealed"))
             for n in ast.walk(tree)
         )
         if names_it and not asks:
@@ -178,6 +188,20 @@ def switched_off_tests(root: Path) -> list[str]:
             getattr(n, "attr", getattr(n, "id", "")) in off
             for n in ast.walk(ast.parse(p.read_text(encoding="utf-8")))
         )
+    ]
+
+
+def protected_tests(root: Path) -> list[str]:
+    """Tests which guard the science. They may not be renamed, removed or moved to the GPU."""
+    there = {
+        n.name: any("gpu" in ast.unparse(d) for d in n.decorator_list)
+        for p in _files(root / "tests", "test_*.py")
+        for n in ast.walk(ast.parse(p.read_text(encoding="utf-8")))
+        if isinstance(n, ast.FunctionDef)
+    }
+    listed = (root / "tests/protected_tests.txt").read_text(encoding="utf-8").split()
+    return [
+        f"protected test {n} is missing or moved to the GPU" for n in listed if there.get(n, True)
     ]
 
 
@@ -231,6 +255,7 @@ CHECKS = (
     runs,
     sealed_data,
     switched_off_tests,
+    protected_tests,
     agents,
 )
 

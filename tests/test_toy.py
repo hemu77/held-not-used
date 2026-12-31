@@ -68,7 +68,7 @@ def test_a_walker_that_uses_the_rules_makes_fewer_mistakes():
 def test_a_dead_end_stops_the_walk():
     alone = Graph.from_edges([("A", "B")], nodes="ABG")
     walk = ToyWalker().free_walk(alone, "A", "G", np.random.default_rng(0))
-    assert walk == ("A", "B", "A")
+    assert walk == ("A", "B")
     assert len(LABELS) == 20
 
 
@@ -78,3 +78,8 @@ def test_a_weaker_signal_looks_like_less_use():
     assert reading_accuracy(strong, 3) == reading_accuracy(weak, 3) == 1
     assert round(strong.pair_effect(MAP, PAIR), 2) == 0.97
     assert round(weak.pair_effect(MAP, PAIR), 2) == 0.67
+
+
+def test_use_changes_in_a_straight_line():
+    toy = ToyWalker(use_early=1.0, use_late=0.4)
+    assert [round(toy.use(k), 2) for k in (2, 3, 4, 5, 6, 7)] == [1.0, 1.0, 0.8, 0.6, 0.4, 0.4]

@@ -1,8 +1,10 @@
 # The research library
 
-About 190 papers around our question, sorted into six areas, each with a story for first-time readers and a short card for every paper. Most are from 2025 and 2026.
+About 200 papers around our question, sorted into six areas, each with a story for first-time readers and a short card for every paper. Most are from 2025 and 2026.
 
 **Never read here before?** Do [the four learning pages](../learn/README.md) first. Then come back.
+
+**How to read the cards:** "Test 1" is the core paper which we make now. "Test 2" (warning), "Test 3" (security), Granite and Olmo belong to [the work kept for later](../later/README.md).
 
 ## The six areas
 
@@ -10,10 +12,10 @@ About 190 papers around our question, sorted into six areas, each with a story f
 | --- | --- | --- | --- |
 | 1 | [Held or used?](1_held_or_used.md) | Does a model act on what it knows? | everybody |
 | 2 | [Maps and planning](2_maps_and_planning.md) | Do models have a map, and why do they still get lost? | everybody |
-| 3 | [Probes and swaps](3_probes_and_swaps.md) | When can we trust a look inside? | Test 1, Hemu, Teeyansh |
-| 4 | [State and hybrid models](4_state_and_hybrids.md) | How does a model track a changing world, with and without recurrence? | Test 1, Hemu |
-| 5 | [Warning and statistics](5_warning_and_statistics.md) | Can we see a failure coming, and count honestly? | Test 2, Teeyansh |
-| 6 | [Agent security](6_agent_security.md) | How do planted facts and hidden text turn an agent? | Test 3, Jeffin |
+| 3 | [Probes and swaps](3_probes_and_swaps.md) | When can we trust a look inside? | everybody |
+| 4 | [State and hybrid models](4_state_and_hybrids.md) | How does a model track a changing world, with and without recurrence? | Hemu |
+| 5 | [Warning and statistics](5_warning_and_statistics.md) | Can we see a failure coming, and count honestly? | statistics: Teeyansh. Warning: later |
+| 6 | [Agent security](6_agent_security.md) | How do planted facts and hidden text turn an agent? | later paper |
 
 Also here:
 
@@ -30,11 +32,11 @@ Also here:
 2. [Pereira and Zuidema (2026)](1_held_or_used.md#pereira2026): the strongest other story. The state becomes hard to read.
 3. [Beckmann et al. (2026)](2_maps_and_planning.md#beckmann): a good map and bad walking in one model.
 
-**You work on Test 1.** Read areas 1 and 3 fully. Then [Belinkov (2022)](3_probes_and_swaps.md#belinkov), [Heimersheim and Nanda (2024)](3_probes_and_swaps.md#heimersheim), [Makelov et al. (2024)](3_probes_and_swaps.md#makelov) and [Fadnavis et al. (2026)](3_probes_and_swaps.md#fadnavis2026angle), in this order.
+**You start with the core paper.** Read areas 1 and 3 fully. Then [Belinkov (2022)](3_probes_and_swaps.md#belinkov), [Heimersheim and Nanda (2024)](3_probes_and_swaps.md#heimersheim), [Makelov et al. (2024)](3_probes_and_swaps.md#makelov) and [Fadnavis et al. (2026)](3_probes_and_swaps.md#fadnavis2026angle), in this order.
 
-**You work on Test 2.** Read area 5. Then [EsfandyariDoulabi et al. (2026)](5_warning_and_statistics.md#esfandyari) and [Li et al. (2026)](5_warning_and_statistics.md#li2026incremental) before you write any code. They show how a good-looking score can be empty.
+**Later, for the warning test.** Read area 5. Then [EsfandyariDoulabi et al. (2026)](5_warning_and_statistics.md#esfandyari) and [Li et al. (2026)](5_warning_and_statistics.md#li2026incremental) before you write any code. They show how a good-looking score can be empty.
 
-**You work on Test 3.** Read the story part of area 6, then the six papers in its list "Read in this order".
+**Later, for the security test.** Read the story part of area 6, then the six papers in its list "Read in this order".
 
 **You touch the hybrid models.** Read area 4. Then [Liang and Jha (2026)](4_state_and_hybrids.md#liang_commit) and [Dubovikov et al. (2026)](4_state_and_hybrids.md#dubovikov). Both are from December 2026.
 

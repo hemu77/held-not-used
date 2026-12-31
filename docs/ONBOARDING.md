@@ -6,7 +6,7 @@ Commands are for Windows (PowerShell) and for Mac or Linux. If only one is writt
 
 ## 1. Accept the invite (2 minutes)
 
-Hemu sends you a GitHub invite. Open it from your email or from <https://github.com/notifications>. If the repo page says "404", you are not invited yet, or you are signed in with another account.
+The repo is public, so you can read and clone it at once. To **push** your work you need an invite from Hemu. Open it from your email or from <https://github.com/notifications>. If you are not invited yet, go on with steps 2 to 4 and the reading.
 
 ## 2. Install two programs (5 minutes)
 
@@ -59,7 +59,7 @@ Fill your own row in the table ["Say hello"](TEAM.md#say-hello) of `TEAM.md`. It
 git switch -c hello-yourname
 ```
 
-Open `docs/TEAM.md`, fill your row, save. Then:
+Write your own name in place of `yourname`. Open `docs/TEAM.md`, fill your row, save. Then:
 
 ```text
 uv run hnu check
@@ -80,7 +80,7 @@ Wait for the green tick. Then Hemu merges it.
 ## 6. Take real work
 
 1. Read [the learning pages](learn/README.md), about one hour.
-2. Choose from [how to help without a GPU](../README.md#how-to-help-without-a-gpu).
+2. Take your step from [`TICKETS.md`](../TICKETS.md). They are in order.
 3. Write a comment on the issue, or open a "Piece of work" issue if there is none.
 
 ## Every day after that
@@ -98,7 +98,7 @@ Work, run `uv run hnu check`, commit, push, open a pull request. One branch for 
 | You see | Why | Do this |
 | --- | --- | --- |
 | `uv` is not recognized, or command not found | The terminal is old | Close it and open a new one |
-| `Repository not found` on clone | Not invited, or wrong account | Accept the invite. On Windows, remove the old GitHub entry in Credential Manager |
+| `Repository not found` on clone | A typing mistake in the address | Copy the command from step 3 again |
 | `running scripts is disabled` on Windows | PowerShell blocks scripts | You do not need to activate anything. Always write `uv run` before the command |
 | `Please tell me who you are` | Step 2 is missing | Run the two `git config` lines |
 | `Permission denied` or `403` on push | No write access | Ask Hemu to check your invite |

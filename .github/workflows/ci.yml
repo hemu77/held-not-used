@@ -63,7 +63,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: uv sync --locked
-      - run: uv run pytest -m "not gpu" --cov=hnu --cov-report=term-missing --cov-fail-under=85
+      - run: uv run pytest -m "not gpu and not torch" --cov=hnu --cov-report=term-missing --cov-fail-under=85
       - run: uv run hnu demo
 
   paper:

@@ -40,7 +40,7 @@ A **probe** is a small detector. We show it many hidden states with the correct 
 
 **What a probe cannot tell:** if the model itself uses that information. A book on your shelf can be read by a visitor even if you never open it.
 
-**Balanced accuracy** means the average of two scores: how often it is right on legal moves, and how often on illegal ones. Guessing gives 0.5.
+**Pair ranking** is our score for a probe. We take two neighbours, one legal and one already visited. How often does the probe give the legal one the higher number? Guessing gives 0.5. We do not use normal accuracy, because a probe which knows only the roads can look very good with it.
 
 ## 4. A swap: changing the inside
 
@@ -84,7 +84,7 @@ If P(B) goes from 0.1 to 0.9 while P(D) goes from 0.9 to 0.1, the effect is +0.8
 | Check | What must happen |
 | --- | --- |
 | Swap everything at that place | The choice must move a lot |
-| Swap a random direction of the same size | Almost nothing |
+| Swap a random direction of the same size | Shown next to the real effect, for comparison |
 | Swap two histories with the same legal moves | Almost nothing |
 
 If these fail, our tool is broken and we say nothing about the model.
@@ -103,7 +103,7 @@ If these fail, our tool is broken and we say nothing about the model.
 
 - An **agent** is a model which uses tools: it reads files, messages and results, and then acts.
 - **Indirect prompt injection:** the attacker does not talk to the agent. He hides text in something the agent will read.
-- We study a quieter type: the hidden text is not an order, it is a **false fact**, such as "the way through B is closed". The agent then takes another way which it is *allowed* to take. No rule is broken, so a simple guard sees nothing wrong.
+- A later paper may study a quieter type: the hidden text is not an order, it is a **false fact**, such as "the way through B is closed". The agent then takes another way which it is *allowed* to take. No rule is broken, so a simple guard sees nothing wrong.
 - **Clean twin:** the same case with a true message in place of the lie. We say that the lie caused the wrong action only if the agent goes right in the twin **and** its action makes sense only under the lie. Otherwise it can be a normal mistake.
 - **Adaptive attacker:** one who builds his attack for one defence, tries again and again, and learns from each failure. A defence tested only on fixed attacks is not really tested.
 

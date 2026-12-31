@@ -1,5 +1,7 @@
 # Held, Not Used: Final Research Plan
 
+> **Older, bigger plan.** The paper which we make now follows [`CORE_PLAN.md`](CORE_PLAN.md). Where they differ, the core plan wins.
+>
 > This is the agreed plan of 9 December 2026, kept as it was. For live dates and roles see `docs/CALENDAR.md` and `CONTEXT.md`. Source: <https://claude.ai/artifact/95Yj9W6v9Lx1bmHDEyBvmX>
 
 Dec 9, 2026 · @Hemu
