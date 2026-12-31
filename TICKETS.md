@@ -1,5 +1,7 @@
 # Held, Not Used: all tickets
 
+> **On hold since 30 December 2026.** GPU access is not clear now, so the dates below are old and the tickets will be redesigned. Please do not start a ticket marked `blocked-gpu`. The science inside the tickets is still right. See the state in [`CONTEXT.md`](CONTEXT.md#state-of-the-work).
+
 One file, 35 tickets, 27 December 2026 to 21 January 2027. Repo: https://github.com/hemu77/held-not-used (private). Each ticket is also a GitHub issue.
 
 Important dates: first GPU run **30 December**, rules freeze **2 January**, progress check **6 January**, results freeze **11 January**, abstract **14 January**, we submit **21 January**. ICML's last date is 22 January, Anywhere on Earth.

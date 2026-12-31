@@ -1,5 +1,7 @@
 # Calendar
 
+> **On hold since 30 December 2026.** GPU access is not clear now, so all team dates below are on hold and will be set again. **The ICML dates (14 and 22 January) are fixed by ICML and did not change.** See the state in [`CONTEXT.md`](../CONTEXT.md#state-of-the-work).
+
 The plan had its timing test on 16 December and its freeze on 21 December. Work starts on 27 December, so the freeze moves to 2 January. The order does not change: rules first, sealed maps after. The results freeze and ICML's dates also do not change.
 
 | Date | What must be true by the end of the day |

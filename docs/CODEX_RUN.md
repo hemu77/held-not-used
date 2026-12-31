@@ -1,3 +1,7 @@
+# Codex run for H-02 to H-04
+
+> **On hold since 30 December 2026.** GPU access is not clear now, so do not start this run. Keep it for the day when a GPU is available, and check the dates in it again. See the state in [`CONTEXT.md`](../CONTEXT.md#state-of-the-work).
+
 # GOAL
 
 Finish my tickets H-02, H-03 and H-04 (PR A) in one go, in that order, and push each one to our GitHub repo when it scores 10/10. H-01 (cluster access) is already done by me, so skip it. Do not stop between tickets to ask for a "go". Stop only for the reasons in the STOP section.

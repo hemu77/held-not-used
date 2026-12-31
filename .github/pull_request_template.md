@@ -1,27 +1,30 @@
 Closes #
 
-**Ticket:**
-**What changed, in two sentences:**
+<!-- Only a part of the issue? Write "Part of #12". No issue? Write "No issue: <why>". -->
 
-## Acceptance criteria from the ticket
+## What changed, and why
 
-<!-- Copy the boxes from the ticket and tick them. For each one, write how the reviewer can check it. -->
+<!-- Two or three simple sentences. -->
 
-- [ ]
+## How to see that it works
 
-## Common checklist
+<!-- A command and what it prints, a test name, or a picture. If it closes a ticket, copy its acceptance boxes here and give the proof for each. -->
 
-- [ ] CI is green, and I ran `uv run pytest` myself
-- [ ] A new rule has a new test, and that test fails without my change
-- [ ] Registered numbers come from `configs/registered.yaml`
-- [ ] Splits are by graph or base task, and seeds are recorded
-- [ ] No sealed data, Granite outcome or guard score was opened, unless this ticket allows it
-- [ ] Every number in the text has a run id, and nothing is called a result if it was not run
-- [ ] Every new citation was opened and read by me
-- [ ] New mistakes are added to `ERRORS.md`
-- [ ] An AI assistant helped in a real way: yes / no. If yes, for what:
+## Before you ask for a review
 
-## For the reviewer (on Hemu's own tickets, Hemu fills this)
+<!-- Tick a box also when it does not apply to your change. -->
 
-- [ ] I ran the code on my own machine
-- [ ] I tried to break it with one odd input:
+- [ ] `uv run hnu check` is green on my computer
+- [ ] A new rule has a test, and the test fails without my change
+- [ ] Nothing here is called a result if it was not run, and each number has a source
+- [ ] Every paper newly cited in `paper/` was opened and the cited part was read. A library card says honestly how much was read
+- [ ] No sealed map, Granite outcome, text from an attacker program, or secret is in this change
+- [ ] I wrote below what an AI helper did, or "nothing"
+
+**AI help:**
+
+## For the reviewer
+
+- [ ] I ran it on my computer
+- [ ] I tried one strange input:
+- [ ] For code tickets: the plan reviewer gave 10 of 10, and I checked at least two of its proofs

@@ -1,0 +1,21 @@
+name: Something is wrong
+description: An error, a wrong number, a broken link or a wrong sentence
+labels: [bug]
+body:
+  - type: textarea
+    id: saw
+    attributes:
+      label: What did you do, and what did you see?
+      description: Copy the command and the last lines of the output. Remove passwords and tokens.
+    validations: {required: true}
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations: {required: true}
+  - type: dropdown
+    id: result
+    attributes:
+      label: Can it change a number which we already use?
+      options: ["No", "Not sure", "Yes"]
+    validations: {required: true}

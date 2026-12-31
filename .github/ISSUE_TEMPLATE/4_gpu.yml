@@ -1,0 +1,37 @@
+name: GPU request
+description: Ask Hemu to run something. GPU work is on hold now, so the request waits in the list
+labels: [needs-gpu, blocked-gpu]
+assignees: [hemu77]
+body:
+  - type: textarea
+    id: command
+    attributes:
+      label: Exact command, and the commit
+      render: text
+    validations: {required: true}
+  - type: input
+    id: cpu
+    attributes:
+      label: Proof that it works on a CPU with a tiny model
+      placeholder: "test name, or link to a CI run"
+    validations: {required: true}
+  - type: input
+    id: need
+    attributes:
+      label: Card memory and expected hours
+      placeholder: "24 GB, 1.5 hours, from timing 20 cases"
+    validations: {required: true}
+  - type: input
+    id: output
+    attributes:
+      label: What comes out, and how big is it?
+    validations: {required: true}
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Safety
+      options:
+        - label: It does not open sealed maps, or the rules are already frozen
+          required: true
+        - label: It saves its progress, so that it can continue after a stop
+          required: true

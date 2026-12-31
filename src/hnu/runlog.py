@@ -16,7 +16,8 @@ def _git(*args: str) -> str:
 
 def write_manifest(out_dir: Path, *, ticket: str, config: dict[str, Any], seed: int) -> Path:
     """Refuses to start from uncommitted code, so each result maps to one commit."""
-    if _git("status", "--porcelain", "--untracked-files=no"):
+    new_code = _git("status", "--porcelain", "--", ":/src", ":/scripts", ":/configs")
+    if new_code or _git("status", "--porcelain", "--untracked-files=no"):
         raise RuntimeError("Commit your changes first. Runs start only from clean code.")
     out_dir.mkdir(parents=True, exist_ok=False)
     path = out_dir / "manifest.json"

@@ -9,16 +9,107 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  check:
+  quality:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - name: Install uv
-        run: pipx install uv
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # guard.py reads every commit of the pull request
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
       - run: uv sync --locked
-      - run: uv run ruff format --check
-      - run: uv run ruff check
-      - run: uv run mypy
-      - run: uv run pytest -m "not gpu" --cov=hnu --cov-fail-under=85
-      - run: uv run python scripts/guard.py
+      # Every step runs, so one push shows all problems.
+      - name: Style (format)
+        if: ${{ !cancelled() }}
+        run: uv run ruff format --check
+      - name: Style (lint)
+        if: ${{ !cancelled() }}
+        run: uv run ruff check --output-format=github
+      - name: Types
+        if: ${{ !cancelled() }}
+        run: uv run mypy
+      - name: Project rules
+        if: ${{ !cancelled() }}
+        run: uv run python scripts/check_repo.py
+      - name: Big files and secrets
+        if: ${{ !cancelled() }}
+        run: uv run python scripts/guard.py
+      - name: The lock never changes
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        run: |
+          lock=registration/LOCK.json
+          if git cat-file -e "origin/$GITHUB_BASE_REF:$lock" 2>/dev/null; then
+            git diff --exit-code "origin/$GITHUB_BASE_REF" HEAD -- "$lock"
+          fi
+
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, python: "3.12"}
+          - {os: ubuntu-latest, python: "3.13"}
+          - {os: windows-latest, python: "3.12"}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv sync --locked
+      - run: uv run pytest -m "not gpu" --cov=hnu --cov-report=term-missing --cov-fail-under=85
+      - run: uv run hnu demo
+
+  paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - id: look
+        run: git diff --quiet HEAD^1 HEAD -- paper || echo "changed=yes" >> "$GITHUB_OUTPUT"
+      - name: Install LaTeX
+        if: ${{ steps.look.outputs.changed == 'yes' }}
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq --no-install-recommends latexmk texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-science texlive-bibtex-extra
+      - name: Build the PDF
+        if: ${{ steps.look.outputs.changed == 'yes' }}
+        working-directory: paper
+        run: latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+      - name: No missing citation or reference
+        if: ${{ steps.look.outputs.changed == 'yes' }}
+        working-directory: paper
+        run: |
+          if grep -E "Warning: (Citation|Reference) .* undefined|There were undefined" main.log; then
+            echo "Fix the citations or references above."
+            exit 1
+          fi
+      - name: Every reference in refs.bib works in LaTeX
+        if: ${{ steps.look.outputs.changed == 'yes' }}
+        working-directory: paper
+        run: |
+          sed 's/\\bibliographystyle/\\nocite{*}\\bibliographystyle/' main.tex > all_refs.tex
+          latexmk -pdf -interaction=nonstopmode -halt-on-error all_refs.tex
+
+  all-green:
+    if: ${{ always() }}
+    needs: [quality, tests, paper]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - env:
+          QUALITY: ${{ needs.quality.result }}
+          TESTS: ${{ needs.tests.result }}
+          PAPER: ${{ needs.paper.result }}
+        run: |
+          echo "quality: $QUALITY, tests: $TESTS, paper: $PAPER"
+          [ "$QUALITY" = success ] && [ "$TESTS" = success ] && [ "$PAPER" = success ]

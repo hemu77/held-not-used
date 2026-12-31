@@ -2,15 +2,28 @@
 
 Read `CONTEXT.md` and `ERRORS.md` first, then the ticket you are working on in `TICKETS.md`.
 
+If `CONTEXT.md` says that GPU work is on hold, do not submit any job and do not start a ticket with the label `blocked-gpu`.
+
 ## Commands
 
 ```bash
 uv sync                                   # install
+uv run hnu check                          # everything CI checks, in one command
 uv run pytest                             # tests, CPU only
 uv run ruff format && uv run ruff check   # style
 uv run mypy                               # types
 uv run python scripts/guard.py            # big files, secrets, sealed data
+uv run python scripts/build_library.py    # after a change in docs/research
+uv run python scripts/sync_agents.py      # after a change in .claude/agents
 ```
+
+## The helper team
+
+For every ticket with code, in this order: `scout`, `test-writer`, `builder`, `breaker`, `plan-reviewer`. Definitions: `.claude/agents/` and `.codex/agents/`. The plan reviewer gets a fresh context and the ticket, not a summary from the builder. Merge only at 10 of 10. If it finds a problem, go back to the test-writer with a failing test. After three rounds without 10 of 10, stop and ask Hemu.
+
+## Papers
+
+`docs/research/papers.json` is the only source for papers. Cards, table and `paper/refs.bib` are made from it. Before you use a paper in our text, open it. A card marked `abstract` is not enough for a citation.
 
 ## Must
 
@@ -34,4 +47,4 @@ uv run python scripts/guard.py            # big files, secrets, sealed data
 
 ## AI use is disclosed
 
-ICML 2027 asks for a disclosure of substantive AI use. If an assistant helped in a real way, tick the box in the PR template, so that ticket J-10 can write it truthfully.
+ICML 2027 asks for a disclosure of substantive AI use. If an assistant helped in a real way, fill the line "AI help" in the PR template, so that ticket J-10 can write it truthfully.

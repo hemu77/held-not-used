@@ -54,3 +54,10 @@ def test_smallest_exchange_swaps_the_readings_and_is_smallest():
     np.testing.assert_allclose(a @ (h + other), (a @ h)[::-1])
     assert np.linalg.norm(delta) < np.linalg.norm(other)
     assert warning_score(a, h, np.zeros(12)) == 0
+
+
+def test_warning_score_has_the_right_sign():
+    """By hand: s = (1, -1), so delta = (-2, 2) and delta @ (-1, 1) = 4."""
+    assert warning_score(np.eye(2), np.array([1.0, -1.0]), np.array([-1.0, 1.0])) == pytest.approx(
+        4
+    )

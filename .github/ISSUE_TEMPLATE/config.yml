@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Look here first
+    url: https://github.com/hemu77/held-not-used/blob/main/docs/learn/4_questions.md
+    about: Most common questions already have an answer.

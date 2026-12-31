@@ -1,3 +1,5 @@
+import hashlib
+import json
 from pathlib import Path
 
 import pytest
@@ -53,6 +55,24 @@ def test_registered_numbers_match_the_plan():
 
 
 def test_repo_lock_still_matches():
-    if not (ROOT / "registration/LOCK.json").exists():
-        pytest.skip("not registered yet")
-    require_unsealed(ROOT)
+    if (ROOT / "registration/LOCK.json").exists():
+        require_unsealed(ROOT)
+    else:
+        with pytest.raises(SealedError):
+            require_unsealed(ROOT)
+
+
+def test_an_empty_lock_opens_nothing(project):
+    (project / "registration/LOCK.json").write_text('{"files": {}}')
+    with pytest.raises(SealedError):
+        require_unsealed(project)
+
+
+def test_no_registered_number_changes_quietly():
+    r = yaml.safe_load((ROOT / "configs/registered.yaml").read_text(encoding="utf-8"))
+    del r["graphs"]["seed"]  # T-01 sets it
+    text = json.dumps(r, sort_keys=True).encode()
+    assert (
+        hashlib.sha256(text).hexdigest()
+        == "42f8195d8922c83776e84f8ab62eb7b274cdbae0af552a44fe639d03f066b657"
+    )
