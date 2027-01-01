@@ -7,6 +7,7 @@
 | Read the papers around our question | [`research/`](research/README.md) |
 | Understand the code | [`CODE_TOUR.md`](CODE_TOUR.md) |
 | **See the work in order** | [`TICKETS.md`](../TICKETS.md) |
+| See the small first look at real models | [`pre_pilot.md`](pre_pilot.md) |
 | Know the exact scientific rules | [`registration/CORE_PLAN.md`](../registration/CORE_PLAN.md) |
 | See what is decided and what is only proposed | [`DECISIONS.md`](DECISIONS.md) |
 | Avoid old mistakes | [`ERRORS.md`](../ERRORS.md) |

@@ -53,8 +53,10 @@ def test_registered_numbers_fit_together():
     assert hours["cap"] == pytest.approx(sum(v for k, v in hours.items() if k != "cap"))
     planned = hours["setup_pilot_and_site"] + hours["main_run"] + hours["box_replication"]
     assert planned == 31
-    assert r["graphs"]["nodes"][0] == max(r["swap"]["late_choices"]) + 2
-    assert r["swap"]["wordings"] * r["swap"]["directions"] * 4 * 400 * 4 == 38_400
+    assert r["graphs"]["nodes"][0] == max(r["pairs"]["late_choices"]) + 2
+    pairs_per_map, walks_per_pair, models = 4, 2, r["h1"]["models_in_family"]
+    prompts = r["graphs"]["target_eligible"] * pairs_per_map * walks_per_pair * models
+    assert prompts * r["wordings"]["used_per_model"] == 25_600
 
 
 def test_repo_lock_still_matches():
@@ -77,7 +79,7 @@ def test_no_registered_number_changes_quietly():
     text = json.dumps(r, sort_keys=True).encode()
     assert (
         hashlib.sha256(text).hexdigest()
-        == "d38c74d9c0c435808fecf5df73568f79418d2bfe7fd9686a48ce10aee7dd7b5e"
+        == "431f008c287c4e17d84835915b1b4c9b4a5b598f8d47a2057f8a840538db525f"
     )
 
 

@@ -327,6 +327,18 @@ Valmeekam et al. (2023, NeurIPS, published). [Paper](https://arxiv.org/abs/2305.
 - **For our paper:** Background. It separates two questions which we also separate: is the final plan correct, and is there useful information in the model's output.
 - **Careful:** This is a 2023 result about older models. It tells us about failure, not about the inner cause.
 
+<a id="einarsson2026mazeeval"></a>
+
+#### MazeEval: A Benchmark for Testing Sequential Decision-Making in Language Models
+
+Einarsson (2026, LREC, published). [Paper](https://doi.org/10.63317/4nm93hckcaf2) · [Consensus](https://consensus.app/papers/details/w:1fcac434-6587-480a-8457-3326f771b45f/?utm_source=claude_desktop) · Tests 1 · We read only the abstract · BibTeX key `einarsson2026mazeeval`
+
+- **Question:** How do language models fail when they walk through a maze without seeing it?
+- **What they did:** Eight strong models walked through mazes of growing size with only coordinates and distances to walls.
+- **What they found:** Except for one model, they failed beyond 9 by 9 mazes, and all failures were loops: the same cell visited at least 10 times.
+- **For our paper:** It shows that going back to visited places is a real way to fail, also for large models.
+- **Careful:** Grid mazes and function calls, not our kind of map or prompt.
+
 ### Go deeper
 
 <a id="chawla2026metaothello"></a>

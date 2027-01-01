@@ -1,6 +1,6 @@
 # All papers
 
-202 papers, newest first. 124 are preprints, so nobody has reviewed them yet. For 195 of them we have **not** read the full text. Before you cite one in our paper, open it and read the part you cite.
+205 papers, newest first. 124 are preprints, so nobody has reviewed them yet. For 198 of them we have **not** read the full text. Before you cite one in our paper, open it and read the part you cite.
 
 Use Ctrl+F to search. The name goes to our notes, the title goes to the paper.
 
@@ -38,6 +38,7 @@ Use Ctrl+F to search. The name goes to our notes, the title goes to the paper.
 | [Garg (2026)](5_warning_and_statistics.md#garg2026floor) | [How High Is 0.6? Floors, Ceilings, and Headroom in Interpretability Probing](https://arxiv.org/abs/2610.08544) | arXiv | warning | 1, 2 | abstract |
 | [EsfandyariDoulabi et al. (2026)](5_warning_and_statistics.md#esfandyari) | [Disentangling Task Difficulty from Run-Level Failure in Agent Failure Prediction](https://arxiv.org/abs/2610.05572) | arXiv | warning | 2 | excerpts |
 | [Brodjian et al. (2026)](1_held_or_used.md#brodjian) | [When Generative Models Act as Simulators](https://arxiv.org/abs/2610.12847) | arXiv | held | 1 | excerpts |
+| [Yang et al. (2026)](1_held_or_used.md#yang2026lexical) | [Shared Lexical Task Representations Explain Behavioral Variability In LLMs](https://arxiv.org/abs/2604.22027) | ICML | held, methods | 1 | abstract |
 | [Zhang and Li (2026)](4_state_and_hybrids.md#zhang_cosets) | [Tracking States or Tracking Cosets? An Algebraic Account of Learned State Tracking](https://arxiv.org/abs/2609.29951) | arXiv | state | 1 | abstract |
 | [Zhang et al. (2026)](1_held_or_used.md#zhang2026cma) | [Memory That Changes Action Is Not Memory That Guides It: Counterfactual Auditing of History-Conditioned Robot Policies](https://arxiv.org/abs/2609.27247) | arXiv | held | 1 | excerpts |
 | [Ye et al. (2026)](6_agent_security.md#ye2026role) | [Prompt Injection as Role Confusion](https://arxiv.org/abs/2603.12277) | ICML | security | 3 | abstract |
@@ -105,6 +106,7 @@ Use Ctrl+F to search. The name goes to our notes, the title goes to the paper.
 | [Park and Alharthi (2026)](2_maps_and_planning.md#park2026predictive) | [Predictive Maps of Multi-Agent Reasoning: A Successor-Representation Spectrum for LLM Communication Topologies](https://arxiv.org/abs/2605.11453) | arXiv | maps |  | excerpts |
 | [Kotawala (2026)](5_warning_and_statistics.md#kotawala2026resolution) | [Resolution Diagnostics for Paired LLM Evaluation](https://arxiv.org/abs/2605.30315) | arXiv | warning | 2, 3 | excerpts |
 | [Fadnavis et al. (2026)](3_probes_and_swaps.md#fadnavis2026angle) | [When and How Long? The Readout-Mediator Angle in Temporal Reasoning](https://arxiv.org/abs/2605.29126) | arXiv | methods | 1, 2, 3 | excerpts |
+| [Einarsson (2026)](2_maps_and_planning.md#einarsson2026mazeeval) | [MazeEval: A Benchmark for Testing Sequential Decision-Making in Language Models](https://doi.org/10.63317/4nm93hckcaf2) | LREC | maps | 1 | abstract |
 | [Dongre et al. (2026)](1_held_or_used.md#dongre2026) | [When Attention Closes: How LLMs Lose the Thread in Multi-Turn Interaction](https://arxiv.org/abs/2605.12922) | arXiv | held | 1, 2 | excerpts |
 | [Tong et al. (2026)](2_maps_and_planning.md#tong2026shortest) | [Generalization in LLM Problem Solving: The Case of the Shortest Path](https://arxiv.org/abs/2604.15306) | ICLR | maps | 1 | abstract |
 | [Sobotka et al. (2026)](1_held_or_used.md#sobotka2026) | [Why Do LLMs Struggle in Strategic Play? Broken Links Between Observations, Beliefs, and Actions](https://arxiv.org/abs/2605.00226) | arXiv | held, maps | 1 | excerpts |
@@ -167,6 +169,7 @@ Use Ctrl+F to search. The name goes to our notes, the title goes to the paper.
 | [Park et al. (2024)](3_probes_and_swaps.md#park2024linear) | [The Linear Representation Hypothesis and the Geometry of Large Language Models](https://arxiv.org/abs/2311.03658) | ICML | methods | 1 | abstract |
 | [Merrill et al. (2024)](4_state_and_hybrids.md#merrill_illusion) | [The Illusion of State in State-Space Models](https://arxiv.org/abs/2404.08819) | ICML | state | 1 | abstract |
 | [Debenedetti et al. (2024)](6_agent_security.md#agentdojo) | [AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents](https://arxiv.org/abs/2406.13352) | NeurIPS | security | 3 | abstract |
+| [Sclar et al. (2024)](3_probes_and_swaps.md#sclar2024format) | [Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design or: How I learned to start worrying about prompt formatting](https://arxiv.org/abs/2310.11324) | ICLR | methods | 1 | abstract |
 | [Zhang and Nanda (2024)](3_probes_and_swaps.md#zhang_patch) | [Towards Best Practices of Activation Patching in Language Models: Metrics and Methods](https://arxiv.org/abs/2309.16042) | ICLR | methods | 1 | excerpts |
 | [Todd et al. (2024)](2_maps_and_planning.md#todd2024function) | [Function Vectors in Large Language Models](https://arxiv.org/abs/2310.15213) | ICLR | maps | 1 | excerpts |
 | [Makelov et al. (2024)](3_probes_and_swaps.md#makelov) | [Is This the Subspace You Are Looking for? An Interpretability Illusion for Subspace Activation Patching](https://arxiv.org/abs/2311.17030) | ICLR | methods | 1 | excerpts |

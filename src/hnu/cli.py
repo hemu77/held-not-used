@@ -48,7 +48,7 @@ def demo() -> int:
         print(f"    a probe reads inside it: legal move is {says}")
         print(f"    share for B against D:   {before:.2f} before, {after:.2f} after the swap\n")
     print("Both toys hold the answer. Only toy 1 acts on it. Toy 2 is 'held, not used'.")
-    print("The paper asks if real language models become more like toy 2 at later choices.")
+    print("The paper asks if the wording alone can turn a model from toy 1 into toy 2.")
     print("\nThis is a toy. We planted this behaviour, so it proves nothing about real models.")
     return 0
 

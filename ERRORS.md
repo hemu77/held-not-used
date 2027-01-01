@@ -85,3 +85,13 @@ None.
 - Date: caught at design time.
 - What happened: the same +1 push moves the share by 0.231 from an even start and by only 0.004 from a gap of 5.
 - Rule: always report the logit change next to the percentage. If only the percentage falls, say only that.
+
+### E-012: we planned the whole paper around one idea and never looked at a model
+- Date: 31 December 2026.
+- What happened: the main question was "weaker at later moves". A first look on a laptop-size CPU took one afternoon, and the models did not do that. The wording of the prompt mattered much more, and our plan would have averaged over it.
+- Rule: before a main question is fixed, look at real outputs of at least one real model, in more than one wording.
+
+### E-013: True + True is not 2 in numpy
+- Date: 31 December 2026.
+- What happened: `(a > b) + (c > d)` on numpy booleans is "or", so a ranking score stuck at exactly 0.5 and looked like guessing.
+- Rule: turn comparisons into float before you add them. A score of exactly 0.5 everywhere is a bug until you prove it is not.

@@ -6222,5 +6222,97 @@
   "for_us": "Method for the layer choice in Olmo Hybrid, one of our models. It already gives a map of readability over layers and positions. It warns us that a fact can be unreadable in the middle of the text and readable at the decision token, so we read only there. Left for us: legality, a swap, and early against late choices.",
   "careful": "The abstract speaks of probes and attention heads, and does not say that activity was swapped. A workshop paper. We could read only the abstract, on the ICML page.",
   "url": "https://openreview.net/pdf?id=Kifvz6d6Rt"
+ },
+ {
+  "key": "sclar2024format",
+  "title": "Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design or: How I learned to start worrying about prompt formatting",
+  "authors": [
+   "Sclar, Melanie",
+   "Choi, Yejin",
+   "Tsvetkov, Yulia",
+   "Suhr, Alane"
+  ],
+  "year": 2024,
+  "date": "2024-05-31",
+  "venue": "ICLR",
+  "preprint": false,
+  "arxiv": "2310.11324",
+  "doi": "10.48550/arxiv.2310.11324",
+  "consensus": "https://consensus.app/papers/details/w:6faf9770-ccfd-4e6d-b822-20ac730b1ec2/?utm_source=claude_desktop",
+  "areas": [
+   "methods"
+  ],
+  "tests": [
+   "1"
+  ],
+  "level": "core",
+  "read": "abstract",
+  "question": "How much does the result change when only the format of the prompt changes?",
+  "did": "They tried many prompt formats with the same meaning on several open models.",
+  "found": "The accuracy differed by up to 76 points with LLaMA-2-13B. A format which is good for one model is only weakly good for another.",
+  "for_us": "It is the reason why we test eight wordings, choose strong and weak for each model, and never say that wording sensitivity is our discovery.",
+  "careful": "They measure only the output. They do not look inside the model."
+ },
+ {
+  "key": "yang2026lexical",
+  "title": "Shared Lexical Task Representations Explain Behavioral Variability In LLMs",
+  "authors": [
+   "Yang, Zhuonan",
+   "Li, Jacob Xiaochen",
+   "Velez, Francisco Piedrahita",
+   "Todd, Eric",
+   "Bau, David",
+   "Littman, Michael L.",
+   "Bach, Stephen H.",
+   "Pavlick, Ellie"
+  ],
+  "year": 2026,
+  "date": "2026-09-29",
+  "venue": "ICML",
+  "preprint": false,
+  "arxiv": "2604.22027",
+  "doi": "10.48550/arxiv.2604.22027",
+  "consensus": "https://consensus.app/papers/details/w:06e49ac9-6db6-46af-b7dd-53fa75ae09cf/?utm_source=claude_desktop",
+  "areas": [
+   "held",
+   "methods"
+  ],
+  "tests": [
+   "1"
+  ],
+  "level": "core",
+  "read": "abstract",
+  "question": "Why does the same model do a task well with one prompt and badly with another?",
+  "did": "They compared instruction prompts and example prompts, and looked for attention heads which describe the task.",
+  "found": "The same heads work in both prompt styles, and how strongly they are active explains part of the difference in behaviour.",
+  "for_us": "The closest published paper to our new question. They look at how the task is represented. We look at one fact, which move is legal, on matched walks, and test both reading and an edit of it.",
+  "careful": "We read only the abstract. Somebody must read it fully before step 15."
+ },
+ {
+  "key": "einarsson2026mazeeval",
+  "title": "MazeEval: A Benchmark for Testing Sequential Decision-Making in Language Models",
+  "authors": [
+   "Einarsson, Hafsteinn"
+  ],
+  "year": 2026,
+  "date": "2026-05",
+  "venue": "LREC",
+  "preprint": false,
+  "arxiv": null,
+  "doi": "10.63317/4nm93hckcaf2",
+  "consensus": "https://consensus.app/papers/details/w:1fcac434-6587-480a-8457-3326f771b45f/?utm_source=claude_desktop",
+  "areas": [
+   "maps"
+  ],
+  "tests": [
+   "1"
+  ],
+  "level": "core",
+  "read": "abstract",
+  "question": "How do language models fail when they walk through a maze without seeing it?",
+  "did": "Eight strong models walked through mazes of growing size with only coordinates and distances to walls.",
+  "found": "Except for one model, they failed beyond 9 by 9 mazes, and all failures were loops: the same cell visited at least 10 times.",
+  "for_us": "It shows that going back to visited places is a real way to fail, also for large models.",
+  "careful": "Grid mazes and function calls, not our kind of map or prompt."
  }
 ]

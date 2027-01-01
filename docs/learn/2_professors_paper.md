@@ -94,7 +94,7 @@ We should be equally careful.
 | --- | --- | --- |
 | Are map and control really separate? | Switching off the "control" heads also damaged what the probe could read about visited places | We do not switch anything off. We **replace** only the part which says what is legal, with the same part from a matched walk |
 | Is the *content* used, or only the attention pattern? | Attention patching moves where the model looks, not what it knows | We change the content (which move is legal) and see if the choice follows |
-| Does use fall with walk length, or is it only older memory? | Later steps are also later in the text, and visited places are further back | We compare early and late choices with the **same** number of steps since the blocked place was visited |
+| Does use fall with walk length, or is it only older memory? | Later steps are also later in the text, and visited places are further back | We show early and late choices with the **same** number of steps since the blocked place was visited, without a claim. Our first look did not find a fall, but with other models and another prompt style than hers |
 | Is the map itself wrong in the failed cases? | A wrong map with correct driving looks the same from outside | We test this on the same graphs |
 | Is it because of attention? | Both models are attention-only | Not in this paper. Two of our four models also carry a running memory, but we do not test the reason |
 | Can we warn early? | Her signal comes before the visible mistake, but is not tested one full move ahead against a strong baseline, or on a new model family | Not in this paper, kept for later |

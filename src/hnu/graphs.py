@@ -102,7 +102,7 @@ def null_pairs(
     """Two histories to the same place with the same legal moves, at least one. Never at choice 3.
 
     At choice 3 the two walks differ only in the one place before, and that place is blocked in one
-    walk and free in the other. Use a sham swap there (decision D-027).
+    walk and free in the other. So null pairs start at choice 4.
     """
     return [
         pair

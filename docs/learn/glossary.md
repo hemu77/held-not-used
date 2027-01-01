@@ -42,7 +42,7 @@ Short meanings, as we use them in this project. The six most important words are
 | Hook | A small piece of code which reads or changes activity while the model runs |
 | Host | The system around the agent. It owns the policy and the records |
 | Guard | A check just before an action. It says allow or block. Also called defence or system |
-| H1 | The passing rule of the core paper. H2 and H3 belong to a later paper |
+| H1, H2 | H1 is the main claim: in the weak wording the choice falls much more than the reading. H2 asks for the reason, and only if H1 passes |
 | Hybrid model | A model with attention layers and recurrent layers |
 | Indirect prompt injection | Hidden text in a tool result, mail or page which changes what an agent does |
 | Key-value cache (KV cache) | What attention stores about earlier tokens |

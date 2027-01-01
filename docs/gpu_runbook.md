@@ -14,7 +14,7 @@
 
 | Step | Work | Planned | Measured in step 08 | Really used |
 | --- | --- | --- | --- | --- |
-| 07 to 09 | Set up, pilot, timing, swap place | 12 | | |
+| 07 to 09 | Set up, pilot, timing, wordings, swap place | 12 | | |
 | 11 | Main run, four models, checks, free walks | 17 | | |
 | 12 | Box replication | 2 | | |
 | | **Planned** | **31** | | |

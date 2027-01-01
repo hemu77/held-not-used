@@ -2,13 +2,13 @@
 
 [![ci](https://github.com/hemu77/held-not-used/actions/workflows/ci.yml/badge.svg)](https://github.com/hemu77/held-not-used/actions/workflows/ci.yml)
 
-Other papers report that a language model can hold the right information inside and still act wrongly ([library](docs/research/1_held_or_used.md)). We ask: at later choices on the same map, does a small model **still hold which moves are legal, but use that less**?
+Other papers report that a language model can hold the right information inside and still act wrongly ([library](docs/research/1_held_or_used.md)). We ask: if the same walk is written in two ways, does a small model **hold which moves are legal in both, but follow the rule less in one**?
 
-**The core paper, in one picture:** two walks end at the same place on the same map, but another move is legal. We take only the "what is legal" part from one walk and put it into the other. Does the model change its choice? Early in the walk, and late?
+**The core paper, in one picture:** two walks end at the same place on the same map, but another move is legal. Does the model's choice change with the walk? We ask it once as "Your walk so far: A, B, C" and once as "A -> B -> C ->". Then we open the model and check if it knew the legal move both times.
 
 ## Where we are
 
-**Ready to start. No language model has been run yet.** Nothing in this repo is a result.
+**Ready to start.** We had one [small first look at real models](docs/pre_pilot.md) on a CPU. It changed the main question on 31 December. It is not a result of the paper.
 
 - [**The work, in order**](TICKETS.md): 16 steps, who does what, and where the GPU comes in.
 - [**The rules**](registration/CORE_PLAN.md): the core plan.
@@ -20,7 +20,7 @@ Other papers report that a language model can hold the right information inside 
 | You have | Do this |
 | --- | --- |
 | 5 minutes | Read [`CONTEXT.md`](CONTEXT.md) |
-| 12 minutes | Watch [the story video](media/held-not-used-explained.mp4). Download it if it does not play. It tells the older, bigger plan with three tests. The idea in it is still right |
+| 12 minutes | Watch [the story video](media/held-not-used-explained.mp4). Download it if it does not play. It tells the older plan, where we compared early and late moves. The idea "held but not used" is the same, the main question is not |
 | 30 minutes | Follow [`docs/ONBOARDING.md`](docs/ONBOARDING.md): set up and make your first change |
 | 1 hour | Read [the learning pages](docs/learn/README.md): basics, the professor's paper, our plan, questions |
 | An evening | Open [the research library](docs/research/README.md): about 200 papers with simple notes |

@@ -5,7 +5,10 @@ Search here first (Ctrl+F). If your question is missing, open an issue with the 
 ## About the idea
 
 **Is this not already known?**
-"Models know but do not act" is known. See [Luo et al.](../research/1_held_or_used.md#luo) and [Okcu et al.](../research/1_held_or_used.md#okcu). What we did not find is one study which compares the swap effect at early and later choices on the same map, on matched pairs with equal lag, and tests the wrong-map story on the same graphs.
+"Models know but do not act" is known. See [Luo et al.](../research/1_held_or_used.md#luo) and [Okcu et al.](../research/1_held_or_used.md#okcu). That wording matters is also known, see [Sclar et al.](../research/3_probes_and_swaps.md#sclar2024format). What we did not find is one study which keeps the map, the walk and the rule the same, changes only the wording, and measures the reading, the following and the force of a legality edit together. The search was good but not complete.
+
+**Why did the main question change on 31 December?**
+Because [a small first look](../pre_pilot.md) at real models said that the old idea (weaker at later moves) was probably wrong, and showed a much bigger effect of the wording. Nothing was frozen yet, so we may change it, and we say so openly.
 
 **What is the difference between "held" and "used", in one line?**
 Held: *we* can read it. Used: when we change it, the *model's choice* changes.
@@ -49,12 +52,12 @@ It is the cleanest test. But one layer may be too little. [Arghal et al.](../res
 A very sure model may hardly move in percentage after a small push, even if it listens. See [the basics](1_basics.md#5-the-score-q).
 
 **Could the probe simply read the answer which the model is about to give?**
-Yes, this is a real danger (D-020). So we compare with the model's own next-token scores, we look at pairs where the model prefers the *same* place in both walks, and we use a version with secret codes. See [the trap of the coming answer](3_our_plan.md#the-trap-of-the-coming-answer).
+Yes, this is a real danger (D-020). So we compare with the model's own next-token scores, and we look mostly at the weak wording, where the coming answer is often wrong and the probe can still be right. See [the trap of the coming answer](3_our_plan.md#the-trap-of-the-coming-answer).
 
 **What is "lag" and why does it matter?**
 How many steps ago the blocked place was visited. If late choices always had older memories, we could not separate "late" from "old".
 
-**Can we say that length causes the fall?**
+**Can we say that length causes a fall or a rise?**
 No. In a walk without repeats, choice number, visited places and text length grow together.
 
 **Why does each name need to be one token?**
