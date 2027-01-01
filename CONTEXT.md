@@ -53,6 +53,7 @@ When we have GPU access, only Hemu has it (see the state below). Everybody else 
 
 Update this block when a step is finished.
 
+- **1 January 2027: the main question is ON HOLD.** With a clearly asked question the models mostly follow the rule, so the new main test would probably fail. Steps 01, 02 (pairs only), 03 and 07 go on. See [the first look](docs/pre_pilot.md).
 - **31 December 2026: new main question.** Four review agents checked the plan, and [a small first look](docs/pre_pilot.md) at three of the four models went against the old one (early against late). Now we compare two wordings (D-035 to D-039).
 - **30 December 2026: ready to start.** The core plan, the 16 steps, the checks and the toy are ready.
 - **Start now:** [step 01](TICKETS.md#step-01) and [step 03](TICKETS.md#step-03). They need no GPU.

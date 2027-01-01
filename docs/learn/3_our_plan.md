@@ -4,7 +4,7 @@ The exact rules are in [`CORE_PLAN.md`](../../registration/CORE_PLAN.md). This p
 
 Read [the basics](1_basics.md) first. Time: about 12 minutes.
 
-**The real experiment has not been run.** We only had [a small first look](../pre_pilot.md) on practice-type maps. It is the reason why the question changed on 31 December.
+**On hold since 1 January 2027.** [The small first look](../pre_pilot.md) says that the main test below would probably fail when we ask the models clearly. The parts about pairs, probes and the swap stay useful. The real experiment has not been run.
 
 ## The one question
 

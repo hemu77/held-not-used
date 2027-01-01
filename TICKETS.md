@@ -4,7 +4,7 @@ One core paper, 16 steps. The rules are in [`registration/CORE_PLAN.md`](registr
 
 **In one sentence:** build and test everything on a laptop (01 to 06), try it on a GPU with practice maps (07 to 09), lock the rules (10), run the real maps one time (11 and 12), read the answer (13 and 14), write and submit (15 and 16).
 
-**Changed on 31 December:** the main question is now two wordings of the same walk, no longer early against late. Why: [the small first look](docs/pre_pilot.md). If you read a step before this date, read it again.
+> **The main question is ON HOLD since 1 January 2027.** Work only on **01, 02 (pairs and null pairs, no wordings), 03 and 07**. Every version of the paper needs these. Do not start 04, 05, 06 or anything later until Hemu opens them. Why: [the small first look](docs/pre_pilot.md).
 
 **GPU:** at most **59.8 hours**. **31 are planned:** 12 for steps 07 to 09, 17 for step 11 and 2 for step 12. The other 28.8 are a reserve, only with a yes from Hemu.
 
@@ -23,6 +23,7 @@ flowchart LR
   S03 --> S07
   S07[07 GPU and models] --> S08[08 Pilot]
   S08 --> S09[09 Fix wordings and swap place]
+  S06 --> S09
   S06 --> S10[10 Freeze]
   S09 --> S10
   S10 --> S11[11 Main run]
@@ -49,7 +50,7 @@ Red boxes need a GPU.
 | **06** | [The judge for H1 and H2, and its power](#step-06) | [#12](https://github.com/hemu77/held-not-used/issues/12) | Teeyansh and Jeffin | 04, 05 | no | Wed 6 Jan | 9 Jan |
 | **07** | [GPU access and the four models](#step-07) | [#1](https://github.com/hemu77/held-not-used/issues/1) | Hemu | 02, 03 | part of the 12 hours | when a GPU is there | 9 Jan |
 | **08** | [Pilot: the first GPU run](#step-08) | [#7](https://github.com/hemu77/held-not-used/issues/7) | Hemu | 02, 03, 04, 05, 07 | part of the 12 hours | 1 day after step 07 | 11 Jan |
-| **09** | [Fix the two wordings and the swap place](#step-09) | [#13](https://github.com/hemu77/held-not-used/issues/13) | Hemu | 05, 08 | rest of the 12 hours | 1 to 2 days after step 08 | 13 Jan |
+| **09** | [Fix the two wordings and the swap place](#step-09) | [#13](https://github.com/hemu77/held-not-used/issues/13) | Hemu | 05, 06, 08 | rest of the 12 hours | 1 to 2 days after step 08 | 13 Jan |
 | **10** | [Freeze the rules](#step-10) | [#15](https://github.com/hemu77/held-not-used/issues/15) | Hemu | 01, 02, 03, 04, 05, 06, 09 | no | same day as step 09 | 14 Jan |
 | **11** | [Main run on the sealed maps](#step-11) | [#17](https://github.com/hemu77/held-not-used/issues/17) | Hemu | 10 | 17 hours | 1 to 2 days after step 10 | 16 Jan |
 | **12** | [Box replication](#step-12) | [#26](https://github.com/hemu77/held-not-used/issues/26) | Hemu | 10 | 2 hours | same days as step 11 | 16 Jan |
@@ -114,7 +115,7 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 2. Write `src/hnu/generate.py`. Input: a seed and `configs/registered.yaml`. Output: connected maps with 8 to 20 places, average degree 5 (so 12 places have 30 roads), a start, a goal and shuffled place names. Three types: random, grid-like, ring-like.
 3. Write `eligible(map, plan)`. The four pairs: (choice 3, lag 1), (choice 4, lag 2) and the two late pairs of plan a or b. The two walks differ in **one step**. Inside each lag, the early and the late pair have the same current place, the same two places x and y and the same number of blocked neighbours. The goal is never a neighbour of the current place. Also null pairs which differ in one step at choices 4, 5 and 6. A seeded coin gives the plan. Only the map decides, never a model.
 4. If a start and goal do not work, try others in a seeded order, up to 40 in total. If none works, keep the map and mark it "not eligible".
-5. Make 150 practice maps and 30 pilot maps, and commit them in `registration/`. Put the practice seed into `configs/registered.yaml`. The pilot seed is the text "<seed>-pilot".
+5. Make maps until you have **150 eligible** practice maps and 30 eligible pilot maps, and commit them in `registration/`. The 900 sealed maps stay 900, eligible or not. Put the practice seed into `configs/registered.yaml`. The pilot seed is the text "<seed>-pilot".
 6. **Hemu** runs the same command with a secret seed for the 900 sealed maps. The file goes to `data/sealed.json`, which git ignores. Only its SHA-256 goes into `registration/graphs.json`, written like {"files": {"sealed.json": "..."}}. The secret seed is published after step 11.
 7. Write files as bytes. Else Windows changes the line ends, and then the hash.
 
@@ -124,7 +125,7 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 
 - [ ] Same seed gives the same file on Windows and on Linux. The expected hash is in a test, and GitHub runs it on both.
 - [ ] All maps are connected, have 8 to 20 places, and no map is in two sets. A test shows it.
-- [ ] At least 60% of the practice maps are eligible, and a test checks the one-step rule and the same-places rule on every pair. The table by size and type is in the pull request.
+- [ ] Exactly 150 eligible practice maps and 30 eligible pilot maps. The pull request says how many were tried. A test checks the one-step rule and the same-places rule on every pair. The table by size and type is in the pull request.
 - [ ] `open_sealed` refuses the sealed file before the freeze. A test shows it.
 - [ ] Making all maps takes under 10 minutes on a laptop.
 - [ ] `uv run hnu check` is green
@@ -156,7 +157,7 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 
 1. Write code which picks, for each eligible map, exactly four pairs with a fixed seed: (3, lag 1), (4, lag 2) and the two late pairs of its plan. Run it on the practice maps now. Step 11 runs it on the sealed maps.
 2. Pick **null pairs**: two histories to the same place with the same legal moves (`null_pairs`). They exist only at choices 4, 5 and 6. The two walks differ in one step. Compare one legal place and one blocked neighbour, chosen by the seed before any run.
-3. Write the bank of **eight wordings** in `configs/prompts/`. Start from the eight in `scripts/pre_pilot.py`. Each has the same map, walk, rule and goal, and ends just before the place name. The bank is closed after step 08.
+3. **On hold, do not start this point:** write the bank of **eight wordings** in `configs/prompts/`. Start from the eight in `scripts/pre_pilot.py`. Each has the same map, walk, rule and goal, and ends just before the place name. The bank is closed after step 08.
 4. Write the token check: in each of the four models every place name is one single token, with and without a space before it. Step 07 runs it with the real tokenizers.
 5. Write the prompt for the free walks (one walk per map and wording, always the most likely move, at most 20 moves).
 6. List small differences between the two walks, such as the order of the names. Use the same order of roads for both walks, shuffle the names, and use both directions.
@@ -221,6 +222,8 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 
 ### Step 04. Following score, swap score and tool checks
 
+> **On hold since 1 January 2027.** Do not start yet. The main question is open, see [the first look](docs/pre_pilot.md).
+
 | | |
 | --- | --- |
 | Issue | [#9](https://github.com/hemu77/held-not-used/issues/9) |
@@ -265,6 +268,8 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 
 ### Step 05. Probes: is legality held?
 
+> **On hold since 1 January 2027.** Do not start yet. The main question is open, see [the first look](docs/pre_pilot.md).
+
 | | |
 | --- | --- |
 | Issue | [#11](https://github.com/hemu77/held-not-used/issues/11) |
@@ -307,6 +312,8 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 
 ### Step 06. The judge for H1 and H2, and its power
 
+> **On hold since 1 January 2027.** Do not start yet. The main question is open, see [the first look](docs/pre_pilot.md).
+
 | | |
 | --- | --- |
 | Issue | [#12](https://github.com/hemu77/held-not-used/issues/12) |
@@ -315,7 +322,7 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 | Finish by | **Wed 6 Jan** |
 | Last safe day | 9 Jan |
 | Needs first | [Step 04](#step-04), [Step 05](#step-05) |
-| Opens the door for | [Step 10](#step-10), [Step 14](#step-14) |
+| Opens the door for | [Step 09](#step-09), [Step 10](#step-10), [Step 14](#step-14) |
 | Runs on | laptop CPU |
 
 **In simple words.** This is the judge. It takes all numbers and says yes, no or unresolved, by rules which we fix before we see any result. Then you test the judge with made-up data: how often is it wrong, and how often does it catch a real effect?
@@ -326,9 +333,10 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 
 1. **Teeyansh** writes the bootstrap over whole maps and the two rules of `CORE_PLAN.md` section 6. H2 is opened only if H1 passed.
 2. A missing check is `None` and counts as p = 1. Use `holm_reject`.
-3. **Jeffin** writes the same judge a second time, only from the text of the rule, without looking at your code. Both must agree on ten made-up data sets.
-4. Stress-test with no real effect, with rare maps and with missing checks. Report the true error rate.
-5. **Jeffin** makes the power table: fall of the choice 0.15, 0.25 and 0.50, fall of the probe 0.00, 0.05 and 0.10, several noise levels. Say if 400 maps are enough.
+3. Test the judge with the hard case of Codex: each map gives 7/8 with a chance of 6/7, else 0, so the true mean is exactly 0.75. With 400 maps and two such models a simple percentile bootstrap says a false yes in 6.3%. It must be at most 5%.
+4. **Jeffin** writes the same judge a second time, only from the text of the rule, without looking at your code. Both must agree on ten made-up data sets.
+5. Stress-test with no real effect, with rare maps and with missing checks. Report the true error rate.
+6. **Jeffin** makes the power table: fall of the choice 0.15, 0.25 and 0.50, fall of the probe 0.00, 0.05 and 0.10, several noise levels. Say if 400 maps are enough.
 
 **Files:** `src/hnu/judge.py`, `tests/test_judge.py`, `docs/power.md`
 
@@ -394,6 +402,8 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 
 ### Step 08. Pilot: the first GPU run
 
+> **On hold since 1 January 2027.** Do not start yet. The main question is open, see [the first look](docs/pre_pilot.md).
+
 | | |
 | --- | --- |
 | Issue | [#7](https://github.com/hemu77/held-not-used/issues/7) |
@@ -434,6 +444,8 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 
 ### Step 09. Fix the two wordings and the swap place
 
+> **On hold since 1 January 2027.** Do not start yet. The main question is open, see [the first look](docs/pre_pilot.md).
+
 | | |
 | --- | --- |
 | Issue | [#13](https://github.com/hemu77/held-not-used/issues/13) |
@@ -441,7 +453,7 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 | Checks the work | Teeyansh |
 | Finish by | **1 to 2 days after step 08** |
 | Last safe day | 13 Jan |
-| Needs first | [Step 05](#step-05), [Step 08](#step-08) |
+| Needs first | [Step 05](#step-05), [Step 06](#step-06), [Step 08](#step-08) |
 | Opens the door for | [Step 10](#step-10) |
 | Runs on | GPU, short. Probes on CPU, **rest of the 12 hours** |
 
@@ -479,6 +491,8 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 
 ### Step 10. Freeze the rules
 
+> **On hold since 1 January 2027.** Do not start yet. The main question is open, see [the first look](docs/pre_pilot.md).
+
 | | |
 | --- | --- |
 | Issue | [#15](https://github.com/hemu77/held-not-used/issues/15) |
@@ -498,7 +512,7 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 
 1. Write the box rule into `CORE_PLAN.md` and `registered.yaml`: number of puzzles, the two wordings, limits. If `boxes.py` and the rule are not ready on 13 January, take the box part out.
 2. Write `registration/REGISTRATION.md` from `CORE_PLAN.md`: final numbers, no names, no university, no repo link.
-3. Run `uv run python scripts/freeze.py`. It lists every rule, file and judge code which is still missing.
+3. Run `uv run python scripts/freeze.py`. It lists every rule, file and piece of code which is still missing, `wrong_map.py` of step 13 too. Jeffin writes that one before step 10.
 4. All three say yes in the pull request. Then run it with `--yes` and commit the lock.
 5. Upload the text to a registry with a time stamp and an anonymous link, for example OSF. Hemu presses the button.
 
@@ -523,6 +537,8 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 <a id="step-11"></a>
 
 ### Step 11. Main run on the sealed maps
+
+> **On hold since 1 January 2027.** Do not start yet. The main question is open, see [the first look](docs/pre_pilot.md).
 
 | | |
 | --- | --- |
@@ -561,6 +577,8 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 <a id="step-12"></a>
 
 ### Step 12. Box replication
+
+> **On hold since 1 January 2027.** Do not start yet. The main question is open, see [the first look](docs/pre_pilot.md).
 
 | | |
 | --- | --- |
@@ -603,6 +621,8 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 
 ### Step 13. The other story: is the map wrong?
 
+> **On hold since 1 January 2027.** Do not start yet. The main question is open, see [the first look](docs/pre_pilot.md).
+
 | | |
 | --- | --- |
 | Issue | [#23](https://github.com/hemu77/held-not-used/issues/23) |
@@ -640,6 +660,8 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 <a id="step-14"></a>
 
 ### Step 14. The answer: judge, Figure 1 and tables
+
+> **On hold since 1 January 2027.** Do not start yet. The main question is open, see [the first look](docs/pre_pilot.md).
 
 | | |
 | --- | --- |
@@ -685,6 +707,8 @@ Writing starts on 7 January, before the results.
 
 ### Step 15. Write the paper
 
+> **On hold since 1 January 2027.** Do not start yet. The main question is open, see [the first look](docs/pre_pilot.md).
+
 | | |
 | --- | --- |
 | Issue | [#32](https://github.com/hemu77/held-not-used/issues/32) |
@@ -725,6 +749,8 @@ Writing starts on 7 January, before the results.
 <a id="step-16"></a>
 
 ### Step 16. Attack our own paper, then submit
+
+> **On hold since 1 January 2027.** Do not start yet. The main question is open, see [the first look](docs/pre_pilot.md).
 
 | | |
 | --- | --- |

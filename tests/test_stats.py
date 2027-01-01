@@ -3,6 +3,7 @@ from scipy.stats import binom
 
 from hnu.stats import (
     binomial_upper,
+    follows_the_change,
     holm_cutoffs,
     holm_reject,
     ranking_accuracy,
@@ -64,3 +65,16 @@ def test_ranking_counts_ties_as_half():
     assert ranking_accuracy([2, 1, 0], [1, 1, 1]) == pytest.approx(0.5)
     with pytest.raises(ValueError, match="finite"):
         ranking_accuracy([float("nan")], [1])
+
+
+def test_a_fixed_letter_preference_cancels():
+    """Two maps. The model follows the rule (1), but it loves place x much more (3)."""
+    when_legal, when_blocked = [4.0, 4.0], [2.0, 2.0]
+    assert follows_the_change(when_legal, when_blocked) == 1.0
+    # The old score looks inside one walk. In the walk where x is blocked, x still wins: half wrong.
+    assert ranking_accuracy([*when_legal, *(-g for g in when_blocked)], [0] * 4) == 0.5
+
+
+def test_no_reaction_is_half_and_walking_back_is_zero():
+    assert follows_the_change([2.0, 2.0], [2.0, 2.0]) == 0.5
+    assert follows_the_change([-1.0], [1.0]) == 0.0

@@ -8,7 +8,7 @@ Other papers report that a language model can hold the right information inside 
 
 ## Where we are
 
-**Ready to start.** We had one [small first look at real models](docs/pre_pilot.md) on a CPU. It changed the main question on 31 December. It is not a result of the paper.
+**The main question is on hold since 1 January 2027.** In [a small first look at real models](docs/pre_pilot.md) the effect was mostly gone when we asked the models clearly. Steps 01, 02 (pairs only), 03 and 07 go on, because every version of the paper needs them.
 
 - [**The work, in order**](TICKETS.md): 16 steps, who does what, and where the GPU comes in.
 - [**The rules**](registration/CORE_PLAN.md): the core plan.

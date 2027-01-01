@@ -36,6 +36,16 @@ def ranking_accuracy(legal: Sequence[float], illegal: Sequence[float]) -> float:
     return float(np.mean((a > b) + 0.5 * (a == b)))
 
 
+def follows_the_change(when_legal: Sequence[float], when_blocked: Sequence[float]) -> float:
+    """Decision D-040, the number of H1, for the probe and for the model's own scores.
+
+    One entry per matched pair: score of x minus score of y, once in the walk where x is legal and
+    once in the walk where x is blocked. How often is it higher when x is legal? Ties: half.
+    A fixed love for one letter is in both numbers, so it cancels. 0.5 is guessing, 1 is perfect.
+    """
+    return ranking_accuracy(when_legal, when_blocked)
+
+
 def holm_cutoffs(m: int, alpha: float) -> list[float]:
     return [alpha / (m - i) for i in range(m)]
 

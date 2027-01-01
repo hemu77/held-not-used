@@ -116,8 +116,19 @@ def test_an_empty_revision_stops_the_freeze(tmp_path):
     shutil.copytree(ROOT / "configs", tmp_path / "configs")
     (tmp_path / "configs/models.yaml").write_text("main: {m: {repo: x, revision: null}}\n")
     problems = freeze_script.not_ready(tmp_path)
-    for word in ("revision", "sites.yaml", "judge.py", "graphs.json"):
+    for word in ("revision", "sites.yaml", "wordings.yaml", "judge.py", "hooks.py", "graphs.json"):
         assert any(word in problem for problem in problems), word
+
+
+@pytest.mark.parametrize("status", ["proposed", "proposed, needs two yes", "proposed with D-035"])
+def test_an_open_decision_stops_the_freeze(tmp_path, status):
+    shutil.copytree(ROOT / "configs", tmp_path / "configs")
+    (tmp_path / "docs").mkdir()
+    page = tmp_path / "docs/DECISIONS.md"
+    page.write_text(f"| D-1 | day | rule | why | {status} |\n")
+    assert any("proposed" in p for p in freeze_script.not_ready(tmp_path))
+    page.write_text("| D-1 | day | rule | it was proposed before | accepted |\n")
+    assert not any("proposed" in p for p in freeze_script.not_ready(tmp_path))
 
 
 def test_the_judge_is_locked_too(project):
