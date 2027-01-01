@@ -1,72 +1,76 @@
 # The small first look at real models
 
-**31 December 2026. This is not a result of the paper.** It is why the main question changed. Few maps, throwaway maps, a CPU, and no GPU-hours. No sealed map exists yet.
+**31 December 2026 and 1 January 2027. This is not a result of the paper.** Few maps, throwaway maps, a CPU, no GPU-hours. No sealed map exists yet.
+
+> **The first version of this page was too positive.** On 31 December we wrote that the wording alone makes models ignore the rule, and we made it the main question. A Codex review asked hard questions, and on 1 January we tested again. With a **clear question** most of the effect is gone. So [the core plan](../registration/CORE_PLAN.md) is on hold.
 
 ## What we did
 
-Three of our four models (Qwen3.5-2B, Qwen3.5-4B, Gemma 4 E2B) at the pinned versions. Gemma 4 E4B was not run. Maps with 12 places and 30 roads. Pairs as in [the core plan](../registration/CORE_PLAN.md), section 3: one step differs, the goal is not next door. We gave the same walk in different wordings and asked for the next place. Nothing inside the models was changed, except in the last table.
+Maps with 12 places and 30 roads. Two walks which differ in one step, so that a place is free after one walk and visited after the other. All four models, at the pinned versions.
 
-**Choice ranking:** how often do the model's own scores put the legal place above the blocked one? **Probe ranking:** how often does a small probe do it, on maps it has not seen? 0.5 is guessing for both.
+**"Changes with the rule"** is the fairer score which Codex asked for: when a place becomes legal, does its score go up against the other place? A fixed love for one letter cancels. 0.5 is guessing. We ask it to the model's own scores (**choice**) and to a small probe on maps which it has not seen (**probe**).
 
-## 1. Same walk, two wordings
+## 1. What went wrong on 31 December
 
-| Model (maps) | Wording | Choice ranking | Probe ranking | Top choice is legal |
+Our question ended with "Answer with one letter". That is not clear enough. Gemma 4 E4B did not even answer with a letter (under 1% of its probability was on place names). With "Reply with only the letter of the next place. No other words." it does.
+
+The same walk, "Your walk so far: A, B, C":
+
+| Model | Maps, old and clear question | Choice, old question | Choice, clear question | Probe, both |
 | --- | --- | --- | --- | --- |
-| Qwen3.5-2B (34) | path, "A -> B -> C ->" | 0.92 | 0.95 | 94% |
-| | list, "Your walk so far: A, B, C" | **0.68** | **0.89** | 35% |
-| Qwen3.5-4B (14) | path | 0.98 | 0.92 | 96% |
-| | list | **0.47** | **0.82** | 19% |
-| Gemma 4 E2B (34) | path | 0.94 | 0.99 | 97% |
-| | list | **0.38** | **0.95** | 16% |
+| Gemma 4 E2B | 34, 24 | **0.29** | **1.00** | 1.00 |
+| Gemma 4 E4B | 11, 10 | **0.00** | **0.99** | 1.00 |
+| Qwen3.5-4B | 14, 7 | **0.36** | **1.00** | 1.00 |
+| Qwen3.5-2B | 30, 20 | **0.88** | **0.80** | 1.00 |
 
-In the list wording the models mostly do not follow the rule, and Gemma even prefers the blocked place. The probe can still read which place is legal. **The reading also falls a little**, by 0.04 to 0.10. So we do not write "equally well", and H1 asks that the choice falls much more than the reading.
+So which place was visited is held inside in every case. With a clear question three of the four models also follow it. Only Qwen3.5-2B still does not follow it fully: 0.80 with the list, 0.52 with the bare line "Walk: A, B, C", and 1.00 with chat turns. One model is not enough for our main test, which needs three.
 
-The two Gemma and 4B rows come from an older version of the analysis, which fits the probe also on random walks. `scripts/pre_pilot.py` gives 0.98 (list) and 0.96 (path) for the Gemma probe from the same saved data. So differences of a few points in the probe ranking mean nothing here.
+## 2. What is left with a clear question
 
-## 2. Eight wordings
+The models still go wrong, but in another way: they choose a place **without a road** from where they stand.
 
-12 other maps. "Following" is q when the place is legal minus q when it is blocked, so 1 is perfect and below 0 is the wrong way round. "On places" is the share of the probability on place names.
+| Model (maps) | Top choice legal, list | with "You are now at C" | one chat turn per move |
+| --- | --- | --- | --- |
+| Gemma 4 E2B (24) | **53%** | 92% | 91% |
+| Gemma 4 E4B (10) | **80%** | 100% | not run |
+| Qwen3.5-2B (20) | **72%** | 72% | 91% |
+| Qwen3.5-4B (7) | **89%** | 82% | 98% |
 
-| Wording | Qwen3.5-2B: following | on places | Gemma 4 E2B: following | on places |
-| --- | --- | --- | --- | --- |
-| 1 list, answer starts with "Next place:" | -0.07 | 0.39 | 0.80 | 0.97 |
-| 2 list, free answer | 0.18 | 0.91 | **-0.22** | 0.89 |
-| 3 "Visited places, not allowed any more" | 0.48 | 0.62 | 0.86 | 0.99 |
-| 4 list, "You are now at" | 0.19 | 0.56 | 0.61 | 0.99 |
-| 5 path continues | **0.75** | 1.00 | **0.94** | 1.00 |
-| 6 path in the question | -0.12 | 0.36 | 0.66 | 0.99 |
-| 7 one chat turn per move | 0.48 | 0.96 | 0.48 | 1.00 |
-| 8 a sentence | 0.10 | 0.23 | 0.38 | 0.95 |
+Both changes add no new fact. And what can a probe read in the list wording?
 
-Our rule needs at least 0.80 of the probability on places. In Qwen3.5-2B only wordings 2, 5 and 7 pass it. So small things, such as how the answer starts, matter a lot, and not in the same way for each model.
+| Model | Was it visited? | Where am I now? (in the wrong moves) | Is there a road from here? |
+| --- | --- | --- | --- |
+| Gemma 4 E2B | 1.00 | 0.83 | 0.62 |
+| Gemma 4 E4B | 1.00 | 0.93 | 0.57 |
+| Qwen3.5-2B | 1.00 | 0.92 | 0.64 |
+| Qwen3.5-4B | 1.00 | 0.75 (16 moves only) | 0.58 |
 
-## 3. Early against late, our old main question
+First and last column: 0.5 is guessing. Middle column: 0.08 is guessing.
 
-We looked at 12 combinations of a model and a wording. In ten the model followed the rule **more** at choices 5 and 6 than at 3 and 4. In one there was no clear difference, and in one a small fall which could be chance. The old claim needed a fall of at least 0.05 in three of four models. So we stopped asking it as the main question.
+One possible story: the model holds where it was and where it is, but does not put them together to look up the roads. **This is an idea, not a finding.** The probe for roads is weak in every wording, also where the model is right (0.55 to 0.88). So "the road is not there" is not shown. The idea was also found after looking at these maps, so it needs new ones.
+
+## 3. Early against late, the question before that
+
+In ten of twelve combinations of a model and a wording the models followed the rule **more** at choices 5 and 6 than at 3 and 4. This used the old question and the older score.
 
 ## 4. Does the swap tool work?
 
-We replaced the whole state at the last token by the state from the other walk of the pair, at a few layers (12 maps).
+Yes, in the cases which we tried. Replacing the whole state at the last token moved q by 0.60 in Qwen3.5-2B (layer 22, path wording), and by 0.27 and 0.79 in Gemma 4 E2B (layer 28, path and list). Later layers of Gemma were not tried.
 
-| Model | Wording | Effect on q at the best layer we tried |
-| --- | --- | --- |
-| Qwen3.5-2B | path | 0.60, layer 22 |
-| Gemma 4 E2B | path | 0.27, layer 28. Later layers were not tried |
-| Gemma 4 E2B | list with "Next place:" | 0.79, layer 28 |
+## 5. Is it only the last two names?
 
-So the choice can be moved at the last token. In Gemma the right layer is later than 28 for the path wording. Step 09 must look there. H2 may be harder in Gemma than in Qwen.
+No. The probe was trained mostly on places visited one or two moves ago. On places visited three or four moves ago it had 1.00 too, for nearly all wordings and models.
 
-## What can still go wrong
+## What we learned for the plan
 
-- With few maps every number can move. Qwen3.5-4B had only 14.
-- The reading in the weak wording of Qwen3.5-4B was 0.82. H1 needs a lower bound above 0.75. The real probe gets more maps for the fit, but it can fail.
-- The same kind of map was used everywhere. The real maps have 8 to 20 places.
-- A reviewer can say: "the list wording is only a bad prompt". Our answer: yes, and the model still knows the legal move inside. That is the point. So we show all eight wordings.
+1. Use the clear question. Check that the answer is a place name.
+2. Use the score in which a love for letters cancels (D-040).
+3. Look at larger maps before the main question is fixed. With 12 places the models are often too good.
 
 ## Do it again
 
 ```bash
-uv run --extra cpu python scripts/pre_pilot.py Qwen/Qwen3.5-2B --maps 34 --wordings "2 list, no lead-in" "5 path continues"
+uv run --extra cpu python scripts/pre_pilot.py Qwen/Qwen3.5-2B --maps 20 --wordings "2 list, no lead-in" "4 list, now at" "7 chat turns"
 ```
 
-It took about 15 minutes on two CPU cores. Qwen3.5-2B, both rows of table 1, was made with exactly this. Table 4 and the other rows were made with throwaway scripts of the same day, which are not in the repo.
+`--ask vague` gives the question of 31 December. The tables above were made with throwaway scripts of the same days, on maps which this script also makes, and the score was checked with both on three files. The swap, the road probe and the "where am I" probe are not in the repo.

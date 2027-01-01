@@ -95,3 +95,13 @@ None.
 - Date: 31 December 2026.
 - What happened: `(a > b) + (c > d)` on numpy booleans is "or", so a ranking score stuck at exactly 0.5 and looked like guessing.
 - Rule: turn comparisons into float before you add them. A score of exactly 0.5 everywhere is a bug until you prove it is not.
+
+### E-014: an unclear question looked like a discovery
+- Date: 31 December 2026, found on 1 January 2027.
+- What happened: "Answer with one letter" let the models drift into sentences or odd letters. We read this as "the model holds the rule and does not use it", and changed the main question in one evening.
+- Rule: before you believe an effect, ask the same thing as clearly as you can. Look at the first words which the model really writes. And let somebody attack the idea before it becomes the plan.
+
+### E-015: a love for letters inside the score
+- Date: 1 January 2027.
+- What happened: our ranking compared two letters inside one walk. A model which simply likes the letter C looks as if it breaks the rule half of the time.
+- Rule: compare the same two letters in both walks of a pair (`follows_the_change`).

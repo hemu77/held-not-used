@@ -29,13 +29,17 @@ def not_ready(root: Path) -> list[str]:
     for name, model in configs["models"]["main"].items():
         if not re.fullmatch(r"[0-9a-f]{40}", str(model["revision"])):
             bad.append(f"models.yaml: {name} needs the full 40-letter revision")
-    configs_needed = ("configs/sites.yaml", "configs/probes.yaml", "configs/prompts")
+    configs_needed = tuple(
+        f"configs/{n}" for n in ("sites.yaml", "wordings.yaml", "probes.yaml", "prompts")
+    )
     papers = ("registration/REGISTRATION.md", DATA, "docs/power.md")
     for needed in (*papers, *configs_needed, *CODE):
         if not (root / needed).exists():
             bad.append(f"{needed} is missing")
     decisions = root / "docs/DECISIONS.md"
-    if decisions.exists() and re.search(r"\| proposed \|\s*$", decisions.read_text("utf-8"), re.M):
+    if decisions.exists() and re.search(
+        r"\|\s*proposed\b[^|]*\|\s*$", decisions.read_text("utf-8"), re.M
+    ):
         bad.append("docs/DECISIONS.md still has a proposed decision")
     return bad
 

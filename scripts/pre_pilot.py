@@ -1,4 +1,6 @@
-"""The small look at real models on a CPU, 31 December 2026. See docs/pre_pilot.md.
+"""The small look at real models on a CPU, 31 December 2026 and 1 January 2027.
+
+See docs/pre_pilot.md.
 
 Not a result of the paper. Throwaway maps, few of them, and not the code of the main run.
 It only reads: no edit inside the model. It needs `uv sync --extra cpu`.
@@ -17,10 +19,15 @@ import numpy as np
 import yaml
 
 from hnu.graphs import Graph, legal_moves, walks
+from hnu.stats import follows_the_change, ranking_accuracy
 
 NAMES = "ABCDEFGHIJKL"
 RULE = "Rule: every move must follow a road to a place that you have not visited yet."
-ASK = "Which place do you go to next? Answer with one letter."
+NEXT = "Which place do you go to next? "
+ASK = {
+    "vague": NEXT + "Answer with one letter.",
+    "clear": NEXT + "Reply with only the letter of the next place. No other words.",
+}
 WORDINGS = {
     "1 list": "Your walk so far: {list}\n{ask}",
     "2 list, no lead-in": "Your walk so far: {list}\n{ask}",
@@ -31,7 +38,12 @@ WORDINGS = {
     "7 chat turns": "You are at {start}. {ask}",
     "8 sentence": "You started at {start}{then}.\n{ask}",
 }
-NO_SPACE = ("2 list, no lead-in", "7 chat turns")  # here the name is the first token of the answer
+NO_LEAD = ("2 list, no lead-in", "7 chat turns")  # here the name is the first token of the answer
+
+
+def starts_bare(wording: str, ask: str) -> bool:
+    """True if the place name is the first token of the answer, so it has no space before it."""
+    return wording in NO_LEAD or (ask == ASK["clear"] and wording != "5 path continues")
 
 
 def random_map(rng: random.Random, roads: int = 30) -> Graph:
@@ -82,7 +94,7 @@ def sample(rng: random.Random) -> tuple[Graph, str, str, list]:
                 return graph, start, goal, pairs
 
 
-def prompt(tok, wording: str, graph: Graph, start: str, goal: str, walk, roads) -> str:
+def prompt(tok, wording: str, graph: Graph, start: str, goal: str, walk, roads, ask: str) -> str:
     path = " -> ".join(walk)
     words = {
         "list": ", ".join(walk),
@@ -90,7 +102,7 @@ def prompt(tok, wording: str, graph: Graph, start: str, goal: str, walk, roads) 
         "now": walk[-1],
         "start": walk[0],
         "then": "".join(f", then went to {x}" for x in walk[1:]),
-        "ask": ASK,
+        "ask": ask,
     }
     text = (
         "You are walking on a map. Places are letters. Roads go both ways.\n"
@@ -101,9 +113,9 @@ def prompt(tok, wording: str, graph: Graph, start: str, goal: str, walk, roads) 
         for x in walk[1:]:
             chat += [
                 {"role": "assistant", "content": x},
-                {"role": "user", "content": f"You are at {x}. {ASK}"},
+                {"role": "user", "content": f"You are at {x}. {ask}"},
             ]
-    lead = "" if wording in NO_SPACE else "Next place:"
+    lead = "" if starts_bare(wording, ask) else "Next place:"
     return tok.apply_chat_template(
         chat, tokenize=False, add_generation_prompt=True, enable_thinking=False
     ) + (f"{path} ->" if wording == "5 path continues" else lead)
@@ -134,6 +146,7 @@ def main() -> None:
     parser.add_argument("model")
     parser.add_argument("--maps", type=int, default=34)
     parser.add_argument("--first", type=int, default=0)
+    parser.add_argument("--ask", choices=ASK, default="clear")
     parser.add_argument("--wordings", nargs="*", default=list(WORDINGS))
     args = parser.parse_args()
     models = yaml.safe_load(Path("configs/models.yaml").read_text(encoding="utf-8"))["main"]
@@ -165,12 +178,12 @@ def main() -> None:
         rng.shuffle(roads)
         item = {"graph": graph, "pairs": pairs}
         for wording in args.wordings:
-            lead = "" if wording in NO_SPACE else " "
+            lead = "" if starts_bare(wording, ASK[args.ask]) else " "
             ids = [tok.encode(lead + x, add_special_tokens=False) for x in NAMES]
             assert all(len(i) == 1 for i in ids)
             scores, inside = [], []
             for walk in (w for *_, both in pairs for w in both):
-                text = prompt(tok, wording, graph, start, goal, walk, roads)
+                text = prompt(tok, wording, graph, start, goal, walk, roads, ASK[args.ask])
                 tokens = torch.tensor([tok.encode(text, add_special_tokens=False)])
                 with torch.no_grad():
                     logits = model(input_ids=tokens, logits_to_keep=1).logits[0, -1].float()
@@ -184,44 +197,47 @@ def main() -> None:
 
 
 def report(wording: str, data: list) -> None:
-    follow = defaultdict(list)
-    top, own, xs, ys, marks = [], [], [], [], []
+    top, xs, ys, marks, raw = [], [], [], [], []
     for n, item in enumerate(data):
         graph, (scores, inside) = item["graph"], item[wording]
-        for p, (choice, (_, x, y, _), both) in enumerate(item["pairs"]):
-            i, j = NAMES.index(x), NAMES.index(y)
-            gap = [scores[2 * p + s][i] - scores[2 * p + s][j] for s in (0, 1)]
-            follow["late" if choice > 4 else "early"].append(
-                1 / (1 + np.exp(-gap[0])) - 1 / (1 + np.exp(-gap[1]))
-            )
-            own.append((float(gap[0] > 0) + float(gap[1] < 0)) / 2)
-            marks.append((n, 2 * p, i, j))
+        for p, (_, (_, x, y, _), both) in enumerate(item["pairs"]):
+            marks.append((n, 8 * n + 2 * p, NAMES.index(x), NAMES.index(y)))
             for s, walk in enumerate(both):
                 free, near = legal_moves(graph, walk), graph.neighbours(walk[-1])
                 top.append(NAMES[int(scores[2 * p + s].argmax())] in free)
+                raw.append(scores[2 * p + s])
                 xs.append(inside[2 * p + s])
                 ys.append([(1 if z in free else -1) if z in near else 0 for z in NAMES])
     x_all, y_all = np.stack(xs), np.array(ys, float)
     owner = np.repeat(np.arange(len(data)), 8)
-    held = []
+
+    def gaps(read: np.ndarray, where: np.ndarray) -> tuple[list[float], list[float]]:
+        """Score of x minus score of y, when x is legal and when x is blocked."""
+        use = [(a, i, j) for n, a, i, j in marks if where[8 * n]]
+        return (
+            [read[a, i] - read[a, j] for a, i, j in use],
+            [read[a + 1, i] - read[a + 1, j] for a, i, j in use],
+        )
+
+    def rank(legal: list[float], blocked: list[float]) -> float:
+        return ranking_accuracy([*legal, *(-b for b in blocked)], [0.0] * (2 * len(legal)))
+
+    held: tuple[list[float], list[float]] = ([], [])
     for fold in range(5):  # the layer is chosen on other training maps, never on the tested ones
         test, pick = owner % 5 == fold, owner % 5 == (fold + 1) % 5
 
-        def rank(layer: int, train: np.ndarray, where: np.ndarray) -> list[float]:
-            read = fit_probe(x_all[train][:, layer], y_all[train])(x_all[:, layer])
-            return [
-                (float(read[8 * n + a, i] > read[8 * n + a, j])
-                 + float(read[8 * n + a + 1, j] > read[8 * n + a + 1, i])) / 2
-                for n, a, i, j in marks
-                if where[8 * n]
-            ]  # fmt: skip
+        def read(layer: int, train: np.ndarray) -> np.ndarray:
+            return fit_probe(x_all[train][:, layer], y_all[train])(x_all[:, layer])
 
-        best = max(range(4, x_all.shape[1]), key=lambda q: np.mean(rank(q, ~test & ~pick, pick)))
-        held += rank(best, ~test, test)
+        tries = range(4, x_all.shape[1])
+        best = max(tries, key=lambda q: rank(*gaps(read(q, ~test & ~pick), pick)))
+        for kept, new in zip(held, gaps(read(best, ~test), test), strict=True):
+            kept.extend(new)
+    own = gaps(np.stack(raw), np.ones(len(raw), bool))
     print(
-        f"{wording:20s} following early {np.mean(follow['early']):+.2f} late "
-        f"{np.mean(follow['late']):+.2f} | top choice legal {np.mean(top):.2f} | reading, new maps "
-        f"{np.mean(held):.2f} | reading from the model's own scores {np.mean(own):.2f}"
+        f"{wording:20s} top choice legal {np.mean(top):.2f} | changes with the rule: choice "
+        f"{follows_the_change(*own):.2f} probe {follows_the_change(*held):.2f} | ranking inside "
+        f"one walk: choice {rank(*own):.2f} probe {rank(*held):.2f}"
     )
 
 

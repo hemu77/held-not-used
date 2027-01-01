@@ -1,6 +1,8 @@
 # The core paper: rules
 
-This is the plan we follow now. Version of 31 December 2026. It keeps the tools of the plan of 30 December, but the **main question changed**, because a small test on real models went against the old one. The story and the numbers are in [the pre-pilot page](../docs/pre_pilot.md). Nothing was frozen before this change.
+> **ON HOLD since 1 January 2027. Do not freeze this, and do not build the judge from it.** With a clearly asked question the main effect of this page is mostly gone, see [the first look](../docs/pre_pilot.md). Steps 01, 02 (pairs only), 03 and 07 go on, because every version of the paper needs them. Hemu decides about the main question (D-035).
+
+Version of 31 December 2026. It keeps the tools of the plan of 30 December, but the **main question changed**, because a small test on real models went against the old one. The story and the numbers are in [the pre-pilot page](../docs/pre_pilot.md). Nothing was frozen before this change.
 
 If this page and [`PLAN.md`](PLAN.md) differ, **this page wins**. After the freeze (step 10) nobody changes it.
 
