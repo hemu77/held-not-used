@@ -347,6 +347,18 @@ Ravulapalli and Chadha (2026, arXiv, preprint, not peer reviewed). [Paper](https
 - **For our paper:** Danger for the word "held", and support for D-020. A probe which is right on errors does not prove hidden knowledge, because the output scores may show the same thing. We need this baseline for legality. It already compares reading with use over time, but the time is training, not a walk. Left for us: early against late choices, matched histories and a swap.
 - **Careful:** The comparison with the scores used one model, one seed and one held-out wording. "No detected advantage" is not proof of equality. We read parts of the text. Preprint.
 
+<a id="yang2026lexical"></a>
+
+#### Shared Lexical Task Representations Explain Behavioral Variability In LLMs
+
+Yang et al. (2026, ICML, published). [Paper](https://arxiv.org/abs/2604.22027) · [Consensus](https://consensus.app/papers/details/w:06e49ac9-6db6-46af-b7dd-53fa75ae09cf/?utm_source=claude_desktop) · Tests 1 · We read only the abstract · BibTeX key `yang2026lexical`
+
+- **Question:** Why does the same model do a task well with one prompt and badly with another?
+- **What they did:** They compared instruction prompts and example prompts, and looked for attention heads which describe the task.
+- **What they found:** The same heads work in both prompt styles, and how strongly they are active explains part of the difference in behaviour.
+- **For our paper:** The closest published paper to our new question. They look at how the task is represented. We look at one fact, which move is legal, on matched walks, and test both reading and an edit of it.
+- **Careful:** We read only the abstract. Somebody must read it fully before step 15.
+
 ### Go deeper
 
 <a id="balogh"></a>

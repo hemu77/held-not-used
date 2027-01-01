@@ -4,12 +4,14 @@ One core paper, 16 steps. The rules are in [`registration/CORE_PLAN.md`](registr
 
 **In one sentence:** build and test everything on a laptop (01 to 06), try it on a GPU with practice maps (07 to 09), lock the rules (10), run the real maps one time (11 and 12), read the answer (13 and 14), write and submit (15 and 16).
 
+**Changed on 31 December:** the main question is now two wordings of the same walk, no longer early against late. Why: [the small first look](docs/pre_pilot.md). If you read a step before this date, read it again.
+
 **GPU:** at most **59.8 hours**. **31 are planned:** 12 for steps 07 to 09, 17 for step 11 and 2 for step 12. The other 28.8 are a reserve, only with a yes from Hemu.
 
 ```mermaid
 flowchart LR
-  S01[01 Maps] --> S02[02 Pairs and prompts]
-  S02 --> S04[04 Swap score]
+  S01[01 Maps] --> S02[02 Pairs and wordings]
+  S02 --> S04[04 Scores]
   S02 --> S05[05 Probes]
   S04 --> S06[06 Judge and power]
   S05 --> S06
@@ -20,7 +22,7 @@ flowchart LR
   S02 --> S07
   S03 --> S07
   S07[07 GPU and models] --> S08[08 Pilot]
-  S08 --> S09[09 Fix the swap place]
+  S08 --> S09[09 Fix wordings and swap place]
   S06 --> S10[10 Freeze]
   S09 --> S10
   S10 --> S11[11 Main run]
@@ -40,14 +42,14 @@ Red boxes need a GPU.
 | Step | Work | Issue | Owner | Needs | GPU | Finish by | Last safe day |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **01** | [Map generator](#step-01) | [#4](https://github.com/hemu77/held-not-used/issues/4) | Teeyansh | - | no | Fri 1 Jan | 4 Jan |
-| **02** | [Walk pairs, null pairs and prompts](#step-02) | [#6](https://github.com/hemu77/held-not-used/issues/6) | Teeyansh | 01 | no | Sun 3 Jan | 6 Jan |
+| **02** | [Walk pairs and the eight wordings](#step-02) | [#6](https://github.com/hemu77/held-not-used/issues/6) | Teeyansh | 01 | no | Sun 3 Jan | 6 Jan |
 | **03** | [Hook engine: read and swap inside a model](#step-03) | [#5](https://github.com/hemu77/held-not-used/issues/5) | Hemu | - | no | Mon 4 Jan | 7 Jan |
-| **04** | [Swap score and tool checks](#step-04) | [#9](https://github.com/hemu77/held-not-used/issues/9) | Jeffin | 02 | no | Mon 4 Jan | 7 Jan |
+| **04** | [Following score, swap score and tool checks](#step-04) | [#9](https://github.com/hemu77/held-not-used/issues/9) | Jeffin | 02 | no | Mon 4 Jan | 7 Jan |
 | **05** | [Probes: is legality held?](#step-05) | [#11](https://github.com/hemu77/held-not-used/issues/11) | Teeyansh | 02 | no | Tue 5 Jan | 8 Jan |
-| **06** | [The judge for H1, and its power](#step-06) | [#12](https://github.com/hemu77/held-not-used/issues/12) | Teeyansh and Jeffin | 04, 05 | no | Wed 6 Jan | 9 Jan |
+| **06** | [The judge for H1 and H2, and its power](#step-06) | [#12](https://github.com/hemu77/held-not-used/issues/12) | Teeyansh and Jeffin | 04, 05 | no | Wed 6 Jan | 9 Jan |
 | **07** | [GPU access and the four models](#step-07) | [#1](https://github.com/hemu77/held-not-used/issues/1) | Hemu | 02, 03 | part of the 12 hours | when a GPU is there | 9 Jan |
 | **08** | [Pilot: the first GPU run](#step-08) | [#7](https://github.com/hemu77/held-not-used/issues/7) | Hemu | 02, 03, 04, 05, 07 | part of the 12 hours | 1 day after step 07 | 11 Jan |
-| **09** | [Fix the swap place and test the reading](#step-09) | [#13](https://github.com/hemu77/held-not-used/issues/13) | Hemu | 05, 08 | rest of the 12 hours | 1 to 2 days after step 08 | 13 Jan |
+| **09** | [Fix the two wordings and the swap place](#step-09) | [#13](https://github.com/hemu77/held-not-used/issues/13) | Hemu | 05, 08 | rest of the 12 hours | 1 to 2 days after step 08 | 13 Jan |
 | **10** | [Freeze the rules](#step-10) | [#15](https://github.com/hemu77/held-not-used/issues/15) | Hemu | 01, 02, 03, 04, 05, 06, 09 | no | same day as step 09 | 14 Jan |
 | **11** | [Main run on the sealed maps](#step-11) | [#17](https://github.com/hemu77/held-not-used/issues/17) | Hemu | 10 | 17 hours | 1 to 2 days after step 10 | 16 Jan |
 | **12** | [Box replication](#step-12) | [#26](https://github.com/hemu77/held-not-used/issues/26) | Hemu | 10 | 2 hours | same days as step 11 | 16 Jan |
@@ -104,14 +106,14 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 
 **In simple words.** Our whole paper runs on small maps. You write the program which makes them: 150 practice maps on which we may try anything, and 900 sealed maps which nobody opens before the rules are frozen. Like mock papers and the real exam.
 
-**Why.** Not every map can give the walk pairs we need. If too few can, the main run stops. This was tested on 30 December: with about 4 roads per place only 8% to 20% of random maps work. With about **5 roads per place 55% to 90%** work. If you also try other start and goal places, almost all work. In a test run 1,080 maps took 12 seconds, and 898 of 900 sealed maps were usable.
+**Why.** Not every map can give the walk pairs we need. If too few can, the main run stops. This was tested on 30 December: with about 4 roads per place only 8% to 20% of random maps work. The new pairs are stricter (same question, longer walk). In a test on 31 December, with average degree 5 and up to 40 start and goal tries, 719 to 740 of 900 maps worked. We need 400.
 
 **Do this**
 
-1. Read `registration/CORE_PLAN.md` section 3 and `src/hnu/graphs.py`. Use `matched_pairs(..., goal=goal)`. Do not write it again.
-2. Write `src/hnu/generate.py`. Input: a seed and `configs/registered.yaml`. Output: connected maps with 8 to 20 places, about 5 roads per place, a start, a goal and shuffled place names. Three types: random, grid-like, ring-like.
-3. Write `eligible(map, plan)`: the map has a pair with equal lag at (choice 3, lag 1), (choice 4, lag 2) and the two late pairs of its plan a or b, and null pairs at choices 4, 5 and 6. A seeded coin gives the plan. Only the map decides, never a model.
-4. If a start and goal do not work, try others in a seeded order, up to 12 in total. If none works, keep the map and mark it "not eligible".
+1. Read `registration/CORE_PLAN.md` section 3 and `src/hnu/graphs.py`. Build on `legal_moves` and `walks`. `matched_pairs` finds all pairs, and you keep only those which follow the stricter rule.
+2. Write `src/hnu/generate.py`. Input: a seed and `configs/registered.yaml`. Output: connected maps with 8 to 20 places, average degree 5 (so 12 places have 30 roads), a start, a goal and shuffled place names. Three types: random, grid-like, ring-like.
+3. Write `eligible(map, plan)`. The four pairs: (choice 3, lag 1), (choice 4, lag 2) and the two late pairs of plan a or b. The two walks differ in **one step**. Inside each lag, the early and the late pair have the same current place, the same two places x and y and the same number of blocked neighbours. The goal is never a neighbour of the current place. Also null pairs which differ in one step at choices 4, 5 and 6. A seeded coin gives the plan. Only the map decides, never a model.
+4. If a start and goal do not work, try others in a seeded order, up to 40 in total. If none works, keep the map and mark it "not eligible".
 5. Make 150 practice maps and 30 pilot maps, and commit them in `registration/`. Put the practice seed into `configs/registered.yaml`. The pilot seed is the text "<seed>-pilot".
 6. **Hemu** runs the same command with a secret seed for the 900 sealed maps. The file goes to `data/sealed.json`, which git ignores. Only its SHA-256 goes into `registration/graphs.json`, written like {"files": {"sealed.json": "..."}}. The secret seed is published after step 11.
 7. Write files as bytes. Else Windows changes the line ends, and then the hash.
@@ -122,7 +124,7 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 
 - [ ] Same seed gives the same file on Windows and on Linux. The expected hash is in a test, and GitHub runs it on both.
 - [ ] All maps are connected, have 8 to 20 places, and no map is in two sets. A test shows it.
-- [ ] At least 60% of the practice maps are eligible. The table by size and type is in the pull request.
+- [ ] At least 60% of the practice maps are eligible, and a test checks the one-step rule and the same-places rule on every pair. The table by size and type is in the pull request.
 - [ ] `open_sealed` refuses the sealed file before the freeze. A test shows it.
 - [ ] Making all maps takes under 10 minutes on a laptop.
 - [ ] `uv run hnu check` is green
@@ -133,7 +135,7 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 
 <a id="step-02"></a>
 
-### Step 02. Walk pairs, null pairs and prompts
+### Step 02. Walk pairs and the eight wordings
 
 | | |
 | --- | --- |
@@ -146,33 +148,30 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 | Opens the door for | [Step 04](#step-04), [Step 05](#step-05), [Step 07](#step-07), [Step 08](#step-08), [Step 10](#step-10) |
 | Runs on | laptop CPU |
 
-**In simple words.** One walk goes A, B, C. Another goes A, D, C. Same map, same place, same number of steps, but another move is legal. You pick such pairs from every map and turn them into text for the model.
+**In simple words.** One walk goes A, B, C. Another goes A, D, C. Same map, same place, but another move is legal. You pick such pairs, and you write the same walk in **eight different wordings**. This step is now the heart of the paper.
 
-**Why.** If the two walks differ in anything else, the effect can come from that other thing.
+**Why.** In our small test the wording decided almost everything. The same model followed the rule well with "A -> B -> C ->" and badly with "Your walk so far: A, B, C". See [the pre-pilot](docs/pre_pilot.md).
 
 **Do this**
 
 1. Write code which picks, for each eligible map, exactly four pairs with a fixed seed: (3, lag 1), (4, lag 2) and the two late pairs of its plan. Run it on the practice maps now. Step 11 runs it on the sealed maps.
-2. Pick **null pairs**: two histories to the same place with the same legal moves (`null_pairs`). They exist only at choices 4, 5 and 6. Compare one legal place and one blocked neighbour, chosen by the seed before any run.
-3. Make the **sham** for choice 3: the same walk in another wording.
-4. Write three wordings with the same meaning in `configs/prompts/`. Each ends just before the place name.
-5. Write the **answer-code** version for practice maps: after the walk, each place gets a random code, for example "k = D". The model must answer with the code. Use small letters. Numbers from 10 to 19 are more than one token.
-6. Write the token check: in each of the four models every place name and every code is one single token. Step 07 runs it with the real tokenizers.
-7. Write the prompt for the free walks (one walk per map, always the most likely move, at most 20 moves) and the continuation pairs for step 13.
-8. List small differences between the two walks, such as the order of the names. Use the same order of roads for both walks, shuffle the names, and use both directions.
+2. Pick **null pairs**: two histories to the same place with the same legal moves (`null_pairs`). They exist only at choices 4, 5 and 6. The two walks differ in one step. Compare one legal place and one blocked neighbour, chosen by the seed before any run.
+3. Write the bank of **eight wordings** in `configs/prompts/`. Start from the eight in `scripts/pre_pilot.py`. Each has the same map, walk, rule and goal, and ends just before the place name. The bank is closed after step 08.
+4. Write the token check: in each of the four models every place name is one single token, with and without a space before it. Step 07 runs it with the real tokenizers.
+5. Write the prompt for the free walks (one walk per map and wording, always the most likely move, at most 20 moves).
+6. List small differences between the two walks, such as the order of the names. Use the same order of roads for both walks, shuffle the names, and use both directions.
 
 **Files:** `src/hnu/pairs.py`, `src/hnu/prompts.py`, `configs/prompts/`, `tests/test_pairs.py`
 
 **Done when**
 
-- [ ] 400 test maps from a test seed give 9,600 matched-pair prompts per model and 38,400 for four. A test shows it. Null pairs and shams are counted beside it.
-- [ ] For every pair a test checks: same place, same choice, same number of legal moves, one place exchanged each way, equal lag, goal not in the walk.
-- [ ] Null pairs have the same legal moves. There are none at choice 3, and the sham is there.
-- [ ] In the answer-code version the codes come after the walk and are random for each prompt.
+- [ ] 400 test maps and two wordings give 6,400 matched-pair prompts per model and 25,600 for four. A test shows it. Null pairs and the other six wordings are counted beside it.
+- [ ] For every pair a test checks: same place, same choice, one step differs, same number of legal and blocked neighbours, equal lag, goal not in the walk and not next door.
+- [ ] Null pairs have the same legal moves and differ in one step. There are none at choice 3.
 - [ ] One example of each wording is in the pull request, and Jeffin understood it without help.
 - [ ] `uv run hnu check` is green
 
-**Do not:** Different lag in the two directions. The wording gives the answer away. Choosing pairs by hand.
+**Do not:** Different lag in the two directions. A wording which tells more facts than the others. Changing the bank after you saw the results. Choosing pairs by hand.
 
 **Read first:** [Kowalyshyn et al. (2026)](docs/research/2_maps_and_planning.md#kowalyshyn), [Zhang and Nanda (2024)](docs/research/3_probes_and_swaps.md#zhang_patch), [Mouseli and Moayedi (2026)](docs/research/1_held_or_used.md#mouseli2026)
 
@@ -198,7 +197,7 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 **Do this**
 
 1. Write `src/hnu/hooks.py`: `read(layer)`, `swap(layer, edit)` and `next_scores(names)` for one token position.
-2. Use the edits from `split_swap`: difference, shared, both. Add whole place, random direction of equal size, and a band of layers.
+2. Use the edits from `split_swap`: difference, shared, both. Add whole place, and a random direction of equal size. Also read the state some layers **after** the edit: how much of the new reading is still there?
 3. Load the text classes. For Gemma pass the `key_mapping` from the notes, and stop if any weight is missing. Pass `enable_thinking=False` for every model. Record model, tokenizer and code versions in the run manifest.
 4. Handle both families: Qwen3.5 has recurrent layers, Gemma 4 shares keys and values between layers.
 5. Test with tiny random models with the same architecture. No download is needed. Mark these tests with `torch` and add them to CI, as the notes say.
@@ -220,7 +219,7 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 
 <a id="step-04"></a>
 
-### Step 04. Swap score and tool checks
+### Step 04. Following score, swap score and tool checks
 
 | | |
 | --- | --- |
@@ -233,31 +232,32 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 | Opens the door for | [Step 06](#step-06), [Step 08](#step-08), [Step 10](#step-10) |
 | Runs on | laptop CPU, toy model |
 
-**In simple words.** After a swap, did the choice move towards the move which is legal in the other walk? You write this score, and the checks which tell if our tool itself works.
+**In simple words.** Two numbers. First: does the choice follow the rule when the walk changes? Second: does it follow when we change only the legality inside the model? You write both, and the checks which tell if our tool works.
 
-**Why.** A wrong sign or a wrong order of averages can turn a yes into a no. The old ticket had the sign the wrong way round.
+**Why.** A wrong sign or a wrong order of averages can turn a yes into a no.
 
 **Do this**
 
-1. Use `src/hnu/swap.py`. q is oriented to the partner walk. Effect = q after minus q before.
-2. Average in this order: directions and wordings inside each choice, then **early minus late** inside each lag, then the two lags, then all maps equally.
-3. Report the difference part as the main number. Beside it: shared part, both, whole place, random direction.
-4. Report also: change of the logits, both probabilities, size of the swap, probe margin, and what happens to the other places.
-5. Write the checks of `CORE_PLAN.md` section 5. Each returns pass, fail or not possible, with a reason.
-6. Write the comparison at equal starting gap, equal margin and equal swap size.
+1. Write **choice ranking**: how often do the model's own scores put the legal place above the blocked one? Use `ranking_accuracy` in `stats.py`, the same as for the probe. It needs no edit. This is the number of H1. Beside it write **following**: q = P(x) / (P(x) + P(y)), with x legal minus with x blocked.
+2. Write the swap effect with `src/hnu/swap.py`: q after minus q before, oriented to the partner walk. This is the number of H2.
+3. Average in this order: two walks, choices inside each window, the two windows, then all maps equally. The fall is **strong minus weak** inside each map.
+4. Report the difference part as the main number. Beside it: shared part, both, whole place, random direction.
+5. Report also: top choice legal or not, probability of visited places and of places without a road, the logits, and P(x) + P(y).
+6. Write the checks of `CORE_PLAN.md` section 5. Each returns pass, fail or not possible, with a reason.
+7. For null pairs, put the blocked place on top of q.
 
 **Files:** `src/hnu/effects.py`, `src/hnu/checks.py`, `tests/test_effects.py`
 
 **Done when**
 
-- [ ] Fake effects which go from 0.30 to 0.10 give a decline of **+0.20**. A test shows it.
+- [ ] Fake choice ranking of 0.90 (strong) and 0.40 (weak) gives a fall of **+0.50**. A model which prefers the blocked place gives a number below 0.5. Tests show both.
 - [ ] A perfect swap gives +0.8 in both directions, and no effect gives 0.
 - [ ] The toy where only the shared part moves the choice gives 0 in the main number.
 - [ ] A test with unequal counts fails if somebody changes the order of averages.
 - [ ] Missing and failed cases are counted and shown.
 - [ ] `uv run hnu check` is green
 
-**Do not:** Late minus early. Averaging over prompts in place of maps. Dropping failed cases silently.
+**Do not:** Weak minus strong. Averaging over prompts in place of maps. Dropping failed cases silently.
 
 **Read first:** [Makelov et al. (2024)](docs/research/3_probes_and_swaps.md#makelov), [Heimersheim and Nanda (2024)](docs/research/3_probes_and_swaps.md#heimersheim), [Fadnavis et al. (2026)](docs/research/3_probes_and_swaps.md#fadnavis2026angle)
 
@@ -282,11 +282,11 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 
 **Do this**
 
-1. Write the probe `score = h W e(place)` for three things: road, visited, legal. Split the 150 practice maps one time by a seed: 75 to fit, 25 to choose the layer, 50 to test.
-2. Main score: **pair ranking** (`ranking_accuracy` in `stats.py`), early and late.
-3. Add the coming-answer check: the same ranking from the model's own next-token scores, and the probe's ranking on pairs where the model prefers the same place in both walks.
+1. Write the probe `score = h W e(place)` for three things: road, visited, legal. Split the 150 practice maps one time by a seed: 75 to fit, 25 to choose the layer, 50 to test. Besides the pairs, use random legal walks for the fit.
+2. Main score: **pair ranking** (`ranking_accuracy` in `stats.py`), in both wordings.
+3. Add the coming-answer check: the same ranking from the model's own next-token scores, in the same table.
 4. Add controls: random labels for each name, a baseline which sees only the text.
-5. Fit the probe two times: on early and on late practice choices. Save both.
+5. Fit one probe for each wording, on the same maps. Then try each probe on the other wording.
 6. Report the margin, not only right or wrong.
 
 **Files:** `src/hnu/probes.py`, `tests/test_probes.py`, `configs/probes.yaml`
@@ -305,7 +305,7 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 
 <a id="step-06"></a>
 
-### Step 06. The judge for H1, and its power
+### Step 06. The judge for H1 and H2, and its power
 
 | | |
 | --- | --- |
@@ -320,15 +320,15 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 
 **In simple words.** This is the judge. It takes all numbers and says yes, no or unresolved, by rules which we fix before we see any result. Then you test the judge with made-up data: how often is it wrong, and how often does it catch a real effect?
 
-**Why.** A quick simulation says that the power depends mostly on one thing: how exactly we can compare early and late reading. If that error is 0.010 we catch the effect 91% of the time. With 0.015 it is 69%, with 0.020 only 10%.
+**Why.** The judge is the only place where the answer is decided. One wrong line there, and the whole paper is wrong.
 
 **Do this**
 
-1. **Teeyansh** writes the bootstrap over whole maps and the rule of `CORE_PLAN.md` section 6.
+1. **Teeyansh** writes the bootstrap over whole maps and the two rules of `CORE_PLAN.md` section 6. H2 is opened only if H1 passed.
 2. A missing check is `None` and counts as p = 1. Use `holm_reject`.
 3. **Jeffin** writes the same judge a second time, only from the text of the rule, without looking at your code. Both must agree on ten made-up data sets.
 4. Stress-test with no real effect, with rare maps and with missing checks. Report the true error rate.
-5. **Jeffin** makes the power table for several noise levels, and checks if the limits of gates 2 and 3 can be reached. If 400 maps are not enough, say how many are. Every 100 extra maps cost about 4 GPU-hours from the reserve, so all 900 are possible inside the limit.
+5. **Jeffin** makes the power table: fall of the choice 0.15, 0.25 and 0.50, fall of the probe 0.00, 0.05 and 0.10, several noise levels. Say if 400 maps are enough.
 
 **Files:** `src/hnu/judge.py`, `tests/test_judge.py`, `docs/power.md`
 
@@ -336,7 +336,7 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 
 - [ ] The two judges agree on all ten data sets.
 - [ ] With no effect, a false yes happens in at most 5% of at least 2,000 simulations, or the page says honestly how often.
-- [ ] Each rule has its own test: small decline, missing model, veto, failed check.
+- [ ] Each rule has its own test: small fall, reading falls nearly as much, reading under 0.75, missing model, failed gate. A failed gate stops H2 and never H1.
 - [ ] `docs/power.md` has the table. Step 09 adds the measured noise and the sentence "We use N maps because ...".
 - [ ] `uv run hnu check` is green
 
@@ -405,24 +405,24 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 | Opens the door for | [Step 09](#step-09) |
 | Runs on | GPU, **part of the 12 hours** |
 
-**In simple words.** The first real run, on 30 throwaway maps. We want to know three things: does the tool work, how long does it take, and can the models do the task at all?
+**In simple words.** The first GPU run, on 30 throwaway maps. We want to know three things: does the tool work, how long does it take, and what do the eight wordings do in each model?
 
-**Why.** Nothing is timed yet. All hours in this plan are estimates until this step.
+**Why.** Nothing is timed on a GPU yet. And only three of the four models were looked at before, on a CPU, with few maps.
 
 **Do this**
 
 1. First **one** unit: one map, one model, the empty edit and the whole-place swap. Look at every number by eye.
-2. Then 30 pilot maps with all four models. Save the activity at all layers, once. Count how often each model makes a legal move, early and late.
-3. Save the activity of the 150 practice maps, once. Fit a first probe with step 05.
-4. Now time one unit with **all** edits, null pairs and shams. Measure seconds, memory and output size. Recalculate the hours of steps 09, 11 and 12.
+2. Then 30 pilot maps with all four models. Save the activity at all layers, once. Make the **wording table**: choice ranking, following, top choice legal, probability on place names, for all eight wordings.
+3. Close the wording bank. Then save the activity of the 150 practice maps once, for all eight wordings. Fit a first probe with step 05.
+4. Now time one unit with **all** edits, and null pairs. Measure seconds, memory and output size. Recalculate the hours of steps 09, 11 and 12.
 
 **Files:** `scripts/run_pilot.py`, `runs/registry.csv`, `docs/pilot.md`
 
 **Done when**
 
 - [ ] `docs/pilot.md` has the timing table and the new total. It is under 31 hours, or it says what we cut.
-- [ ] The whole-place swap moves the choice in at least one layer or band, for each model.
-- [ ] The models are clearly better than guessing at choice 3. If not, stop and tell the team.
+- [ ] The wording table is there for all four models. At least one wording gives a choice ranking above 0.85 in each model. If not, stop and tell the team.
+- [ ] In the best wording, the whole-place swap moves the choice at some layer.
 - [ ] Each run has a line in `runs/registry.csv` with its hours.
 - [ ] `uv run hnu check` is green
 
@@ -432,7 +432,7 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 
 <a id="step-09"></a>
 
-### Step 09. Fix the swap place and test the reading
+### Step 09. Fix the two wordings and the swap place
 
 | | |
 | --- | --- |
@@ -445,29 +445,29 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 | Opens the door for | [Step 10](#step-10) |
 | Runs on | GPU, short. Probes on CPU, **rest of the 12 hours** |
 
-**In simple words.** On practice maps we choose the layer where we will cut, for each model. After this it never changes.
+**In simple words.** On practice maps we choose, for each model, the strong wording, the weak wording and the layer where we cut. After this they never change.
 
 **Why.** If we chose it on the final maps, we would fool ourselves.
 
 **Do this**
 
-1. Fit the probes of step 05 on the saved activity.
-2. For each model try the swap at a few layers and choose the one with the best whole-place effect. If no single layer works, choose a band.
-3. Run the coming-answer check and the answer-code check of `CORE_PLAN.md` section 4.
-4. Run the late fit.
-5. Write the measured noise into `docs/power.md`, and the final number of maps.
+1. On the 50 practice test maps, take the wording with the highest and the one with the lowest choice ranking. Both need at least 0.80 of the probability on place names.
+2. Fit the probes of step 05 for these two wordings, on the saved activity.
+3. Try the swap at a few layers in the strong wording. Choose the layer with the best whole-place effect. Use the same layer for the weak wording.
+4. Run the coming-answer check of `CORE_PLAN.md` section 4.
+5. Write the measured noise into `docs/power.md`.
 
-**Files:** `configs/sites.yaml`, `docs/site_choice.md`, `docs/power.md`
+**Files:** `configs/sites.yaml`, `configs/wordings.yaml`, `docs/site_choice.md`, `docs/power.md`
 
 **Done when**
 
-- [ ] `configs/sites.yaml` has one place for each model, with the reason.
-- [ ] The page says for each model: may we use the word "held", yes or no, and why.
-- [ ] The three gates pass on the 50 test maps, or the page says for which model they fail.
+- [ ] `configs/wordings.yaml` has the strong and the weak wording for each model, and `configs/sites.yaml` one layer, each with the reason.
+- [ ] The page says for each model what H1 would say on practice maps. If fewer than three models would pass, tell the team **before** the freeze.
+- [ ] The two gates pass on the 50 test maps, or the page says for which model they fail.
 - [ ] GPU hours so far are at most 12, or the page says why.
 - [ ] `uv run hnu check` is green
 
-**Do not:** Choosing the layer where the probe reads best. Choose by the swap. Trying more and more layers until one looks nice.
+**Do not:** Choosing the layer where the probe reads best. Choose by the swap. Trying more and more layers or wordings until one looks nice.
 
 **Read first:** [Fadnavis et al. (2026)](docs/research/3_probes_and_swaps.md#fadnavis2026angle), [Matsutani et al. (2026)](docs/research/2_maps_and_planning.md#matsutani2026fewshot), [Shih et al. (2026)](docs/research/1_held_or_used.md#shih2026)
 
@@ -496,7 +496,7 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 
 **Do this**
 
-1. Write the box rule into `CORE_PLAN.md` and `registered.yaml`: number of puzzles, early and late, limits, swap place. If `boxes.py` and the rule are not ready on 13 January, take the box part out.
+1. Write the box rule into `CORE_PLAN.md` and `registered.yaml`: number of puzzles, the two wordings, limits. If `boxes.py` and the rule are not ready on 13 January, take the box part out.
 2. Write `registration/REGISTRATION.md` from `CORE_PLAN.md`: final numbers, no names, no university, no repo link.
 3. Run `uv run python scripts/freeze.py`. It lists every rule, file and judge code which is still missing.
 4. All three say yes in the pull request. Then run it with `--yes` and commit the lock.
@@ -542,8 +542,8 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 **Do this**
 
 1. Open the maps only with `open_sealed`.
-2. Run the smallest model first, all gates and checks included. Then the other three.
-3. Then the free walks on the same maps, for step 13.
+2. Run the smallest model first: both wordings without an edit (H1), then the swaps and gates (H2). Then the other three models.
+3. Then the other six wordings on the first 100 maps, and the free walks in both wordings for step 13.
 4. Save raw outputs with hashes. Look for crashes only, not for effects, until all four are finished.
 5. Before each model: hours used + hours needed must be under 31.
 
@@ -573,13 +573,13 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 | Opens the door for | [Step 14](#step-14) |
 | Runs on | GPU. Jeffin writes the code before step 10, **2 hours** |
 
-**In simple words.** The same idea in another small world: objects in boxes. If the effect appears here too, it is not only about maps. If not, we cannot say why.
+**In simple words.** The same test in another small world: objects in boxes, written in two ways. If the gap appears here too, it is not only about maps. **This is the first thing we cut if time is short.**
 
 **Why.** One world is a case. Two worlds are a better story.
 
 **Do this**
 
-1. **Jeffin, before step 10:** write the box prompts and tests on CPU. Two objects are exchanged, with an unimportant change as control.
+1. **Jeffin, before step 10:** write the box prompts in two wordings and the tests on CPU.
 2. Run on Qwen3.5-4B and Gemma 4 E4B.
 3. The result counts only if H1 passed. It is reported in every case.
 
@@ -622,7 +622,7 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 
 1. Take every illegal move of the free walks. Does the probe call the chosen place legal more often than the other illegal places at the same step?
 2. Compare only places which are alike: road or no road, visited or not, and how much the model likes the name anyway.
-3. Second check: two walks which end in different states, and a continuation which is valid from only one.
+3. Do it for both wordings. The weak wording has many mistakes, the strong one maybe too few. Then write "not resolved".
 4. Count ties, missing matches and maps without mistakes.
 
 **Files:** `src/hnu/wrong_map.py`, `tests/test_wrong_map.py`
@@ -660,8 +660,8 @@ Steps 01 and 03 start now, at the same time. Nobody waits for the GPU.
 
 1. **Before step 10:** write the scripts for the figure and the tables, and run them on made-up data.
 2. Run `judge.py` one time on the frozen data. Save the output.
-3. Figure 1: reading and swap effect, early and late, for the four models, with intervals and with the shared part, null and whole place in grey.
-4. One table with all counts, checks and p-values. One small table for boxes and wrong map.
+3. Figure 1: for each of the four models, probe ranking and choice ranking in the strong and in the weak wording, on one axis, with intervals. The swap effect beside it.
+4. Table 1: all eight wordings. Table 2: counts, checks and p-values. One small table for early and late, boxes and wrong map.
 5. Jeffin runs his second judge. Both must agree.
 
 **Files:** `scripts/make_figure1.py`, `paper/figures/`, `paper/tables/`
@@ -718,9 +718,9 @@ Writing starts on 7 January, before the results.
 - [ ] The abstract was submitted before 14 January, 11:59 pm Anywhere on Earth.
 - [ ] `uv run hnu check` is green
 
-**Do not:** Writing "first", "novel" or "proves". Adding an author after 14 January. It is not possible.
+**Do not:** Writing "first", "novel" or "proves". Others already showed that models know and do not say, and that wording matters. Adding an author after 14 January. It is not possible.
 
-**Read first:** [Pereira and Zuidema (2026)](docs/research/1_held_or_used.md#pereira2026), [Luo et al. (2026)](docs/research/1_held_or_used.md#luo), [Okcu et al. (2026)](docs/research/1_held_or_used.md#okcu), [Zhang et al. (2026)](docs/research/1_held_or_used.md#zhang2026cma)
+**Read first:** [Sclar et al. (2024)](docs/research/3_probes_and_swaps.md#sclar2024format), [Yang et al. (2026)](docs/research/1_held_or_used.md#yang2026lexical), [Sudheendra and Srivastava (2026)](docs/research/1_held_or_used.md#sudheendra2026), [Pereira and Zuidema (2026)](docs/research/1_held_or_used.md#pereira2026)
 
 <a id="step-16"></a>
 

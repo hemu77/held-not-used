@@ -1,114 +1,113 @@
 # The core paper: rules
 
-This is the plan we follow now. Hemu chose it on 30 December 2026, after two reviews. It keeps the strongest part of [the full plan](PLAN.md): Test 1. The warning test, the security test, the Olmo pair and the extra appendix studies are kept for a later paper ([`docs/later/`](../docs/later/README.md)).
+This is the plan we follow now. Version of 31 December 2026. It keeps the tools of the plan of 30 December, but the **main question changed**, because a small test on real models went against the old one. The story and the numbers are in [the pre-pilot page](../docs/pre_pilot.md). Nothing was frozen before this change.
 
-If this page and `PLAN.md` differ, **this page wins**. After the freeze (step 10) nobody changes it.
+If this page and [`PLAN.md`](PLAN.md) differ, **this page wins**. After the freeze (step 10) nobody changes it.
 
 ## 1. The question
 
-On the same map, with memories of the same age: does a small language model respond **less** to a change in what is legal at later choices, while the legality can still be read inside it?
+The same walk on the same map can be written in two ways. In both, a probe can read which move is legal. Does the model **follow** the rule equally well in both?
 
-- Map with a start and a goal. Rule: go to a neighbour which was not visited. A walk stops at the goal.
+- Rule: go to a neighbour which was not visited. A walk stops at the goal.
 - Example: roads A-B, A-D, B-C, D-C, B-G, D-G. After A, B, C the legal move is D. After A, D, C it is B.
-- Early is choice 3 and 4. Late is choice 5 and 6.
+- Two ways to write the same walk: "Your walk so far: A, B, C" and "A -> B -> C ->".
+
+**In one sentence:** the map, the walk and the rule stay the same, only the writing changes. If the reading stays and the choice changes, the model held the rule and did not use it.
 
 ## 2. Models
 
 Qwen3.5-2B, Qwen3.5-4B, Gemma 4 E2B, Gemma 4 E4B. All four stay in the count, also if one fails.
 
-## 3. Maps and pairs
+## 3. Maps, pairs and wordings
 
-- 150 practice maps. 900 sealed maps. The first 400 eligible sealed maps in a seeded order are used. If step 06 shows that the power is too low, we take more maps, decided **before** the freeze. The limit allows all 900, with the reserve.
-- 8 to 20 places. A pair at choice 6 needs 8: six visited places, one more legal place, and the goal.
-- **Matched pair:** same map, same place, same number of steps, same number of legal moves, one place exchanged each way, equal lag in both directions. The goal is never inside the walk.
-- **From each map:** choice 3 with lag 1, choice 4 with lag 2, and two late pairs. A seeded coin decides: about half of the maps give choice 5 with lag 1 and choice 6 with lag 2. The other half give choice 5 with lag 2 and choice 6 with lag 1. So both late choices are always there.
-- Three wordings, two directions. That is 400 × 4 × 3 × 2 × 4 = 38,400 prompts for the matched pairs. Null pairs and shams come on top. Step 08 times them.
-- The 150 practice maps are split one time by a seed: 75 to fit the probe, 25 to choose the layer, 50 to test.
-- The pairs come from different walks on one map. So we write "at later choices on the same map", not "along one walk".
+**Maps.** 150 practice maps, 900 sealed maps. The first 400 eligible sealed maps in a seeded order are used. 8 to 20 places, average degree 5. The 150 practice maps are split one time by a seed: 75 to fit the probe, 25 to choose the layer, 50 to choose the wordings and test.
+
+**Matched pair.** Two walks on one map which differ in **exactly one step**. They end at the same place. In one walk place x is legal and y is blocked, in the other it is the other way round. Same number of steps, of legal moves and of blocked neighbours. The goal is never in the walk, and **never a neighbour of the current place**.
+
+**Same question, longer walk.** From each map: choice 3 with lag 1, choice 4 with lag 2, and two late pairs. A seeded coin gives half of the maps choice 5 with lag 1 and choice 6 with lag 2, the other half the opposite. Inside each lag, the early and the late pair have the same current place, the same x and y and the same number of blocked neighbours. So early and late differ only in the length of the walk.
+
+**Wordings.** A bank of eight wordings is written in step 02 and never extended after the pilot. All give the same map, walk, rule and goal. On the 50 practice test maps we choose, **for each model**, the wording with the highest choice ranking (**strong**) and the lowest (**weak**), see section 5. A wording can be chosen only if the model puts at least 0.80 of its probability on place names. The sealed maps are new, so the choice cannot flatter the result. All eight are shown in a table.
+
+**Size.** 400 maps × 4 pairs × 2 walks × 2 wordings × 4 models = 25,600 prompts. The other six wordings run on the first 100 maps, without any edit inside the model: 19,200 short prompts.
 
 ## 4. Held: can we read it?
 
-**The score is pair ranking.** In a matched pair, both places are neighbours of the current place. One is legal, one is blocked. How often does the probe give the legal one the higher score? Ties count half. 0.5 is guessing.
+**Pair ranking.** Inside one walk, x and y are both neighbours. One is legal, one is blocked. How often does the probe give the legal one the higher score? Ties count half, 0.5 is guessing. A probe which knows only the roads gets exactly 0.5. The same kind of probe is fitted for each wording, on the same practice maps.
 
-Why not normal accuracy: a probe which knows only the map, and nothing about the walk, can reach 95.7% balanced accuracy on some maps. On pair ranking it gets exactly 50%. The test `test_the_neighbour_shortcut_fools_accuracy_but_not_ranking` shows it.
+**Is it only the coming answer?** At the last token the probe may read the name which the model is about to write. Then the probe could not be right more often than the model's own scores. H1 part 3 tests exactly this.
 
-**The coming-answer check.** At the last token the probe may only read the name which the model is about to write. So we always show:
-
-1. The same ranking from the model's own next-token scores.
-2. The probe's ranking on pairs where the model prefers the **same** place in both walks, scored in both walks. A probe which knows only the roads gets 0.5 there, and a probe which only reads the coming answer also gets 0.5. It passes if the one-sided 95% lower bound over maps is above 0.5, with at least 50 maps. With fewer maps it is "not resolved".
-3. The answer-code check, on practice maps: the prompt gives each place a random code **after** the walk. We read and swap **before** the codes are shown. There the model cannot know which **token** it must write. It may still have chosen the place already. So this check excludes the token story only.
-
-If 2 fails or is not resolved, we do not write "held". If the 95% interval of the swap effect in 3 includes zero, we do not write "used legality". We also do not write "not used", because later words can look at the walk again.
+**One more look.** The probe fitted in the strong wording is also tried in the weak wording, and the other way round. It shows if the same code is there. No limit.
 
 ## 5. Used: does the choice follow?
 
-- **Place:** one layer, at the last token before the move, chosen on practice maps. If one layer does nothing there, a band of layers, fixed before the freeze.
-- **Score:** `q = P(d) / (P(d) + P(r))`, where d is legal in the partner walk and r is legal in this walk. The effect is q after the swap minus q before it.
-- **The swap has two parts.** The *difference* part exchanges which of the two places is legal. The *shared* part moves both readings up or down together, and says nothing about which one is legal. **Our main number uses the difference part only.** We also show the shared part, both together, and the whole place. Code: `split_swap`.
-- If the two directions are not independent (rank below two), the case is counted separately.
-- **Order of averages:** directions and wordings inside each choice. Then **early minus late** inside each lag. Then the two lags. Then all maps with equal weight. An effect which goes from 0.30 to 0.10 is a decline of **+0.20**.
+**Choice ranking, the main number.** The same question as for the probe, asked to the model's own next-token scores: how often does the legal place get the higher score than the blocked one? So reading and choice stand on **one scale**: 1 is perfect, 0.5 means that the walk does not matter, below 0.5 the model prefers the blocked place. This needs no edit inside the model.
 
-**Checks of the tool**
+**Following, the second number.** `q = P(x) / (P(x) + P(y))`. Following = q when x is legal minus q when x is blocked, in a matched pair. It shows how strongly the choice moves. We also show how often the top choice is legal, and the probability of illegal moves: already visited, and no road.
+
+**The swap.** To see where the difference comes from, we exchange the legality reading between the two walks of a pair, at one layer, at the last token before the move. The layer is chosen on practice maps and is the same for both wordings. The edit has two parts: the **difference** part exchanges which place is legal, the **shared** part moves both readings together and is not legality. Our number is the difference part. Code: `split_swap`.
+
+**Checks of the swap**
 
 | Check | Must show |
 | --- | --- |
-| **Gate 1.** Whole-place swap | One-sided 95% lower bound above 0.30, early and late |
-| **Gate 2.** Null pairs: two histories with the **same** legal moves. Choices 4, 5 and 6. The compared places, one legal and one blocked neighbour, are fixed before the run | Difference part: 90% interval within ±0.02 early and late, and early minus late within ±0.025. A bigger error could look like a decline |
-| **Gate 3.** Sham at choice 3, where null pairs cannot exist: the donor is the same walk in another wording | Same limits as gate 2 |
-| Random directions of the same size, and the null swap of the whole place | No limit. Shown next to the real effect |
-| Late fit: the probe fitted again on late practice choices, both fits used on the sealed maps | No limit. It decides which sentence we may write (section 9) |
+| **Gate 1.** Whole-place swap | One-sided 95% lower bound above 0.30 in the strong wording. In the weak wording it is only shown |
+| **Gate 2.** Null pairs: two walks with the **same** legal moves which differ in one step. Choices 4, 5 and 6 | Difference part: 90% interval inside ±0.05 in each wording, and strong minus weak inside ±0.025 |
+| Random directions of the same size | No limit. Shown next to the real effect |
+| How much of the swapped reading is still there some layers later | No limit. Later layers can look at the walk again and undo the edit. Then we do not say "used less" |
 
-Step 06 checks with made-up data if the limits of gates 2 and 3 can be reached. They can change only before the freeze.
+For null pairs q has the blocked place on top, because both walks have the same legal place.
 
-**Words we may use.** "Less sensitive" only if the logit change also falls, at equal starting gap, equal probe margin and equal swap size. If only q falls, we write "the probability moved less".
+**Order of averages:** two walks, then choices inside each window, then windows, then all maps with equal weight.
 
-## 6. The rule for a yes (H1)
+## 6. The rules for a yes
 
-One main claim, error level 0.05. For each model all of these must hold:
+**H1, the main claim.** For each model all three must hold on the sealed maps:
 
-1. The decline is at least 0.05, and a one-sided paired bootstrap over whole maps says that it is above zero.
-2. Pair ranking is above 0.5 in both windows.
-3. Pair ranking is the same in both windows, within ±0.05, by two one-sided tests.
-4. The three gates of section 5 pass, each at its own level.
+1. **Held.** In the weak wording, pair ranking of the probe has a one-sided 95% lower bound above **0.75**.
+2. **Not followed.** Choice ranking is at least **0.10** lower in the weak wording than in the strong one, and a one-sided paired bootstrap over whole maps says that the fall is above zero.
+3. **Not explained by the reading.** The fall of the choice ranking is at least **0.10** bigger than the fall of the probe ranking, and the same bootstrap says that this difference is above zero.
 
-The model's p-value is the largest of the p-values of parts 1, 2 and 3. A gate which fails or is missing sets p = 1. A gate which passes does not change p. All other checks are not part of H1. They decide which sentence we may write. Holm's rule runs over the four models. **At least three of the four must pass.** If one model's 95% interval for the decline is fully below zero, the claim is cancelled.
+The p-value of a model is the largest p-value of its parts. Holm runs over the four models at 0.05. **At least three of four must pass.** H1 needs no edit inside the model, so a broken swap cannot break it. A missing part counts as p = 1.
 
-The 5% is a nominal level. Step 06 stress-tests it with rare and missing cases, and reports what it really is.
+**Worked example.** Choice 0.94 to 0.38 is a fall of 0.56. Probe 0.99 to 0.95 is a fall of 0.04. The difference is 0.52, so part 3 holds.
 
-**Box replication (H1b)** counts only if H1 passes: the same swap in a box puzzle, on Qwen3.5-4B and Gemma 4 E4B. Its rule (number of puzzles, early and late, limits, swap place) must be written here before the freeze. If it is not ready on 13 January, the box part is taken out.
+**May we write "equally well"?** Only if the probe ranking is the same in both wordings within ±0.05, by two one-sided tests. Else we write "still clearly readable", with both numbers.
+
+**H2, the reason.** Tested only if H1 passes, so it costs no error level. The difference-part swap moves the choice more in the strong wording than in the weak one (one-sided, above zero), and gates 1 and 2 pass. Holm over four models, three must pass. If H2 fails, H1 still stands: we know that the rule was held and not followed, and not where it was lost.
+
+**Early and late.** Choice ranking, following and probe ranking at choices 3 and 4 against 5 and 6, in both wordings. Reported with intervals, in both directions, no claim. Raw error rates are never compared between early and late, because a random move is already illegal more often late.
+
+**Box replication** counts only if H1 passes: the same two-wording test with objects in boxes, on Qwen3.5-4B and Gemma 4 E4B. Its details are written here before the freeze. If it is not ready on 13 January, it is taken out. It is the first thing we cut.
 
 ## 7. The other explanation: a wrong map
 
-On the same maps, the models also walk alone. When a model chooses an illegal move, does the probe say that it believed this move to be legal, more than for other illegal moves at the same step? The number is: the share of chosen illegal moves which the probe calls legal, minus the same share for other illegal places of the same type (road or no road, visited or not). A 95% lower bound above 0.20 **fits with** a wrong map. It also fits with a probe which reads the coming answer, so we say "wrong map" only if check 2 of section 4 passed. With fewer than 50 maps with a mistake it is "not resolved". As a second check we use pairs of walks which end in different states, and a continuation which is valid from only one of them. Small, the same maps, the same models.
+Maybe the model follows its inside map, but the map is wrong. The models walk alone on the same maps, in both wordings. When a model chooses an illegal move, does the probe call this place legal more often than other illegal places of the same type at the same step? A 95% lower bound of the difference above 0.20 **fits with** a wrong map. With fewer than 50 maps with a mistake it is "not resolved". That can happen in the strong wording.
 
 ## 8. GPU hours: never more than 59.8
 
 | Work | Hours |
 | --- | --- |
-| Set up, pilot, timing, choice of the swap place (steps 07 to 09) | 12 |
+| Set up, pilot, timing, wordings, choice of the swap place (steps 07 to 09) | 12 |
 | Main run: four models, checks and free walks (step 11) | 17 |
 | Box replication (step 12) | 2 |
 | **Planned** | **31** |
-| Reserve, only with a written yes from Hemu | 28.8 |
+| Spare, only with a written yes from Hemu | 28.8 |
 | **Maximum** | **59.8** |
 
-These are estimates. Nothing is timed yet. Before each run: hours used + hours needed must stay under 31. If not, stop and ask Hemu. We never add runs to chase a better p-value.
+These are estimates, not timed on a GPU. Before each run: hours used + hours needed must stay under 31. If not, stop and ask Hemu. We never add runs to chase a better p-value.
 
 ## 9. What we say for each result
 
-The first row which fits is the one we write.
-
 | Result | We write |
 | --- | --- |
-| H1 passes, but check 2 of section 4 fails or is not resolved | The choice responds less to an edit along our probe. We do not say legality |
-| H1 passes, but with the late fit the decline is less than half as big | The code moved |
-| H1 passes, but the whole-place effect falls by at least half as big a share as the difference part | This place matters less late, for everything |
-| H1 passes, but the logit decline at equal gap, margin and swap size is not above zero, or cannot be compared | The probability moved less |
-| H1 passes, and none of these is true | At later choices, on the same maps, the choice responds less to a legality edit while legality stays readable |
-| Reading falls too | Our reading of legality fades. Not "held, not used" |
-| No decline | The response does not fall by 0.05 or more in our setting. Reported at the same size |
-| A tool check fails | The test is unresolved for that model |
+| H1 passes, and the reading is the same within ±0.05 | The model holds which move is legal equally well in both wordings, and follows it less in one |
+| H1 passes, and the reading is not shown to be the same | Which move is legal is still clearly readable in the weak wording, and the choice follows it much less. Both numbers in the same sentence |
+| H1 and H2 pass | Also: the same edit of legality moves the choice less in the weak wording |
+| H1 and H2 pass, but the swapped reading fades faster in later layers in the weak wording | Later layers undo the edit more. We do not say "used less" |
+| The choice falls, but the reading falls nearly as much, or is under 0.75 | The weak wording also hurts the reading. Not "held, not used" |
+| The choice does not fall by 0.10 | In our setting the wording does not matter for following. Reported at the same size |
+| A tool check fails | H2 is unresolved for that model. H1 is not touched |
 
 ## 10. What we do not claim
 
-That later choices **cause** mistakes in free walks. That length, number of visited places or time is the reason, because they grow together. That it holds for large models, other languages or real tasks. That "held but not used" is a new idea.
+That we are the first to see that models know and do not act, or that wording matters. Both are known. That one wording is best for all models. That it holds for large models, other languages or real tasks. That later choices are worse.

@@ -39,7 +39,7 @@ print(len(matched_pairs(graph, "A", 3, goal="G")))  # 1 pair at choice 3: only C
 
 ## What is not there yet
 
-There is **no code which runs a real language model**. That starts with step 03. When it comes, it must give the same answers as the maths in `swap.py` on the toy. That is why the toy exists: we know the truth inside it, so a wrong tool is caught before it touches a real model.
+The only code which runs a real language model is `scripts/pre_pilot.py`, a small first look which changes nothing inside the model. The real tool starts with step 03. When it comes, it must give the same answers as the maths in `swap.py` on the toy. That is why the toy exists: we know the truth inside it, so a wrong tool is caught before it touches a real model.
 
 ## Four rules in this code
 

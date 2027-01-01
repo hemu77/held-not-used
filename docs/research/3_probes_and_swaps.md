@@ -305,6 +305,18 @@ Sion (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/2
 - **For our paper:** Method, and very near to our probe. We also use a bilinear probe on graphs, before the choice. It gives us a strong reason for a baseline made from the text and the model's own choice, because legality can be guessed from the coming answer (see D-020). Left for us: every causal part. This paper did no swap and no early against late test.
 - **Careful:** One model, one task family, one author. The matched-world test was exploratory and had no new sealed test. The author says that the result does not prove that such representations are absent. We read parts of the text. Preprint.
 
+<a id="sclar2024format"></a>
+
+#### Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design or: How I learned to start worrying about prompt formatting
+
+Sclar et al. (2024, ICLR, published). [Paper](https://arxiv.org/abs/2310.11324) · [Consensus](https://consensus.app/papers/details/w:6faf9770-ccfd-4e6d-b822-20ac730b1ec2/?utm_source=claude_desktop) · Tests 1 · We read only the abstract · BibTeX key `sclar2024format`
+
+- **Question:** How much does the result change when only the format of the prompt changes?
+- **What they did:** They tried many prompt formats with the same meaning on several open models.
+- **What they found:** The accuracy differed by up to 76 points with LLaMA-2-13B. A format which is good for one model is only weakly good for another.
+- **For our paper:** It is the reason why we test eight wordings, choose strong and weak for each model, and never say that wording sensitivity is our discovery.
+- **Careful:** They measure only the output. They do not look inside the model.
+
 ### Go deeper
 
 <a id="kutluozen2026linear"></a>
@@ -468,3 +480,4 @@ Lasri et al. (2022, ACL, published). [Paper](https://doi.org/10.18653/v1/2022.ac
 - [Ravichander et al. (2021)](1_held_or_used.md#ravichander2021): Probing the Probing Paradigm: Does Probing Accuracy Entail Task Relevance?
 - [Shih et al. (2026)](1_held_or_used.md#shih2026): When Does Activation Steering Change What a Model Computes From?
 - [Sharma et al. (2026)](1_held_or_used.md#sharma2026): Dissociating Decodability and Causal Use in Bracket-Sequence Transformers
+- [Yang et al. (2026)](1_held_or_used.md#yang2026lexical): Shared Lexical Task Representations Explain Behavioral Variability In LLMs

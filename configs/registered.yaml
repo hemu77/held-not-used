@@ -1,33 +1,43 @@
 # Registered numbers of the core paper. Source: registration/CORE_PLAN.md.
 # After the freeze this file must not change. Any change needs an amendment in docs/DECISIONS.md.
-alpha: 0.05 # one main claim, H1. Holm runs across the four models
+alpha: 0.05 # H1. Holm runs across the four models. H2 is tested only if H1 passes
 graphs:
   development: 150
   sealed: 900
-  target_eligible: 400 # may be raised before the freeze, up to all 900, with the reserve hours
-  practice_split: {fit: 75, choose_layer: 25, test: 50}
+  target_eligible: 400
+  practice_split: {fit: 75, choose_layer: 25, test: 50} # the last 50 also choose the two wordings
   nodes: [8, 20] # a pair at choice 6 needs 8 places: six visited, one legal, and the goal
+  average_degree: 5
+  start_goal_tries: 40
   seed: null # practice maps, set by step 01. The seed of the sealed maps stays with Hemu
-swap:
+pairs:
+  steps_which_differ: 1
+  goal_next_to_current_place: false
+  same_places_early_and_late: true # inside each lag: same current place, same x and y, same number blocked
   early_choices: [3, 4]
   late_choices: [5, 6]
-  required_pairs: # per graph. A seeded coin gives half of the graphs plan a, half plan b
+  required: # per graph. A seeded coin gives half of the graphs plan a, half plan b
     always: [{choice: 3, lag: 1}, {choice: 4, lag: 2}]
     late_plan_a: [{choice: 5, lag: 1}, {choice: 6, lag: 2}]
     late_plan_b: [{choice: 5, lag: 2}, {choice: 6, lag: 1}]
-  wordings: 3
-  directions: 2
-  main_part: difference # D-025
+wordings:
+  bank: 8
+  used_per_model: 2 # strong and weak, chosen on the 50 practice test maps
+  min_probability_on_places: 0.80
+  maps_for_the_other_six: 100
 h1:
   min_models_passing: 3
   models_in_family: 4
-  min_decline_q: 0.05
-  held_ranking_above: 0.5 # legal place above blocked neighbour, both windows
-  held_equivalence_margin: 0.05
-  whole_site_lower_bound: 0.30 # one-sided 95%, both windows
-  null_margin: 0.02 # 90% interval in each window, null pairs and the sham
-  null_decline_margin: 0.025 # early minus late of the control effect
-  coming_answer_min_maps: 50
+  held_ranking_above: 0.75 # probe, weak wording, one-sided 95% lower bound
+  min_choice_fall: 0.10 # choice ranking, strong minus weak
+  min_extra_fall: 0.10 # fall of the choice ranking minus fall of the probe ranking
+  equally_well_margin: 0.05 # only for the words "equally well", not part of H1
+h2:
+  main_part: difference # D-025
+  min_models_passing: 3
+  whole_site_lower_bound: 0.30 # strong wording only
+  null_margin: 0.05 # 90% interval in each wording, null pairs
+  null_gap_margin: 0.025 # strong minus weak of the null effect
 wrong_map:
   chosen_minus_unchosen_lower_bound: 0.20
   min_maps_with_a_mistake: 50
@@ -36,7 +46,7 @@ bootstrap:
   draws_near_cutoff: 100000 # when p is within a factor of two of its cut-off
 power:
   target: 0.80
-  decline_q: 0.10
+  choice_fall: 0.15
 gpu_hours: # hard cap, set by Hemu on 30 December 2026
   setup_pilot_and_site: 12
   main_run: 17

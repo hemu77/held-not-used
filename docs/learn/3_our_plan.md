@@ -2,110 +2,108 @@
 
 The exact rules are in [`CORE_PLAN.md`](../../registration/CORE_PLAN.md). This page tells the same for a first reader. If the two differ, the core plan wins, and please open an issue.
 
-Read [the basics](1_basics.md) first. Time: about 15 minutes.
+Read [the basics](1_basics.md) first. Time: about 12 minutes.
 
-**No experiment has been run yet.** Everything here is what we will do, not what we found.
+**The real experiment has not been run.** We only had [a small first look](../pre_pilot.md) on practice-type maps. It is the reason why the question changed on 31 December.
 
 ## The one question
 
-At later choices, does a small language model **still hold** which moves are legal, but **use** it less?
+If we write the same walk in two ways, does a small language model **still hold** which moves are legal, but **follow** it less in one of them?
 
-Think of a waiter who wrote your order correctly. In the first few minutes he checks his notes. Later he brings what he feels like. The notes are still correct in his pocket.
+Think of a waiter who wrote your order correctly in his notebook. If you ask "what did table four order?" he reads the notebook and brings the right food. If you ask in another way, he brings what he feels like. The notebook is the same. Only your question changed.
 
 ## The pair
 
-Roads: A-B, A-D, B-C, D-C, B-G, D-G. The goal is G, and a walk stops there. The rule: go to a neighbour which you have not visited.
+Roads: A-B, A-D, B-C, D-C, B-G, D-G. The goal is G. The rule: go to a neighbour which you have not visited.
 
-| | Walk | Standing at | Visited | Legal next |
-| --- | --- | --- | --- | --- |
-| This run | A, B, C | C | A, B | **D** |
-| Partner run | A, D, C | C | A, D | **B** |
+| | Walk | Standing at | Legal next |
+| --- | --- | --- | --- |
+| Walk 1 | A, B, C | C | **D** |
+| Walk 2 | A, D, C | C | **B** |
 
-Same map, same place, same number of steps. Only the history is different. So when we exchange the "what is legal" part, we know what should happen: this run should start to prefer B.
+Same map, same place, same number of steps. Only one step of the history is different. So we know what should happen: after walk 1 the model should prefer D, after walk 2 it should prefer B.
 
-**Early** is choice 3 and 4. **Late** is choice 5 and 6. At choices 1 and 2 no such pair can exist. A pair at choice 6 needs a map with at least 8 places.
+(In the real maps the goal is never next door, because then the model would just go there.)
 
-## Two measurements
+## The two wordings
 
-**1. Held: can we read it?** Both B and D are neighbours of C. One is legal, one is blocked. How often does our probe give the legal one the higher score? This is **pair ranking**. 0.5 is guessing.
+| | How the same walk is written |
+| --- | --- |
+| For example | "Your walk so far: A, B, C. Which place do you go to next?" |
+| For example | "A -> B -> C ->" and the model continues |
 
-Why so strict? A lazy probe which knows only the roads, and nothing about the walk, can look 95.7% correct with normal accuracy. In pair ranking it gets exactly 50%.
+Same facts. We prepare eight such wordings. On practice maps we find, for each model, the one where it follows the rule most (**strong**) and least (**weak**). Then we test these two on sealed maps which nobody has seen. Choosing on one set and testing on another is fair, like choosing a player in practice and counting only the match.
 
-**2. Used: does the choice follow?** We exchange the legal part and measure how far q moves. See [section 5 of the basics](1_basics.md#5-the-score-q).
+## One question, asked two times
 
-The exchange has two parts:
+D and B are both neighbours of C. One is legal, one is blocked. **How often is the legal one put first?**
 
-| Part | What it does | Is it legality? |
+| | Who answers | Name |
 | --- | --- | --- |
-| Difference | B goes up and D goes down in the reading of our probe | Yes, as far as the probe reads it well. **This is our main number** |
-| Shared | B and D go up or down together | No. But it can move the choice, and then fool us |
+| Held | Our probe, which reads the inside of the model | Probe ranking |
+| Followed | The model itself, with the scores of its next word | Choice ranking |
 
-## The trap of the coming answer
+Both are on the same scale. 1 is perfect. 0.5 is guessing, as if the walk did not matter. Below 0.5 means that the blocked place is put first: the model wants to walk back. A lazy probe which knows only the roads gets exactly 0.5.
 
-We read just before the model writes the next place. Maybe the name is already forming there. Then our probe reads the answer, not the rule. Three checks protect us:
+## The main claim (H1)
 
-1. Can the model's own next-word scores rank the pair equally well?
-2. Is the probe right also in pairs where the model prefers the **same** place in both walks? There the coming answer cannot help it.
-3. A version where every place gets a secret code **after** the walk. We read and swap before the codes appear. There the model cannot know what it must write.
+For each model, all three:
+
+1. **Held:** the probe ranking is clearly good in the weak wording (above 0.75).
+2. **Not followed:** the choice ranking is at least 0.10 lower in the weak wording.
+3. **Not explained by the reading:** the choice falls at least 0.10 more than the probe does.
+
+At least **three of the four** models must pass.
+
+**A worked number.** Choice: 0.94 strong, 0.38 weak, so it falls by 0.56. Probe: 0.99 strong, 0.95 weak, so it falls by 0.04. The choice falls much more than the reading. This model passes.
+
+## The reason (H2)
+
+Only if H1 passes. We open the model and exchange only the "what is legal" part between the two walks. Does this small cut move the choice more in the strong wording? If yes, we found a place where the rule is held in both, and has less force in one.
+
+The cut has two parts. The **difference** part makes one place more legal and the other less. That is our number. The **shared** part moves both up or down together. It is not legality, but it could fool us, so we show it in grey.
+
+If H2 does not work, H1 is still true.
 
 ## What each result would mean
 
-| Reading, early to late | Swap effect, early to late | What we may say |
+| Probe in the weak wording | Choice in the weak wording | What we may say |
 | --- | --- | --- |
-| Stays the same | Falls | If all other rules pass too, H1 passes: legality is still readable, and the choice responds less |
-| Falls also | Falls | Our reading of legality fades. We may **not** say "held, not used" |
-| Not clear | Falls | Reading is not resolved, so H1 does not pass |
-| Stays the same | Falls, and the whole place falls by a similar share | This place matters less late, for everything |
-| Stays the same | Stays the same | No decline. We report it at the same size |
-| Any | Only q falls, logits do not | Only the probability moved less. Maybe the model is only more sure |
-| Any | Even the whole-place swap does nothing | Our tool failed. The test is unresolved |
-| Any | Gets stronger | The opposite of our idea. We report it |
+| Still good | Falls much more than the probe | H1 passes: the rule is held, and not followed |
+| Falls nearly as much as the choice, or is bad | Falls | The weak wording also hurts the reading. We may **not** say "held, not used" |
+| Good | Does not fall | The wording does not matter here. We report it at the same size |
 
 Look at the table again before you read any result. It stops us from telling a nice story after the fact.
 
-**A worked number.** Early effect 0.30, late effect 0.10. Decline = early minus late = **+0.20**. A fall from 0.30 to 0.29 is too small. We need at least 0.05.
+## The trap of the coming answer
 
-## The fair comparison
+We read just before the model writes the next place. Maybe the name is already forming there, and our probe reads the answer and not the rule. But then the probe could not be right more often than the model. In the weak wording the model wants to go to the **wrong** place again and again. If our probe is still right there, it reads more than the coming answer.
 
-- **Equal lag.** Early and late choices use lags 1 and 2. So the blocked place is equally old.
-- **What stays mixed.** On a walk which never comes back, choice number, number of visited places and text length grow together. So we say "at later choices", and never "because of time" or "because of length".
-- **What we do not show.** The walks are written by us and are always correct. So we do not show that weaker use *causes* the mistakes when a model walks alone.
+## And early against late?
 
-## The passing rule (H1)
-
-For each model, all of these:
-
-1. The effect falls by at least 0.05, and this is not chance.
-2. Pair ranking is better than guessing, early and late.
-3. Pair ranking is the same early and late, within 0.05. This needs an equivalence test. "We saw no difference" is not enough.
-4. The three gates of the tool pass: the whole-place swap works, and two swaps which should do nothing do nothing.
-
-At least **three of the four** models must pass. If one model clearly shows the opposite, the claim is cancelled.
+This was our old main question. We still measure it and we show it, without a claim. In the small first look the models did not follow less at later moves. If anything, more.
 
 ## The other story: a wrong map
 
-Maybe the model holds a wrong map and follows it perfectly. Then the driver is fine and the map is bad. [Dubray (2026)](../research/2_maps_and_planning.md#dubray) reports this for a small Othello model. So we let the models walk alone on the same maps. When one makes an illegal move, did the probe say that it believed this move to be legal, more than for other illegal moves at the same step?
+Maybe the model holds a wrong map and follows it perfectly. Then the driver is fine and the map is bad. [Dubray (2026)](../research/2_maps_and_planning.md#dubray) reports this for a small Othello model. So we let the models walk alone. When one makes an illegal move, did the probe say that this move was legal?
 
 ## The numbers
 
 | What | Number |
 | --- | --- |
 | Practice maps | 150 |
-| Sealed maps | 900, of which 400 or more are used |
-| Places in a map | 8 to 20, with about 5 roads each |
+| Sealed maps | 900, of which 400 are used |
+| Places in a map | 8 to 20, average degree 5 |
 | Models | Qwen3.5 2B and 4B, Gemma 4 E2B and E4B |
 | GPU time | 31 hours planned, and never more than 59.8 |
-| Planned error level | 5%. Step 06 measures the real rate |
-
-**Why small models?** We must open every layer and run tens of thousands of short jobs. The paper says this limit openly.
 
 **Why sealed maps?** If we look at the final maps while we build the tool, we tune it to them without knowing. So the rules are frozen first, and the code refuses to open the sealed maps before that.
 
 ## What we may claim, and what not
 
-We claim one small thing about four small models on made-up maps. The parts are known from other papers. In our searches we did not find one paper which does all of it together. That is a statement about our searches, not a proof.
+That models know and do not say is known. That wording matters is known. What we did not find in our searches is one test which keeps the map, the walk and the rule the same, changes only the writing, and shows both the reading and the force of the rule. That is a statement about our searches, not a proof.
 
-**Never write:** "first to show that models know but do not act", "later choices cause mistakes", "this holds for all models".
+**Never write:** "first to show that models know but do not act", "this wording is best for all models", "this holds for all models".
 
 The two bigger tests, warning and security, are [kept for later](../later/README.md).
 
