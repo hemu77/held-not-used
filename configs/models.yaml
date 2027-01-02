@@ -5,4 +5,3 @@ main: # the core paper, all Apache 2.0. Weights in GB as published on Hugging Fa
   qwen35_4b: {repo: Qwen/Qwen3.5-4B, revision: 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a, weights_gb: 9.3}
   gemma4_e2b: {repo: google/gemma-4-E2B-it, revision: 4adf15748de9e1a0097b6274cee9c15836c41c37, weights_gb: 10.3}
   gemma4_e4b: {repo: google/gemma-4-E4B-it, revision: 4ecc2ba63bcac23ba4a767fc87025b1450f84c9c, weights_gb: 16.0}
-box_replication: [qwen35_4b, gemma4_e4b]

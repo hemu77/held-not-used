@@ -43,7 +43,7 @@ You may work alone, or with the helper team in `.claude/agents` (for Claude Code
 | 4 | `breaker` | Tries to break it with strange inputs |
 | 5 | `plan-reviewer` | Compares everything with the research plan. Ten points, with proof. Merge only at 10 of 10 |
 
-Example: "Use the scout on step 01. Then the test-writer. Stop there and show me."
+Example: "Use the scout on step 1. Then the test-writer. Stop there and show me."
 
 Change a helper only in `.claude/agents`, then run `uv run python scripts/sync_agents.py`.
 
@@ -51,7 +51,7 @@ A helper can be wrong. You are responsible for what you merge. Say in the pull r
 
 ## Need a GPU?
 
-Only Hemu runs GPU jobs, and only in steps 07, 08, 09, 11 and 12. The limit is 59.8 hours for the whole paper. First make the script work on a CPU with a tiny model. Then open a "GPU request" with the exact command and the hours.
+Only Hemu runs GPU jobs, and only in steps 5 and 7. The limit is 59.8 hours for the whole paper. First make the script work on a CPU with a tiny model. Then open a "GPU request" with the exact command and the hours.
 
 ## Data and secrets
 

@@ -386,6 +386,66 @@ Tramer et al. (2020, NeurIPS, published). [Paper](https://arxiv.org/abs/2002.083
 - **For our paper:** Method. For every one of our defences we must write what the attacker should aim at, and why the attack should work. Running one standard attack on all seven is not an adaptive test.
 - **Careful:** It is about older classifiers, not language model agents. The lesson on how to test carries over, the numbers do not.
 
+<a id="ni2026silent"></a>
+
+#### Silent Dissent: LLM Agents That Yield to the Majority Still Represent Their Original Premise
+
+Ni and Zou (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/2610.02702) · [Consensus](https://consensus.app/papers/details/w:422c5370-e5d8-4dfc-9dd9-f46e2207a956/?utm_source=claude_desktop) · Tests 3 · We read only the abstract · BibTeX key `ni2026silent`
+
+- **Question:** When an agent gives in to others, did it change its mind or only its words?
+- **What they did:** Scripted other agents all gave the same wrong answer to a factual question. At the answer they read the fact in the middle from the inside of four open models.
+- **What they found:** Agents of Qwen3.5-4B, Qwen3.6-27B and Gemma 4 E4B which gave in still held their first fact inside. Putting it back by hand repaired the answer only in the two Qwen models.
+- **For our paper:** The closest paper to experiment 4, with two of our four models. So "gives in but still knows" is not our idea. Ours is a fact which the model must build from a walk, one single note, and a harmless note about the same place.
+- **Careful:** A preprint. We read only the abstract.
+
+<a id="sarkar2026contextual"></a>
+
+#### Language Models Encode the Contextual Truth of Propositions
+
+Sarkar et al. (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/2608.03035) · [Consensus](https://consensus.app/papers/details/w:48ffb380-024e-4380-ac67-8177663e1861/?utm_source=claude_desktop) · Tests 3 · We read only the abstract · BibTeX key `sarkar2026contextual`
+
+- **Question:** Does a model hold whether a sentence is true in the given text, and can a partner change it?
+- **What they did:** They read a "true in this context" direction from the inside, also in talks between two models which must agree on facts.
+- **What they found:** What a partner says moves the inside reading, also when the model has enough evidence. They see two forms of giving in: the model still reads the sentence as false, or the reading itself changes.
+- **For our paper:** It already names the two outcomes which we look for in experiment 4. We cite it for that. Ours is a rule and a move in place of a sentence.
+- **Careful:** A preprint. We read only the abstract.
+
+<a id="kumarappan2026rlhf"></a>
+
+#### Not Just RLHF: Why Alignment Alone Won't Fix Multi-Agent Sycophancy
+
+Kumarappan and Mujoo (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/2605.12991) · [Consensus](https://consensus.app/papers/details/w:43b77bb6-9a1c-4432-990d-ed30150749fc/?utm_source=claude_desktop) · Tests 3 · We read only the abstract · BibTeX key `kumarappan2026rlhf`
+
+- **Question:** Where inside a model does pressure from other agents change the answer?
+- **What they did:** They compared base and tuned models of four families and patched the inside layer by layer.
+- **What they found:** Base models give in too. The change happens in a narrow window of middle layers. One agent which disagrees with a good reason helps a lot.
+- **For our paper:** They find the place inside. We do not try this, and say so.
+- **Careful:** A preprint. We read only the abstract.
+
+<a id="gong2026upstream"></a>
+
+#### When Upstream Messages Override Correct Answers: A Controlled Study of Multi-Agent LLM Collaboration
+
+Gong and Zhang (2026, arXiv, preprint, not peer reviewed). [Paper](https://arxiv.org/abs/2609.36855) · [Consensus](https://consensus.app/papers/details/w:6d556d62-c081-41c5-868b-b59d5f72d954/?utm_source=claude_desktop) · Tests 3 · We read only the abstract · BibTeX key `gong2026upstream`
+
+- **Question:** How often does a wrong message from another agent spoil a correct answer?
+- **What they did:** The same task was given without a message, with the real message and with a message which says the opposite.
+- **What they found:** A wrong message changed a correct answer in up to 32% of the cases. In 94% of the checked harmful cases the receiver copied the wrong answer of the sender.
+- **For our paper:** It shows that the behaviour in experiment 4 is known. Our part is the harmless note about the same place, and the look inside.
+- **Careful:** A preprint. We read only the abstract. The author list here is not complete.
+
+<a id="feng2025propositional"></a>
+
+#### Monitoring Latent World States in Language Models with Propositional Probes
+
+Feng et al. (2025, ICLR, published). [Paper](https://arxiv.org/abs/2406.19501) · [Consensus](https://consensus.app/papers/details/w:d8895a9b-7cee-449a-9bd1-8acd89768001/?utm_source=claude_desktop) · Tests 3 · We read only the abstract · BibTeX key `feng2025propositional`
+
+- **Question:** Does a model keep a correct picture of the text when its answer is wrong?
+- **What they did:** They read small facts such as "Greg is a nurse" from the inside, also under prompt injection, backdoors and bias.
+- **What they found:** In all three cases the facts which they read stayed correct while the answers did not.
+- **For our paper:** The published paper behind "held, not used" under attack. Our first look at Gemma 4 E2B shows the other outcome: after one false note the reading changes too.
+- **Careful:** We read only the abstract.
+
 ### Go deeper
 
 <a id="dziemian2026competition"></a>

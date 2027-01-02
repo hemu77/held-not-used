@@ -1,6 +1,6 @@
 # Submission checklist
 
-Read from the ICML 2027 call on 26 December 2026. Step 16 checks the page again in January. Each tick needs a name and a date.
+Read from the ICML 2027 call on 26 December 2026. Step 8 checks the page again in January. Each tick needs a name and a date.
 
 ## Before 14 January
 

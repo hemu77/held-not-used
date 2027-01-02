@@ -492,3 +492,10 @@ Zavattari et al. (2026, arXiv, preprint, not peer reviewed). [Paper](https://arx
 - **What they found:** The learned direction flipped 72 to 100% of held-out needless questions. In four of the five model families the belief 'this request is clear' was readable but had no causal effect on the decision.
 - **For our paper:** Danger for the Olmo part. A readable but inactive belief is already reported in an Olmo 3 7B model. Our Olmo claim must stay on the swap curve and on the comparison with Olmo Hybrid.
 - **Careful:** The abstract does not say which families are the four. Do not write that OLMo is one of them until we read the paper.
+
+### Also important here, with the card on another page
+
+- [Ni and Zou (2026)](6_agent_security.md#ni2026silent): Silent Dissent: LLM Agents That Yield to the Majority Still Represent Their Original Premise
+- [Sarkar et al. (2026)](6_agent_security.md#sarkar2026contextual): Language Models Encode the Contextual Truth of Propositions
+- [Kumarappan and Mujoo (2026)](6_agent_security.md#kumarappan2026rlhf): Not Just RLHF: Why Alignment Alone Won't Fix Multi-Agent Sycophancy
+- [Feng et al. (2025)](6_agent_security.md#feng2025propositional): Monitoring Latent World States in Language Models with Propositional Probes

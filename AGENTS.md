@@ -2,9 +2,9 @@
 
 Read `CONTEXT.md` and `ERRORS.md` first, then `registration/CORE_PLAN.md`, then your step in `TICKETS.md`.
 
-`docs/later/` and `registration/PLAN.md` are older and bigger plans. Do not work from them.
+`docs/later/`, `registration/old/` and `registration/old/PLAN.md` are older and bigger plans. Do not work from them.
 
-GPU: never more than 59.8 hours in total. Before a job: hours in `runs/registry.csv` + hours needed must be under 31. Do not start a step before the steps which it needs are finished.
+GPU: never more than 59.8 hours in total. Before a job: hours in `runs/registry.csv` + hours needed must be under 25. Do not start a step before the steps which it needs are finished.
 
 ## Commands
 
@@ -49,4 +49,4 @@ For every step with code, in this order: `scout`, `test-writer`, `builder`, `bre
 
 ## AI use is disclosed
 
-ICML 2027 asks for a disclosure of substantive AI use. If an assistant helped in a real way, fill the line "AI help" in the PR template, so that step 15 can write it truthfully.
+ICML 2027 asks for a disclosure of substantive AI use. If an assistant helped in a real way, fill the line "AI help" in the PR template, so that step 8 can write it truthfully.

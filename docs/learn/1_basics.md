@@ -76,7 +76,7 @@ If P(B) goes from 0.1 to 0.9 while P(D) goes from 0.9 to 0.1, the effect is +0.8
 ## 6. Making the comparison fair
 
 - **Matched pair:** two walks with the same map, same place and same number of steps, where only the history differs.
-- **Choice number:** the k-th move after the start. Early is 3 and 4. Late is 5 and 6. Choice 3 is the first one where a matched pair is possible. The reason: before that, two walks from the same start to the same place are the same walk. The test `tests/test_graphs.py` also checks this on all 64 maps with four places.
+- **Choice number:** the k-th move after the start. We use choices 3 to 6. Choice 3 is the first one where a matched pair is possible. The reason: before that, two walks from the same start to the same place are the same walk. The test `tests/test_graphs.py` also checks this on all 64 maps with four places.
 - **Lag:** how many steps ago the blocked place was visited. If late walks always had older memories, "late" and "old" would be mixed. So we compare equal lags.
 
 ## 7. Checking our own tool
