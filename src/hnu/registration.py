@@ -13,8 +13,8 @@ from pathlib import Path
 
 REGISTERED = ("configs/registered.yaml", "configs/models.yaml", "registration/CORE_PLAN.md")
 FOLDERS = ("configs", "registration")  # everything in them is locked, new files too
-ANSWER = ("judge", "effects", "checks", "probes", "wrong_map", "swap", "stats")
-INPUT = ("graphs", "generate", "pairs", "prompts", "hooks")
+ANSWER = ("probes", "scores", "notes", "swap", "stats")
+INPUT = ("graphs", "maps", "prompts", "reader")
 # The code which makes the questions, and the code which decides the answer, are locked too.
 CODE = (*(f"src/hnu/{name}.py" for name in (*ANSWER, *INPUT)), "scripts/run_main.py")
 DATA = "registration/graphs.json"  # {"files": {"<name>": "<sha256>"}} of the maps outside git

@@ -1,4 +1,4 @@
-# Notes for the hook engine (step 03)
+# Notes for the reader (step 2)
 
 On 30 December 2026 we tried step 03 one time in a throwaway copy, with **tiny random models** on a CPU. It worked for both families. No real weights and no GPU were tested. These notes save you a day.
 

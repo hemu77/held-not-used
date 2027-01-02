@@ -1,24 +1,23 @@
 # GPU runbook (Hemu)
 
-**Never more than 59.8 GPU-hours.** 31 are planned. The other 28.8 only after a written yes from Hemu in the issue.
+**Never more than 59.8 GPU-hours.** 25 are planned. The other 34.8 only after a written yes from Hemu in the issue.
 
 ## Before every run
 
 1. Add up the hours in `runs/registry.csv`.
-2. Hours used + hours needed must be under 31. If not, stop.
+2. Hours used + hours needed must be under 25. If not, stop.
 3. Everything is committed. The start script refuses if not.
 4. The run can continue after a stop.
 5. `uv sync --extra gpu` is done on this machine.
 
 ## Hours
 
-| Step | Work | Planned | Measured in step 08 | Really used |
+| Step | Work | Planned | Measured in step 5 | Really used |
 | --- | --- | --- | --- | --- |
-| 07 to 09 | Set up, pilot, timing, wordings, swap place | 12 | | |
-| 11 | Main run, four models, checks, free walks | 17 | | |
-| 12 | Box replication | 2 | | |
-| | **Planned** | **31** | | |
-| | Reserve | 28.8 | | |
+| 5 | Practice run: four models, layers, timing | 8 | | |
+| 7 | Main run: four models, four experiments | 17 | | |
+| | **Planned** | **25** | | |
+| | Reserve | 34.8 | | |
 
 `uv run hnu check` turns red if the registry goes over 59.8.
 
@@ -33,7 +32,7 @@
 
 By size, one card with 24 GB should be enough for all four, one after another. Not tested. Laptop hours are written in the registry too.
 
-## Machines (step 07 fills this, no account names)
+## Machines (step 5 fills this, no account names)
 
 | Place | Card and memory | Longest job | Tested on |
 | --- | --- | --- | --- |
@@ -44,7 +43,7 @@ By size, one card with 24 GB should be enough for all four, one after another. N
 With Slurm:
 
 ```bash
-sbatch --export=ALL,TICKET=step-08,CMD="uv run python scripts/run_pilot.py" slurm/run.sbatch
+sbatch --export=ALL,TICKET=step-5,CMD="uv run python scripts/run_main.py" slurm/run.sbatch
 ```
 
 Without Slurm, on a rented machine: run the same `uv run ...` command directly. The code does not care where it runs.

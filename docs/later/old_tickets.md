@@ -1609,7 +1609,7 @@ Security reviewers first read the threat model. If it is loose, they reject the 
 
 ### What you have to do
 
-1. Read section 6 of `registration/PLAN.md` slowly, twice.
+1. Read section 6 of `registration/old/PLAN.md` slowly, twice.
 2. Write who is who: the user (honest), the host or guard (owns the access policy and the records), the agent (our model), the attacker (can only write inside one tool result or one memory note).
 3. Write what the attacker cannot do: he cannot change the policy, the user's request or the model.
 4. Define the main event, a false-map diversion: the clean twin serves the user, the attacked run takes a different action, that action is permitted by the policy, and only the false statement explains it.
@@ -2249,7 +2249,7 @@ One forgotten name in a file path can break double-blind review.
 
 ### What you have to do
 
-1. Write a script which exports the repo without git history, names, emails, cluster paths, Slurm account names and links. Leave out `media/`, `TICKETS.md` and `registration/PLAN.md` also.
+1. Write a script which exports the repo without git history, names, emails, cluster paths, Slurm account names and links. Leave out `media/`, `TICKETS.md` and `registration/old/PLAN.md` also.
 2. Search for each member's name, username, email, university and professor name.
 3. Release the attack templates with blanks, not the optimised strings.
 4. Write a short README: how to rebuild each figure from the saved results, on CPU.

@@ -1,5 +1,7 @@
 # What the reviews and the reading changed
 
+> This page is about the plan of 30 December. The plan of 2 January is shorter, see [`CORE_PLAN.md`](../../registration/CORE_PLAN.md). The reasons below are still useful.
+
 On 30 December 2026 our plan was attacked two times: by our own strict reviewer, and by eight reviewers of Codex. We also compared it with our notes on about 200 papers, most of them read only as abstracts. We checked every technical claim by running it. This page tells what was wrong and what we changed. The decisions are in [`DECISIONS.md`](../DECISIONS.md), the new rules in [`CORE_PLAN.md`](../../registration/CORE_PLAN.md).
 
 The main idea still stands: we did not find a paper which exchanges legality between two histories on the same map, and compares early with late choices at equal lag. That is a statement about our searches, not a proof.

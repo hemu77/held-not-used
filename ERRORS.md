@@ -105,3 +105,13 @@ None.
 - Date: 1 January 2027.
 - What happened: our ranking compared two letters inside one walk. A model which simply likes the letter C looks as if it breaks the rule half of the time.
 - Rule: compare the same two letters in both walks of a pair (`follows_the_change`).
+
+### E-016: one name for three different mistakes
+- Date: 2 January 2027, found by a reviewer.
+- What happened: we counted every wrong place which was not visited as "no road". In Gemma 4 E2B more than half of them were jumps straight to the goal, and in Qwen3.5-2B many were letters which are not on the map.
+- Rule: print the raw answers and sort them by kind before you give a mistake a name.
+
+### E-017: two heavy programs in a small memory
+- Date: 1 January 2027.
+- What happened: a report ran next to a model run. The system stopped the run four times and we lost hours.
+- Rule: save after every map, let a run go on where it stopped, and run nothing heavy next to it.

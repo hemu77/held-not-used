@@ -37,7 +37,7 @@ def ranking_accuracy(legal: Sequence[float], illegal: Sequence[float]) -> float:
 
 
 def follows_the_change(when_legal: Sequence[float], when_blocked: Sequence[float]) -> float:
-    """Decision D-040, the number of H1, for the probe and for the model's own scores.
+    """Decision D-040: does a score follow the rule? For the probe and for the model's own scores.
 
     One entry per matched pair: score of x minus score of y, once in the walk where x is legal and
     once in the walk where x is blocked. How often is it higher when x is legal? Ties: half.

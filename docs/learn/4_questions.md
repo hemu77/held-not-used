@@ -5,10 +5,10 @@ Search here first (Ctrl+F). If your question is missing, open an issue with the 
 ## About the idea
 
 **Is this not already known?**
-"Models know but do not act" is known. See [Luo et al.](../research/1_held_or_used.md#luo) and [Okcu et al.](../research/1_held_or_used.md#okcu). That wording matters is also known, see [Sclar et al.](../research/3_probes_and_swaps.md#sclar2024format). What we did not find is one study which keeps the map, the walk and the rule the same, changes only the wording, and measures the reading, the following and the force of a legality edit together. The search was good but not complete.
+"Models know but do not act" is known. See [Luo et al.](../research/1_held_or_used.md#luo) and [Okcu et al.](../research/1_held_or_used.md#okcu). That wording matters is also known, see [Sclar et al.](../research/3_probes_and_swaps.md#sclar2024format). Agents which give in to others and still hold the right fact are known too, see [Ni and Zou](../research/6_agent_security.md#ni2026silent). What we did not find is one study which takes wrong moves apart into their facts, on maps with an exact rule, and tests reading, changing, warning and misleading on the same walks.
 
-**Why did the main question change on 31 December?**
-Because [a small first look](../pre_pilot.md) at real models said that the old idea (weaker at later moves) was probably wrong, and showed a much bigger effect of the wording. Nothing was frozen yet, so we may change it, and we say so openly.
+**Why did the main question change?**
+Because we looked at real models before we locked anything. The first idea (weaker at later moves) was wrong in our [first looks](../first_looks.md), and the second one came from an unclear question. So now we ask something where every answer helps.
 
 **What is the difference between "held" and "used", in one line?**
 Held: *we* can read it. Used: when we change it, the *model's choice* changes.
@@ -26,33 +26,27 @@ On a graph we know the correct answer for every move, so there is no argument ab
 Because then the *history* decides what is legal. Two walks to the same place can have different legal moves. Without this rule there is no matched pair.
 
 **What if the result is "no"?**
-We report it at the same size. The plan has a sentence ready for each result. See [the table](3_our_plan.md#what-each-result-would-mean).
+We report it at the same size. See [when we say yes](3_our_plan.md#when-do-we-say-yes).
 
 ## About the method
 
 **Why pair ranking and not normal accuracy?**
 A probe which knows only the roads can reach 95.7% accuracy on some maps. It knows nothing about the walk. In pair ranking it gets 50%. The test in `tests/test_graphs.py` shows it.
 
-**Why is the swap cut into two parts?**
-Only the difference between the two places is legality. If both go up together, that is something else, and it can still move the choice.
-
 **Why swap and not delete?**
 Deleting breaks many things together, so a fall proves little. In the professor's paper, removing heads also damaged what a probe could read. A swap puts in a value from a real run, so it usually breaks less. The mix of two runs can still be unnatural, so we also report how far it is from normal activity.
 
-**Why only along two directions?**
-We want to change only "D is legal" and "B is legal". Changing everything is our control, not our main test.
-
-**What if the probe's directions are not the ones the model uses?**
-A real risk. In [Fadnavis](../research/3_probes_and_swaps.md#fadnavis2026angle), the directions which a probe read were no closer to the important ones than random directions. So a zero result means "this readout is not used", not "legality is not used". The whole-site swap and searched directions are there to help us.
+**Why a difference of means, and not the direction of the probe?**
+A probe finds the smallest change which fools the probe. That change can be far from what the model uses. In our first look it moved the choice only a little. The difference between the average "free" state and the average "visited" state is the standard choice for changing ([D-046](../DECISIONS.md)).
 
 **Why one layer?**
-It is the cleanest test. But one layer may be too little. [Arghal et al.](../research/1_held_or_used.md#arghal) changed one layer at a time and the action changed in 0 of 456 runs. If this happens on practice maps, we use a band of layers, fixed before the freeze.
+It is the cleanest test. The layer is fixed on practice maps by a rule which is written in the plan.
 
 **Why a percentage *and* logits?**
 A very sure model may hardly move in percentage after a small push, even if it listens. See [the basics](1_basics.md#5-the-score-q).
 
 **Could the probe simply read the answer which the model is about to give?**
-Yes, this is a real danger (D-020). So we compare with the model's own next-token scores, and we look mostly at the weak wording, where the coming answer is often wrong and the probe can still be right. See [the trap of the coming answer](3_our_plan.md#the-trap-of-the-coming-answer).
+Partly yes, this is a real danger. So we always show the model's own scores beside the probe, and only experiment 2 speaks about use.
 
 **What is "lag" and why does it matter?**
 How many steps ago the blocked place was visited. If late choices always had older memories, we could not separate "late" from "old".

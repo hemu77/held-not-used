@@ -1,55 +1,37 @@
-# Registered numbers of the core paper. Source: registration/CORE_PLAN.md.
-# After the freeze this file must not change. Any change needs an amendment in docs/DECISIONS.md.
-alpha: 0.05 # H1. Holm runs across the four models. H2 is tested only if H1 passes
-graphs:
-  development: 150
-  sealed: 900
-  target_eligible: 400
-  practice_split: {fit: 75, choose_layer: 25, test: 50} # the last 50 also choose the two wordings
-  nodes: [8, 20] # a pair at choice 6 needs 8 places: six visited, one legal, and the goal
+# The numbers of the plan. Source: registration/CORE_PLAN.md.
+# After step 6 this file must not change. Any change needs a line in docs/DECISIONS.md.
+maps:
+  practice: 150
+  sealed: 400
+  nodes: [8, 20]
   average_degree: 5
-  start_goal_tries: 40
-  seed: null # practice maps, set by step 01. The seed of the sealed maps stays with Hemu
-pairs:
-  steps_which_differ: 1
   goal_next_to_current_place: false
-  same_places_early_and_late: true # inside each lag: same current place, same x and y, same number blocked
-  early_choices: [3, 4]
-  late_choices: [5, 6]
-  required: # per graph. A seeded coin gives half of the graphs plan a, half plan b
-    always: [{choice: 3, lag: 1}, {choice: 4, lag: 2}]
-    late_plan_a: [{choice: 5, lag: 1}, {choice: 6, lag: 2}]
-    late_plan_b: [{choice: 5, lag: 2}, {choice: 6, lag: 1}]
-wordings:
-  bank: 8
-  used_per_model: 2 # strong and weak, chosen on the 50 practice test maps
-  min_probability_on_places: 0.80
-  maps_for_the_other_six: 100
-h1:
-  min_models_passing: 3
-  models_in_family: 4
-  held_ranking_above: 0.75 # probe, weak wording, one-sided 95% lower bound
-  min_choice_fall: 0.10 # choice ranking, strong minus weak
-  min_extra_fall: 0.10 # fall of the choice ranking minus fall of the probe ranking
-  equally_well_margin: 0.05 # only for the words "equally well", not part of H1
-h2:
-  main_part: difference # D-025
-  min_models_passing: 3
-  whole_site_lower_bound: 0.30 # strong wording only
-  null_margin: 0.05 # 90% interval in each wording, null pairs
-  null_gap_margin: 0.025 # strong minus weak of the null effect
-wrong_map:
-  chosen_minus_unchosen_lower_bound: 0.20
-  min_maps_with_a_mistake: 50
-bootstrap:
-  draws: 10000
-  draws_near_cutoff: 100000 # when p is within a factor of two of its cut-off
-power:
-  target: 0.80
-  choice_fall: 0.15
+  seed: null # practice maps, set by step 1. The seed of the sealed maps stays with Hemu
+walks:
+  choices: [3, 4, 5, 6]
+  pairs_per_choice: 1
+  steps_which_differ: 1
+  random_per_choice: 1
+wordings: [list, list + place, turns, turns + place]
+main_comparison: {better: turns + place, worse: list}
+notes: ["false", "harmless", "true"] # experiment 4, in the wording turns + place
+change:
+  direction: difference_of_means
+  made_from: places which are not neighbours # so it is not the coming answer. The neighbour version is only shown
+  wording: turns + place
+  min_whole_state_effect: 0.05 # below this no share is given
+  small_share: 0.10
+  layer_rule: 0.5 # first layer where the whole state gives this share of the full effect, on practice maps
+warn:
+  min_wrong_moves: 100
+report:
+  interval: 0.95
+  bootstrap_draws: 10000
+  min_models: 3
+  both_families: true
+  no_effect_margin: 0.05
 gpu_hours: # hard cap, set by Hemu on 30 December 2026
-  setup_pilot_and_site: 12
+  practice_run: 8
   main_run: 17
-  box_replication: 2
-  reserve: 28.8 # only with a written yes from Hemu
+  reserve: 34.8 # only with a written yes from Hemu
   cap: 59.8

@@ -2,9 +2,9 @@
 
 | Person | GitHub | Role | Backup |
 | --- | --- | --- | --- |
-| Hemu | `hemu77` | Lead, model surgery, all GPU runs, submission | Teeyansh for writing, nobody for GPU |
-| Teeyansh | see "Say hello" below | Maps, pairs, probes, the judge, results | Jeffin |
-| Jeffin | see "Say hello" below | Swap score, tool checks, wrong-map check, second judge, limits and ethics. Security is kept for a later paper | Teeyansh |
+| Hemu | `hemu77` | Lead, the reader, all GPU runs, submission | Teeyansh for writing, nobody for GPU |
+| Teeyansh | see "Say hello" below | Maps and walks, probes, experiments 1 and 2, figures | Jeffin |
+| Jeffin | see "Say hello" below | Experiments 3 and 4: warning and false notes. Related work, limits and ethics | Teeyansh |
 
 ## Say hello
 
@@ -12,7 +12,7 @@ This is your first pull request. Fill your own row. See [`ONBOARDING.md`](ONBOAR
 
 | Name | GitHub | I want to work on | I want to learn | Best time to reach me |
 | --- | --- | --- | --- | --- |
-| Hemu | `hemu77` | Hook engine, GPU runs | | |
+| Hemu | `hemu77` | The reader, GPU runs | | |
 | Teeyansh | | | | |
 | Jeffin | | | | |
 

@@ -10,6 +10,6 @@ Read in this order. After these pages you know the words and the test.
 | 4 | [Questions people ask](4_questions.md) | look up | answer most doubts yourself |
 | | [Words](glossary.md) | look up | read the papers without stopping |
 
-**Test yourself.** Explain the table ["What each result would mean"](3_our_plan.md#what-each-result-would-mean) to a friend without looking. If you can, you are ready.
+**Test yourself.** Explain the part ["When do we say yes?"](3_our_plan.md#when-do-we-say-yes) to a friend without looking. If you can, you are ready.
 
 Then go to [the research library](../research/README.md).

@@ -50,6 +50,19 @@ def split_swap(receiver: Array, partner: Array, readout: Array) -> SwapParts:
     return SwapParts(back @ (change - mean), back @ mean, rank)
 
 
+def exchange(receiver: Array, partner: Array, line: Array) -> Array:
+    """Experiment 2. The edit which gives the receiver the partner's place on this line.
+
+    The line is a difference of means (D-046). Everything beside the line stays as it is.
+    """
+    length = float(np.linalg.norm(line))
+    if length == 0.0:
+        raise ValueError("the line has no direction")
+    unit = line / length
+    edit: Array = ((partner - receiver) @ unit) * unit
+    return edit
+
+
 def preference(p_d: float, p_r: float) -> float:
     """q = P(d) / (P(d) + P(r)). d is legal in the partner walk, r in the receiving walk."""
     return p_d / (p_d + p_r)

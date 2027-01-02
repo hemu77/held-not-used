@@ -20,14 +20,14 @@ something costs money, or a rule would have to change.
 Never open sealed maps. Never call a pilot or toy number a result.
 ```
 
-**For a GPU step (08, 09, 11, 12)** add these lines, filled by Hemu. Never commit them:
+**For a GPU step (5, 7)** add these lines, filled by Hemu. Never commit them:
 
 ```text
 Machine and login: ...
 Folder for models and outputs: ...
 Hours allowed in this session: ...   Hours used so far: ...
 You may start jobs for this step only, inside these hours. Log every job in runs/registry.csv.
-If hours used + hours needed is more than 31, stop.
+If hours used + hours needed is more than 25, stop.
 ```
 
-Good order for Hemu: step 03 now, step 07 when a GPU is there, then 08 and 09.
+Good order for Hemu: step 2 now, step 5 when a GPU is there.

@@ -51,12 +51,12 @@ def test_registered_numbers_fit_together():
     r = yaml.safe_load((ROOT / "configs/registered.yaml").read_text(encoding="utf-8"))
     hours = r["gpu_hours"]
     assert hours["cap"] == pytest.approx(sum(v for k, v in hours.items() if k != "cap"))
-    planned = hours["setup_pilot_and_site"] + hours["main_run"] + hours["box_replication"]
-    assert planned == 31
-    assert r["graphs"]["nodes"][0] == max(r["pairs"]["late_choices"]) + 2
-    pairs_per_map, walks_per_pair, models = 4, 2, r["h1"]["models_in_family"]
-    prompts = r["graphs"]["target_eligible"] * pairs_per_map * walks_per_pair * models
-    assert prompts * r["wordings"]["used_per_model"] == 25_600
+    assert hours["practice_run"] + hours["main_run"] == 25
+    assert r["maps"]["nodes"][0] == max(r["walks"]["choices"]) + 2  # six visited, one free, goal
+    walks = len(r["walks"]["choices"]) * (2 * r["walks"]["pairs_per_choice"] + 1)
+    assert walks == 12
+    assert r["maps"]["sealed"] * walks * len(r["wordings"]) * 4 == 76_800  # plain prompts
+    assert set(r["main_comparison"].values()) <= set(r["wordings"])
 
 
 def test_repo_lock_still_matches():
@@ -75,11 +75,11 @@ def test_an_empty_lock_opens_nothing(project):
 
 def test_no_registered_number_changes_quietly():
     r = yaml.safe_load((ROOT / "configs/registered.yaml").read_text(encoding="utf-8"))
-    del r["graphs"]["seed"]  # step 01 sets it
+    del r["maps"]["seed"]  # step 1 sets it
     text = json.dumps(r, sort_keys=True).encode()
     assert (
         hashlib.sha256(text).hexdigest()
-        == "431f008c287c4e17d84835915b1b4c9b4a5b598f8d47a2057f8a840538db525f"
+        == "03db393191dac63bf0845b5d48ef191998f544fd029d246970600fcf5aba989a"
     )
 
 
@@ -116,7 +116,7 @@ def test_an_empty_revision_stops_the_freeze(tmp_path):
     shutil.copytree(ROOT / "configs", tmp_path / "configs")
     (tmp_path / "configs/models.yaml").write_text("main: {m: {repo: x, revision: null}}\n")
     problems = freeze_script.not_ready(tmp_path)
-    for word in ("revision", "sites.yaml", "wordings.yaml", "judge.py", "hooks.py", "graphs.json"):
+    for word in ("revision", "layers.yaml", "scores.py", "reader.py", "graphs.json"):
         assert any(word in problem for problem in problems), word
 
 

@@ -2,6 +2,7 @@ import numpy as np
 import pytest
 
 from hnu.swap import (
+    exchange,
     orthonormal_rows,
     preference,
     sigmoid,
@@ -91,3 +92,14 @@ def test_parts_need_two_independent_readings():
 
 def test_a_swap_effect_keeps_its_sign():
     assert swap_effect((0.9, 0.1), (0.1, 0.9)) == pytest.approx(-0.8)
+
+
+def test_exchange_moves_the_line_to_the_partner_and_nothing_else():
+    a, b, line = rng.normal(size=(3, 16))
+    new, unit = a + exchange(a, b, line), line / np.linalg.norm(line)
+    assert new @ unit == pytest.approx(b @ unit)
+    rest = np.eye(16) - np.outer(unit, unit)
+    np.testing.assert_allclose(rest @ new, rest @ a, atol=1e-12)
+    np.testing.assert_allclose(exchange(a, b, -5 * line), exchange(a, b, line), atol=1e-12)
+    with pytest.raises(ValueError, match="no direction"):
+        exchange(a, b, np.zeros(16))

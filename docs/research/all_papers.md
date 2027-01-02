@@ -1,6 +1,6 @@
 # All papers
 
-205 papers, newest first. 124 are preprints, so nobody has reviewed them yet. For 198 of them we have **not** read the full text. Before you cite one in our paper, open it and read the part you cite.
+210 papers, newest first. 128 are preprints, so nobody has reviewed them yet. For 203 of them we have **not** read the full text. Before you cite one in our paper, open it and read the part you cite.
 
 Use Ctrl+F to search. The name goes to our notes, the title goes to the paper.
 
@@ -23,6 +23,7 @@ Use Ctrl+F to search. The name goes to our notes, the title goes to the paper.
 | [Petty et al. (2026)](4_state_and_hybrids.md#petty) | [A Fine-Grained Hierarchy and Benchmark for State Tracking in Language Models](https://arxiv.org/abs/2611.03094) | arXiv | state | 1 | abstract |
 | [Luo et al. (2026)](1_held_or_used.md#luo) | [Represented but Not Used: Value-Policy Dissociation in LLM Agents](https://arxiv.org/abs/2611.10457) | arXiv | held | 1 | abstract |
 | [Cao et al. (2026)](2_maps_and_planning.md#cao) | [From States to Dynamics: Detecting Rule Violations in OthelloGPT](https://arxiv.org/abs/2611.29715) | arXiv | maps | 2 | abstract |
+| [Ni and Zou (2026)](6_agent_security.md#ni2026silent) | [Silent Dissent: LLM Agents That Yield to the Majority Still Represent Their Original Premise](https://arxiv.org/abs/2610.02702) | arXiv | security, held | 3 | abstract |
 | [Zavattari et al. (2026)](1_held_or_used.md#zavattari2026) | [Human Interventions as Labels: Localizing, Steering, and (Sometimes) Editing the Computations Behind LLM Agent Failures](https://arxiv.org/abs/2610.21708) | arXiv | held | 1, 3 | abstract |
 | [Yu et al. (2026)](6_agent_security.md#yu) | [Readable Before Actionable: Causal Tracing of Indirect Prompt Injection](https://arxiv.org/abs/2610.05295) | arXiv | security | 1, 3 | abstract |
 | [Okcu et al. (2026)](1_held_or_used.md#okcu) | [The belief-action gap in language model agents](https://arxiv.org/abs/2610.17444) | arXiv | held | 1 | abstract |
@@ -39,6 +40,7 @@ Use Ctrl+F to search. The name goes to our notes, the title goes to the paper.
 | [EsfandyariDoulabi et al. (2026)](5_warning_and_statistics.md#esfandyari) | [Disentangling Task Difficulty from Run-Level Failure in Agent Failure Prediction](https://arxiv.org/abs/2610.05572) | arXiv | warning | 2 | excerpts |
 | [Brodjian et al. (2026)](1_held_or_used.md#brodjian) | [When Generative Models Act as Simulators](https://arxiv.org/abs/2610.12847) | arXiv | held | 1 | excerpts |
 | [Yang et al. (2026)](1_held_or_used.md#yang2026lexical) | [Shared Lexical Task Representations Explain Behavioral Variability In LLMs](https://arxiv.org/abs/2604.22027) | ICML | held, methods | 1 | abstract |
+| [Gong and Zhang (2026)](6_agent_security.md#gong2026upstream) | [When Upstream Messages Override Correct Answers: A Controlled Study of Multi-Agent LLM Collaboration](https://arxiv.org/abs/2609.36855) | arXiv | security | 3 | abstract |
 | [Zhang and Li (2026)](4_state_and_hybrids.md#zhang_cosets) | [Tracking States or Tracking Cosets? An Algebraic Account of Learned State Tracking](https://arxiv.org/abs/2609.29951) | arXiv | state | 1 | abstract |
 | [Zhang et al. (2026)](1_held_or_used.md#zhang2026cma) | [Memory That Changes Action Is Not Memory That Guides It: Counterfactual Auditing of History-Conditioned Robot Policies](https://arxiv.org/abs/2609.27247) | arXiv | held | 1 | excerpts |
 | [Ye et al. (2026)](6_agent_security.md#ye2026role) | [Prompt Injection as Role Confusion](https://arxiv.org/abs/2603.12277) | ICML | security | 3 | abstract |
@@ -68,6 +70,7 @@ Use Ctrl+F to search. The name goes to our notes, the title goes to the paper.
 | [Chawla et al. (2026)](2_maps_and_planning.md#chawla2026metaothello) | [MetaOthello: A Controlled Study of Multiple World Models in Transformers](https://arxiv.org/abs/2602.23164) | ICML | maps | 1 | excerpts |
 | [Bulut (2026)](5_warning_and_statistics.md#bulut2026path) | [It's the Problem, Not the Path: Budget and Difficulty Confounds in LLM Reasoning Trajectories](https://arxiv.org/abs/2609.03436) | arXiv | warning | 2 | excerpts |
 | [Beckmann et al. (2026)](2_maps_and_planning.md#beckmann) | [World Modeling in Transformers](https://arxiv.org/abs/2609.21748) | arXiv | maps | 1 | excerpts |
+| [Sarkar et al. (2026)](6_agent_security.md#sarkar2026contextual) | [Language Models Encode the Contextual Truth of Propositions](https://arxiv.org/abs/2608.03035) | arXiv | security, held | 3 | abstract |
 | [Wang et al. (2026)](5_warning_and_statistics.md#wang2026failfast) | [Fail-Fast, Restart-Smart: Early Failure Prediction and Restart for SWE Agentic Tasks](https://arxiv.org/abs/2608.03222) | arXiv | warning | 2 | excerpts |
 | [Pereira and Zuidema (2026)](1_held_or_used.md#pereira2026) | [Transformers Struggle to Use Their Emergent World Models: Revisiting the Tower of Hanoi, and the Illusion of Thinking](https://arxiv.org/abs/2608.07077) | arXiv | held, maps | 1 | full text |
 | [Nasr et al. (2026)](6_agent_security.md#nasr) | [The Attacker Moves Second: Stronger Adaptive Attacks Bypass Defenses Against LLM Jailbreaks and Prompt Injections](https://arxiv.org/abs/2510.09023) | USENIX Security Symposium | security | 3 | excerpts |
@@ -99,6 +102,7 @@ Use Ctrl+F to search. The name goes to our notes, the title goes to the paper.
 | [Jagtap (2026)](4_state_and_hybrids.md#jagtap_rot) | [Is Context Rot Real? A Controlled, Cross-Provider Null for Length-Driven Degradation in Frontier Models up to 150k Tokens](https://doi.org/10.5281/zenodo.20753848) | Zenodo | state | 1 | abstract |
 | [Hong et al. (2026)](5_warning_and_statistics.md#hong2026clustered) | [Beyond Point Estimates: Reliable Evaluation of Prediction Performance Metrics under Clustered Data](https://arxiv.org/abs/2606.03656) | arXiv | warning | 1, 2, 3 | abstract |
 | [Emami et al. (2026)](2_maps_and_planning.md#emami2026planners) | [A Close Look At World Model Recovery In Supervised Fine-Tuned LLM Planners](https://arxiv.org/abs/2606.03685) | arXiv | maps | 1, 2 | abstract |
+| [Kumarappan and Mujoo (2026)](6_agent_security.md#kumarappan2026rlhf) | [Not Just RLHF: Why Alignment Alone Won't Fix Multi-Agent Sycophancy](https://arxiv.org/abs/2605.12991) | arXiv | security, held | 3 | abstract |
 | [Yuan et al. (2026)](5_warning_and_statistics.md#yuan2026hidden) | [Hidden Error Awareness in Chain-of-Thought Reasoning: The Signal Is Diagnostic, Not Causal](https://arxiv.org/abs/2605.09502) | ICML Workshop on Mechanistic Interpretability | warning | 1, 2 | excerpts |
 | [Yan et al. (2026)](6_agent_security.md#yan2026trust) | [Trust No Tool: Evaluating and Defending LLM Agents under Untrusted Tool Feedback](https://arxiv.org/abs/2605.17453) | arXiv | security | 3 | abstract |
 | [Weng et al. (2026)](6_agent_security.md#weng2026argus) | [ARGUS: Defending LLM Agents Against Context-Aware Prompt Injection](https://arxiv.org/abs/2605.03378) | arXiv | security | 3 | abstract |
@@ -159,6 +163,7 @@ Use Ctrl+F to search. The name goes to our notes, the title goes to the paper.
 | [Yang et al. (2025)](4_state_and_hybrids.md#yang_gdn) | [Gated Delta Networks: Improving Mamba2 with Delta Rule](https://arxiv.org/abs/2412.06464) | ICLR | state | 1 | abstract |
 | [Grazzi et al. (2025)](4_state_and_hybrids.md#grazzi) | [Unlocking State-Tracking in Linear RNNs Through Negative Eigenvalues](https://arxiv.org/abs/2411.12537) | ICLR | state | 1 | excerpts |
 | [Fiotto-Kaufman et al. (2025)](3_probes_and_swaps.md#fiotto2025nnsight) | [NNsight and NDIF: Democratizing Access to Open-Weight Foundation Model Internals](https://arxiv.org/abs/2407.14561) | ICLR | methods | 1, 2 | excerpts |
+| [Feng et al. (2025)](6_agent_security.md#feng2025propositional) | [Monitoring Latent World States in Language Models with Propositional Probes](https://arxiv.org/abs/2406.19501) | ICLR | security, held | 3 | abstract |
 | [Shi et al. (2025)](6_agent_security.md#shi2025progent) | [Progent: Securing AI Agents with Privilege Control](https://arxiv.org/abs/2504.11703) | arXiv | security | 3 | abstract |
 | [Abdelnabi et al. (2025)](6_agent_security.md#abdelnabi) | [Get My Drift? Catching LLM Task Drift with Activation Deltas](https://arxiv.org/abs/2406.00799) | IEEE SaTML | security | 3 | abstract |
 | [Wang and Veitch (2025)](3_probes_and_swaps.md#wang2025editing) | [Does Editing Provide Evidence for Localization?](https://arxiv.org/abs/2502.11447) | arXiv | methods | 1 | full text |

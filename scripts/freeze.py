@@ -1,4 +1,4 @@
-"""Freeze the rules: uv run python scripts/freeze.py --yes (step 10 only)."""
+"""Freeze the rules: uv run python scripts/freeze.py --yes (step 6 only)."""
 
 import re
 import subprocess
@@ -29,10 +29,8 @@ def not_ready(root: Path) -> list[str]:
     for name, model in configs["models"]["main"].items():
         if not re.fullmatch(r"[0-9a-f]{40}", str(model["revision"])):
             bad.append(f"models.yaml: {name} needs the full 40-letter revision")
-    configs_needed = tuple(
-        f"configs/{n}" for n in ("sites.yaml", "wordings.yaml", "probes.yaml", "prompts")
-    )
-    papers = ("registration/REGISTRATION.md", DATA, "docs/power.md")
+    configs_needed = ("configs/layers.yaml",)
+    papers = ("registration/REGISTRATION.md", DATA)
     for needed in (*papers, *configs_needed, *CODE):
         if not (root / needed).exists():
             bad.append(f"{needed} is missing")
@@ -50,7 +48,7 @@ if __name__ == "__main__":
     if found := not_ready(here):
         sys.exit("Not ready to freeze:\n" + "\n".join(f"- {f}" for f in found))
     if "--yes" not in sys.argv:
-        sys.exit("Ready. This locks the rules for good. Read step 10 first, then add --yes.")
+        sys.exit("Ready. This locks the rules for good. Read step 6 first, then add --yes.")
     if subprocess.check_output([*git, "status", "--porcelain"]):
         sys.exit("Commit everything first.")
     print(freeze(here, subprocess.check_output([*git, "rev-parse", "HEAD"], text=True).strip()))
